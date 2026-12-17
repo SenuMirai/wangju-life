@@ -69,3 +69,19 @@
 @media (prefers-reduced-motion: reduce) {
   .wjg-notice, .wjg-notice.is-show { transition-duration: .001ms !important; }
 }
+
+/* v2.5 增长层面板：可展开的逐版本更新日志 */
+.wjg-changelog{margin:0 0 14px;border:1px solid var(--wjg-line-strong);border-radius:12px;background:#fff9ec;overflow:hidden}
+.wjg-changelog>summary{display:flex;align-items:center;gap:7px;padding:11px 13px;cursor:pointer;list-style:none;color:var(--wjg-ink);font-size:13px;user-select:none}
+.wjg-changelog>summary::-webkit-details-marker{display:none}
+.wjg-changelog .wjg-cl-icon{display:inline-block;color:var(--wjg-red);font-size:11px;transition:transform .18s ease}
+.wjg-changelog[open] .wjg-cl-icon{transform:rotate(90deg)}
+.wjg-changelog summary b{font-size:14px;letter-spacing:.04em}
+.wjg-changelog summary small{color:var(--wjg-muted);font-size:11px;margin-left:auto}
+.wjg-cl-list{margin:0;padding:2px 14px 13px 32px;max-height:270px;overflow:auto;border-top:1px dashed #d9c7a8}
+.wjg-cl-list li{padding:8px 0 8px 2px;font-size:12px;line-height:1.7;color:#514334;border-bottom:1px dotted rgba(23,19,15,.1)}
+.wjg-cl-list li:last-child{border-bottom:0}
+.wjg-cl-list li b{display:inline-block;min-width:54px;color:var(--wjg-red-deep);font-family:"Cascadia Mono",Consolas,monospace;font-size:11px;margin-right:6px}
+.wjg-cl-list li:first-child b{color:#a95017}
+.wjg-changelog summary:hover{background:#f6ecd8}
+.wjg-changelog summary:focus-visible{outline:2px solid var(--wjg-red);outline-offset:-3px}

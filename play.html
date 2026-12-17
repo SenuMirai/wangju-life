@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.4.0「万象自流」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
+  <meta name="description" content="《网剧人生模拟器》v2.5.0「命簿小纸条」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -231,6 +231,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -1139,6 +1148,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -2047,6 +2065,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -2955,6 +2982,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -3863,6 +3899,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -4771,6 +4816,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -5679,6 +5733,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -6587,6 +6650,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -7495,6 +7567,15 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .principle h3 { margin:0 0 9px; color:var(--cream); font-family:var(--font-serif); font-size:22px; letter-spacing:.03em; }
 .principle p { margin:0; color:var(--cream-muted); font-size:13px; line-height:1.9; }
 .principle::after { content:""; position:absolute; right:21px; bottom:19px; width:26px; height:1px; background:linear-gradient(90deg, var(--red), transparent); opacity:.55; }
+/* v2.5：三栏说明改为一张萌趣玩法小纸条，留白多一点，别像说明书 */
+.principles.single { grid-template-columns:1fr; margin-top:32px; background:linear-gradient(125deg, rgba(42,35,38,.96), rgba(20,20,30,.98)); border-color:rgba(243,195,107,.24); }
+.principles.play-guide .principle { min-height:0; padding:24px 30px 26px; background:radial-gradient(circle at 93% 20%, rgba(243,195,107,.12), transparent 27%), linear-gradient(135deg, rgba(55,42,36,.36), rgba(19,20,31,.2)); }
+.play-guide .principle-no { color:#f3c36b; letter-spacing:.12em; }
+.play-guide h3 { font-size:24px; margin-bottom:8px; }
+.play-guide h3::after { content:" ✦"; color:#ff8275; font-size:16px; vertical-align:middle; }
+.play-guide p { max-width:760px; font-size:15px; line-height:1.95; color:#f1e4c9; }
+.principles.play-guide .principle::after { right:26px; bottom:24px; width:42px; }
+@media (max-width:640px) { .principles.play-guide .principle { padding:20px 20px 22px; } .play-guide p { font-size:14px; line-height:1.9; } }
 .site-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; width:min(100%, 1240px); margin:0 auto; padding:19px clamp(18px, 3.6vw, 46px) 26px; color:var(--cream-faint); font-family:var(--font-mono); font-size:10px; letter-spacing:.08em; }
 @media (max-width: 1020px) {
   .hero { grid-template-columns:minmax(0,1.1fr) minmax(260px,.74fr); min-height:470px; }
@@ -15438,7 +15519,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.4.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.5.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -15502,10 +15583,8 @@ var qrcode = function() {
           '<div class="number-cell number-cell-note"><strong>0</strong><span>条寿元进度条</span></div>' +
         '</section>' +
         '<section class="world-strip"><div class="section-head"><span class="mini-index">01</span><h2>你可能走进的世界</h2><span class="section-note">这一局是哪一个，要到结局才知道</span></div><div class="ticker-wrap"><div class="ticker-track">' + ticker + ticker + '</div></div></section>' +
-        '<section class="principles">' +
-          '<article class="principle"><span class="principle-no">01</span><h3>命数，不可知</h3><p>面板不显示寿元，也没有倒计时。天生的底子、体力与气运，还有你遇见的每一件事，都会悄悄影响这一生能走多远。有人儿孙满堂，有人走到半路便被一场意外或另一种存在改了命。</p></article>' +
-          '<article class="principle"><span class="principle-no">02</span><h3>世界，不预告</h3><p>开局不告诉你拿了什么题材，也不提前展示书名。可能只有一重世界，也可能在某一年，被一段迟到的事件牵出另一重身份。直到最后回头，你才看清自己走过的到底是什么故事。</p></article>' +
-          '<article class="principle"><span class="principle-no">03</span><h3>每岁，只留一笔</h3><p>一年一件事，一两句话。不堆设定，不往日子里塞旁白。只有你出生、遇见转机、做出重要选择，或多年前种下的因结果时，才会多停留一小会儿。</p></article>' +
+        '<section class="principles single play-guide" aria-label="玩法小纸条">' +
+          '<article class="principle"><span class="principle-no">玩法小纸条 · 千宇·未来</span><h3>新来的？命簿这样翻</h3><p>抽三样小天赋，把二十点自由加点，再一岁一岁翻命簿。遇到岔路别只凭手气：本事攒高些、看清代价，偶尔大胆押一把。活得久、走对路，好结局自己来敲门～</p></article>' +
         '</section>' +
       '</main>' +
       footerHTML('不赶时间，慢慢活。') +
@@ -15703,7 +15782,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.4.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.5.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
