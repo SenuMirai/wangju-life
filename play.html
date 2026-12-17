@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.5.0「命簿小纸条」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
+  <meta name="description" content="《网剧人生模拟器》v2.6.0「一眼会玩」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -15498,7 +15498,7 @@ var qrcode = function() {
     }).join('') + '</span>';
   }
   function brandButton() {
-    return '<button class="brand" data-action="go-home" aria-label="回到首页"><span class="brand-mark">命</span><span class="brand-copy"><strong>网剧人生模拟器</strong><small>ONE LIFE · NO SPOILERS</small></span></button>';
+    return '<button class="brand" data-action="go-home" aria-label="回到首页"><span class="brand-mark">生</span><span class="brand-copy"><strong>网剧人生模拟器</strong><small>ONE LIFE · NO SPOILERS</small></span></button>';
   }
   function headerHTML(mode, ctx) {
     ctx = ctx || {}; let nav = '';
@@ -15519,7 +15519,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.5.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.6.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -15542,7 +15542,7 @@ var qrcode = function() {
     let primary, secondary;
     if (game && game.phase === 'playing') {
       primary = '<button class="btn btn-red" data-action="continue-game">继续这一生 · ' + game.age + ' 岁<span class="btn-arrow">→</span></button>';
-      secondary = '<button class="btn btn-outline" data-action="new-run">重新投胎</button>';
+      secondary = '<button class="btn btn-outline" data-action="new-run">重开一局</button>';
     } else if (game && (game.phase === 'gender' || game.phase === 'talents' || game.phase === 'allocate')) {
       primary = '<button class="btn btn-red" data-action="continue-game">接着上次的出生准备<span class="btn-arrow">→</span></button>';
       secondary = '<button class="btn btn-outline" data-action="new-run">重新来过</button>';
@@ -15555,36 +15555,36 @@ var qrcode = function() {
     }
     const ticker = W.genres.map(function (g) { return '<span class="ticker-item" style="--glyph:' + g.color + '"><i>' + esc(g.glyph) + '</i>' + esc(g.name) + '</span><span class="ticker-sep">✦</span>'; }).join('');
     const daySeed = dailySeed(); const dayRuns = (ctx.archive || []).filter(function(x){return x.seed === daySeed;}); const dayBest = dayRuns.slice().sort(function(a,b){return Number(b.rating)-Number(a.rating);})[0];
-    const challengeCard = ctx.challenge ? '<div class="daily-card challenge-incoming"><div class="daily-copy"><span class="daily-kicker">✦ 朋友向你发来一场同命挑战</span><b>同一个编号：' + esc(ctx.challenge) + '</b><small>对方走完的一生已经定稿，轮到你用同一副底牌开局。性别、天赋、每一步岔路都由你重选。</small></div><button type="button" class="btn btn-red daily-btn" data-action="accept-challenge">应战，用这个编号出生 <i>→</i></button></div>' : '';
-    const dailyCard = '<div class="daily-card"><div class="daily-copy"><span class="daily-kicker">✦ 今日同命 · ' + daySeed.slice(-8) + '</span><b>同一串编号，你会活成哪一种？</b><small>' + (dayRuns.length ? '你今天已挑战 ' + dayRuns.length + ' 次 · 本地最佳 ' + esc(dayBest.rank) + ' / ' + Number(dayBest.rating).toFixed(1) + ' ' + esc(dayBest.bookTitle || '') : '今天全世界拿到这串编号的人，开出的会是同一副隐藏底牌。') + '</small></div><button type="button" class="btn btn-outline daily-btn" data-action="daily-challenge">挑战今日命簿 <i>→</i></button></div>';
+    const challengeCard = ctx.challenge ? '<div class="daily-card challenge-incoming"><div class="daily-copy"><span class="daily-kicker">✦ 朋友向你发来一场同号挑战</span><b>同一个编号：' + esc(ctx.challenge) + '</b><small>对方走完的一生已经定稿，轮到你用同一副底牌开局。性别、天赋、每一步岔路都由你重选。</small></div><button type="button" class="btn btn-red daily-btn" data-action="accept-challenge">应战，用这个编号出生 <i>→</i></button></div>' : '';
+    const dailyCard = '<div class="daily-card"><div class="daily-copy"><span class="daily-kicker">✦ 今日同号 · ' + daySeed.slice(-8) + '</span><b>同一串编号，你会活成哪一种？</b><small>' + (dayRuns.length ? '你今天已挑战 ' + dayRuns.length + ' 次 · 本地最佳 ' + esc(dayBest.rank) + ' / ' + Number(dayBest.rating).toFixed(1) + ' ' + esc(dayBest.bookTitle || '') : '今天全世界拿到这串编号的人，开出的会是同一副隐藏底牌。') + '</small></div><button type="button" class="btn btn-outline daily-btn" data-action="daily-challenge">挑战今日编号 <i>→</i></button></div>';
     return '<div class="home-screen">' + headerHTML('home', ctx) +
       '<main class="home-main">' +
         '<section class="hero">' +
           '<div class="hero-copy">' +
             '<div class="hero-eyebrow"><span class="eyebrow-line"></span>这一生 · 不预告题材</div>' +
             '<h1 class="hero-title"><span>网剧人生</span><em>模拟器</em></h1>' +
-            '<p class="hero-tagline">拿到什么命，<strong>出生以后才揭晓。</strong></p>' +
-            '<p class="hero-desc">你可能生在青云山脚的猎户家，也可能一睁眼是霓虹雨夜；可能一辈子只走一个世界，也可能半路被另一段奇遇叩门。这里没有命数进度条，也没有预先写好的答案——你是男是女，体力、气运和每一次选择，会带你走到自己也想不到的岁数。</p>' +
+            '<p class="hero-tagline">抽到什么开场，<strong>出生以后才揭晓。</strong></p>' +
+            '<p class="hero-desc">你可能生在青云山脚，也可能一睁眼是霓虹雨夜。先定性别，再抽3件天赋、把20点自由分给五项属性；遇到岔路，是硬刚、智取还是先苟住，全由你拍板。没有标准答案，只有你一步步走出的结局。</p>' +
             '<div class="hero-actions">' + primary + secondary + '</div>' + challengeCard + dailyCard + ((ctx.legacy && ctx.legacy.talents && ctx.legacy.talents.length) ? '<div class="legacy-home"><span>家传底蕴</span><b>' + ctx.legacy.talents.length + ' 件</b><small>' + ctx.legacy.talents.slice(-6).map(function(id){const t=E.getTalent(id);return esc(t.name);}).join('、') + '</small><i>每次出生至多一位祖辈旧将回响</i></div>' : '') +
-            '<div class="hero-seed"><label for="home-seed">人生编号</label><input id="home-seed" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="留空，随机投胎" aria-label="人生编号，可留空"><span>相同的编号，会再次走进同一副底牌。</span></div>' +
+            '<div class="hero-seed"><label for="home-seed">人生编号</label><input id="home-seed" type="text" maxlength="64" autocomplete="off" spellcheck="false" placeholder="留空，随机生成" aria-label="人生编号，可留空"><span>相同的编号，会再次走进同一副底牌。</span></div>' +
           '</div>' +
           '<div class="hero-art" aria-hidden="true">' +
             '<div class="halo halo-one"></div><div class="halo halo-two"></div>' +
             '<div class="fate-card fate-card-a"><b>?</b><small>未解</small></div><div class="fate-card fate-card-b"><b>?</b><small>未拆</small></div>' +
-            '<div class="fate-book"><span class="book-spine"></span><div class="book-cover"><span class="book-seal">命</span><span class="book-kicker">未 拆 封</span><h2>这一生</h2><div class="book-divider"></div><p>世界 · 未揭晓</p><p>命数 · 看不清</p><p>转机 · 还没来</p><small>ONLY TIME WILL TELL</small></div><div class="book-pages"></div></div>' +
+            '<div class="fate-book"><span class="book-spine"></span><div class="book-cover"><span class="book-seal">生</span><span class="book-kicker">未 拆 封</span><h2>这一生</h2><div class="book-divider"></div><p>题材 · 未揭晓</p><p>走向 · 猜不到</p><p>金手指 · 还没来</p><small>ONLY TIME WILL TELL</small></div><div class="book-pages"></div></div>' +
             '<span class="fate-frag frag-a">青云山</span><span class="fate-frag frag-b">霓虹雨</span><span class="fate-frag frag-c">深宫雪</span><span class="fate-frag frag-d">小院灯</span>' +
           '</div>' +
         '</section>' +
         '<section class="number-band" aria-label="内容规模">' +
-          '<div class="number-cell"><strong>' + stats.genres + '</strong><span>个未拆封的世界</span></div>' +
-          '<div class="number-cell"><strong>' + stats.events + '</strong><span>个人间节拍</span></div>' +
-          '<div class="number-cell"><strong>' + stats.fusionPairs + '</strong><span>条因缘交汇的路</span></div>' +
-          '<div class="number-cell"><strong>' + stats.goldenFingers + '</strong><span>种不期而遇的转机</span></div>' +
-          '<div class="number-cell number-cell-note"><strong>0</strong><span>条寿元进度条</span></div>' +
+          '<div class="number-cell"><strong>' + stats.genres + '</strong><span>个可抽到的隐藏题材</span></div>' +
+          '<div class="number-cell"><strong>' + stats.events + '</strong><span>条随机人生事件</span></div>' +
+          '<div class="number-cell"><strong>' + stats.fusionPairs + '</strong><span>条题材融合路线</span></div>' +
+          '<div class="number-cell"><strong>' + stats.goldenFingers + '</strong><span>种隐藏金手指</span></div>' +
+          '<div class="number-cell number-cell-note"><strong>' + E.CHOICE_STEPS.length + '</strong><span>次人生岔路机会</span></div>' +
         '</section>' +
-        '<section class="world-strip"><div class="section-head"><span class="mini-index">01</span><h2>你可能走进的世界</h2><span class="section-note">这一局是哪一个，要到结局才知道</span></div><div class="ticker-wrap"><div class="ticker-track">' + ticker + ticker + '</div></div></section>' +
+        '<section class="world-strip"><div class="section-head"><span class="mini-index">01</span><h2>可抽到的隐藏题材</h2><span class="section-note">每局抽中哪种搭配，走到后面才慢慢知道</span></div><div class="ticker-wrap"><div class="ticker-track">' + ticker + ticker + '</div></div></section>' +
         '<section class="principles single play-guide" aria-label="玩法小纸条">' +
-          '<article class="principle"><span class="principle-no">玩法小纸条 · 千宇·未来</span><h3>新来的？命簿这样翻</h3><p>抽三样小天赋，把二十点自由加点，再一岁一岁翻命簿。遇到岔路别只凭手气：本事攒高些、看清代价，偶尔大胆押一把。活得久、走对路，好结局自己来敲门～</p></article>' +
+          '<article class="principle"><span class="principle-no">玩法小纸条 · 千宇·未来</span><h3>新来的？这样玩更容易拿好结局</h3><p>抽3天赋，自由分20点：体力扛事，悟性识破，魅力交心，心性稳盘，机遇常遇好事。每年手点或长按自动走；岔路看代价、够属性解锁隐藏招。金手指各有绝活：看未来、回溯、跳节点。会养长板、敢押险招，好结局更稳～</p></article>' +
         '</section>' +
       '</main>' +
       footerHTML('不赶时间，慢慢活。') +
@@ -15782,7 +15782,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.5.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.6.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
