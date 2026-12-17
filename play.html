@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.3.0「万界合章」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
+  <meta name="description" content="《网剧人生模拟器》v2.4.0「万象自流」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -12444,27 +12444,16 @@ W.fusionEndingRules=W.fusionEndingRules||{};W.fusionEndingRules['palace|xiuxian'
 ];})(typeof globalThis!=='undefined'?globalThis:this);
 /* ---- src/content/zzzz-fusion-saga-builder.js ---- */
 (function(root){'use strict';const W=root.WDLS=root.WDLS||{};
-// v2.3 通用融合篇章：每对主辅共享一个三选一起点，三条路线各有一个后续抉择与一个专属收束。
+// v2.4 融合是倾向不是轨道：起点只给初始倾向1票，后续选择更强(2/3票)可扭转；属性8解锁精通做法；所有路线后续始终可见。
 W.addFusionSaga=function(data){
- const main=data.main,aux=data.aux,key=main+'|'+aux,genre='fx:'+main+':'+aux;
- const pair=(W.fusions[main]||[]).find(p=>p.aux===aux);if(!pair)throw new Error('unknown fusion pair '+key);
- if(W.decisions.some(d=>d.id==='fx_'+main+'_'+aux+'_root'))throw new Error('duplicate fusion saga '+key);
- const root=data.root;if(!root||!Array.isArray(root.choices)||root.choices.length!==3)throw new Error('saga root needs 3 choices '+key);
- if(!Array.isArray(data.branches)||data.branches.length!==3||data.branches.some(b=>!b||!Array.isArray(b.choices)||b.choices.length<2))throw new Error('saga needs 3 branches x2 choices '+key);
- if(!Array.isArray(data.endings)||data.endings.length!==3)throw new Error('saga needs 3 endings '+key);
- const baseAge=Math.max(16,Number(pair.age&&pair.age[0]||16)+1);
- function opt(o,id,r,isRoot,isA){
-  if(!o||!o.label||!o.tag||!o.result||!o.echo||!o.ripple)throw new Error('incomplete choice '+key+' '+id+' '+r);
-  if(!o.immediate||!Object.keys(o.immediate).length)throw new Error('missing immediate '+key+' '+id);
-  const routeFlag='fx_'+main+'_'+aux+'_r'+r;
-  return {label:o.label,tone:o.tone||o.tag,tag:o.tag,immediate:Object.assign({},o.immediate),result:o.result,destiny:r===0?{crown:1,artist:1}:r===1?{behind:1,rebel:1}:{free:1,ordinary:1},flags:[routeFlag+(isRoot?'':'_e'+(isA?0:1))],echo:{after:3+r+(isA?0:1),text:o.echo,effects:Object.assign({},o.echoEffects||{will:1,insight:1})},ripples:[{after:8+r+(isA?0:1),text:o.ripple,effects:Object.assign({},o.rippleEffects||{fame:2,will:1}),flags:[routeFlag+'_echo']}]};
- }
- W.decisions.push({id:'fx_'+main+'_'+aux+'_root',genre:genre,title:root.title,setup:root.setup,minAge:baseAge,options:root.choices.map((o,i)=>opt(o,'root',i,true,true))});
- data.branches.forEach((b,r)=>{if(!b.title||!b.setup)throw new Error('branch text missing '+key+' r'+r);W.decisions.push({id:'fx_'+main+'_'+aux+'_r'+r,genre:genre,title:b.title,setup:b.setup,minAge:baseAge+3+r,requiresFlag:'fx_'+main+'_'+aux+'_r'+r,options:b.choices.slice(0,2).map((o,j)=>opt(o,'r'+r,r,false,j===0))});});
- W.fusionEndingRules=W.fusionEndingRules||{};W.fusionEndingRules[key]=data.endings.map((e,r)=>{if(!e.name||!e.desc||!e.text||!e.quote)throw new Error('incomplete ending '+key+' r'+r);return {flags:['fx_'+main+'_'+aux+'_r'+r],name:e.name,desc:e.desc,text:e.text,quote:e.quote};});
- // 文字一致性：非娱乐圈禁用片场词；古代/异世界题材把现代机构与物件改为同世代表达。
- const ancient=['xiuxian','isekai','history','palace','farming'].includes(main);
- const clean=s=>{let t=String(s);if(main!=='showbiz'){t=t.replace(/导演/g,'领队').replace(/剧本/g,'稿本').replace(/主演/g,'领衔').replace(/片场/g,'现场').replace(/杀青/g,'完工').replace(/收视/g,'反响').replace(/全剧终/g,'落幕').replace(/开演/g,'开场').replace(/戏份/g,'出场').replace(/开镜/g,'开场').replace(/番位/g,'名次');}if(ancient){t=t.replace(/合同/g,'契约').replace(/加班/g,'操劳').replace(/办公室/g,'公房').replace(/公司/g,'商行').replace(/老板/g,'东家').replace(/贷款/g,'欠款').replace(/蛋糕/g,'糕点').replace(/同学/g,'同窗').replace(/电视/g,'小戏台').replace(/冰箱/g,'冰窖').replace(/手机/g,'书信').replace(/大学/g,'书院').replace(/银行/g,'钱庄').replace(/超市/g,'集市').replace(/医院/g,'医馆');}return t;};
+ const main=data.main,aux=data.aux,key=main+'|'+aux,genre='fx:'+main+':'+aux;const pair=(W.fusions[main]||[]).find(p=>p.aux===aux);if(!pair)throw new Error('unknown pair '+key);
+ const root=data.root;if(!root||root.choices.length!==3||data.branches.length!==3||data.branches.some(b=>b.choices.length<2)||data.endings.length!==3)throw new Error('bad saga '+key);
+ const baseAge=Math.max(16,Number(pair.age&&pair.age[0]||16)+1),started='fx_'+main+'_'+aux+'_started';
+ function opt(o,id,r,isRoot,isA){if(!o||!o.label||!o.tag||!o.result||!o.echo||!o.ripple||!o.immediate||!Object.keys(o.immediate).length)throw new Error('incomplete choice '+key+' '+id+' '+r);const routeFlag='fx_'+main+'_'+aux+'_r'+r;const out={label:o.label,tone:o.tone||o.tag,tag:o.tag,immediate:Object.assign({},o.immediate),result:o.result,destiny:r===0?{crown:1,artist:1}:r===1?{behind:1,rebel:1}:{free:1,ordinary:1},flags:(isRoot?[started]:[]).concat([routeFlag+(isRoot?'':'_e'+(isA?0:1))]),fusionLean:{key:key,route:r,points:isRoot?1:(isA?2:3)},echo:{after:3+r+(isA?0:1),text:o.echo,effects:Object.assign({},o.echoEffects||{will:1,insight:1})},ripples:[{after:8+r+(isA?0:1),text:o.ripple,effects:Object.assign({},o.rippleEffects||{fame:2,will:1}),flags:[routeFlag+'_echo']}]};if(!isRoot&&!isA){const stat=['insight','power','luck'][r];out.require={};out.require[stat]=8;}return out;}
+ W.decisions.push({id:'fx_'+main+'_'+aux+'_root',genre:genre,title:root.title,setup:root.setup,minAge:baseAge,fusionKey:key,fxRole:'root',options:root.choices.map((o,i)=>opt(o,'root',i,true,true))});
+ data.branches.forEach((b,r)=>W.decisions.push({id:'fx_'+main+'_'+aux+'_r'+r,genre:genre,title:b.title,setup:b.setup,minAge:baseAge+3+r,requiresFlag:started,fusionKey:key,fxRole:'branch',route:r,options:b.choices.slice(0,2).map((o,j)=>opt(o,'r'+r,r,false,j===0))}));
+ W.fusionEndingRules=W.fusionEndingRules||{};W.fusionEndingRules[key]=data.endings.map((e,r)=>({route:r,saga:true,name:e.name,desc:e.desc,text:e.text,quote:e.quote}));
+ const ancient=['xiuxian','isekai','history','palace','farming'].includes(main);const clean=s=>{let t=String(s);if(main!=='showbiz'){t=t.replace(/导演/g,'领队').replace(/剧本/g,'稿本').replace(/主演/g,'领衔').replace(/片场/g,'现场').replace(/杀青/g,'完工').replace(/收视/g,'反响').replace(/全剧终/g,'落幕').replace(/开演/g,'开场').replace(/戏份/g,'出场').replace(/开镜/g,'开场').replace(/番位/g,'名次');}if(ancient){t=t.replace(/合同/g,'契约').replace(/加班/g,'操劳').replace(/办公室/g,'公房').replace(/公司/g,'商行').replace(/老板/g,'东家').replace(/贷款/g,'欠款').replace(/蛋糕/g,'糕点').replace(/同学/g,'同窗').replace(/电视/g,'小戏台').replace(/冰箱/g,'冰窖').replace(/手机/g,'书信').replace(/大学/g,'书院').replace(/银行/g,'钱庄').replace(/超市/g,'集市').replace(/医院/g,'医馆');}return t;};
  W.decisions.filter(d=>d.genre===genre).forEach(d=>{d.title=clean(d.title);d.setup=clean(d.setup);d.options.forEach(o=>{o.label=clean(o.label);o.tag=clean(o.tag);o.tone=clean(o.tone);o.result=clean(o.result);o.echo.text=clean(o.echo.text);o.ripples.forEach(rp=>rp.text=clean(rp.text));});});W.fusionEndingRules[key].forEach(e=>{e.name=clean(e.name);e.desc=clean(e.desc);e.text=clean(e.text);e.quote=clean(e.quote);});
  W._fusionSagas=W._fusionSagas||{};W._fusionSagas[key]=true;
 };
@@ -12552,7 +12541,7 @@ W.addFusionSaga=function(data){
       version:SCHEMA_VERSION,seed:s,rngState:hashString(s),phase:'gender',gender:null,birthGender:null,genderHistory:[],
       origin:null,offers:{talents:[]},talentIds:[],allocation:null,stats:null,age:-1,legacyPool:[],legacyOffered:null,legacyClaimed:null,
       hidden:{lifespan:null,lifespanLog:[],goldenId:null,goldenAwakenAge:null,goldenAwakened:false,goldenAwakenedAge:null,auxRevealed:false,auxRevealAge:null,auxOmenAge:null,auxOmenShown:false,auxAfterAge:null,auxAfterShown:false,gfFirstPending:false,gfRecent:[],longLifeRecent:[],storyArcs:[],choiceAges:[],deathWarningShown:false,legacyPool:[],legacyOffered:null,genderTurnDone:false,genderTurnedAt:null,gfRewindUses:0,gfSkipUses:0,gfRewind:null},
-      history:[],ledger:[],echoes:[],ripples:[],usedEvents:[],usedDecisions:[],lastEventId:null,pendingDecision:null,decisionsTaken:[],destinies:{},flags:[],revivesLeft:0,ending:null,deathCause:null
+      history:[],ledger:[],echoes:[],ripples:[],usedEvents:[],usedDecisions:[],lastEventId:null,pendingDecision:null,decisionsTaken:[],destinies:{},fusionLeans:{},flags:[],revivesLeft:0,ending:null,deathCause:null
     };
     return state;
   }
@@ -12816,7 +12805,7 @@ W.addFusionSaga=function(data){
       if(ev.pair)groups.bridge.push(ev);else if(ev.gfId)groups.gf.push(ev);else if(ev.genre===mainId)groups.main.push(ev);else if(ev.genre===auxId&&revealed)groups.aux.push(ev);else groups.generic.push(ev);
     });
     // 转机觉醒后，专属事件以高权重进入每年的候选；它是改写剧情的一股活力量，不是面板上的摆设。
-    const factors=revealed?{bridge:22.0,main:1.6,aux:1.1,generic:0.08,gf:0.7}:{main:6.2,generic:0.25,gf:0.8};
+    const bridgeHeat=revealed?Math.max(1.5,8-Math.max(0,state.age-(state.hidden.auxRevealAge==null?state.age:state.hidden.auxRevealAge))*0.7):0;const factors=revealed?{bridge:bridgeHeat,main:6.0,aux:2.0,generic:0.25,gf:0.8}:{main:6.2,generic:0.25,gf:0.8};
     const cats=Object.keys(factors).filter(c=>groups[c].length>0);
     if(!cats.length)return fallbackEvent(state);
     const totals={};cats.forEach(c=>{totals[c]=groups[c].reduce((n,e)=>n+(Number(e.weight)||10),0)*factors[c];});
@@ -12884,14 +12873,22 @@ W.addFusionSaga=function(data){
       lines.push(line);
     });
   }
+  // 当前融合倾向 = 已走过选项留下的票数 + 一路养成的属性/本领带来的亲和。换路不必洗点，但要靠后面的作为把盘面扳回来。
+  function fusionScores(state,key){
+    const a=(state.fusionLeans&&state.fusionLeans[key])||[0,0,0],st=state.stats||{};
+    return [a[0]+((st.insight||0)+(st.will||0))/60,a[1]+((st.charm||0)+(st.will||0))/60,a[2]+((st.luck||0)+(st.insight||0))/60];
+  }
   function chooseDecision(state,rng){
     if(state.pendingDecision)return;
-    // 有专属融合篇章的配对：辅线揭开后，下一次人生岔路优先让玩家决定两种规则如何共处，而不是继续随机无关抉择。
-    if(state.hidden.auxRevealed&&state.origin.auxId){const fkey='fx:'+state.origin.mainId+':'+state.origin.auxId;const fxCands=W.decisions.filter(d=>d.genre===fkey&&!state.usedDecisions.includes(d.id)&&state.age>=(d.minAge||16)&&(!d.requiresFlag||state.flags.includes(d.requiresFlag)));if(fxCands.length){state.pendingDecision={id:fxCands[0].id,age:state.age};return;}}
+    // v2.4：融合岔路不再强制占位。它们和普通岔路一起随机竞争，只按已揭示事实、近期倾向与当前属性增加一些被选中的机会。
     const active=new Set([state.origin.mainId]);if(state.hidden.auxRevealed&&state.origin.auxId){active.add(state.origin.auxId);active.add('fx:'+state.origin.mainId+':'+state.origin.auxId);}
     let cands=W.decisions.filter(d=>d.genre!=='generic'&&active.has(d.genre)&&!state.usedDecisions.includes(d.id)&&state.age>=(d.minAge||16)&&!(d.forbidAuxRevealed&&state.hidden.auxRevealed)&&(!d.requiresFlag||state.flags.includes(d.requiresFlag)));
     if(cands.length){
-      const d=pickWeighted(rng,cands,d=>d.genre===state.origin.mainId?1.3:1.0);
+      const fxKey=state.origin.mainId+':'+(state.hidden.auxRevealed?state.origin.auxId:'');
+      const d=pickWeighted(rng,cands,d=>{
+        if(d.fusionKey){const started='fx_'+state.origin.mainId+'_'+state.origin.auxId+'_started';if(d.fxRole==='root')return state.flags.includes(started)?0:6.0;const sc=fusionScores(state,state.origin.mainId+'|'+state.origin.auxId);return 2.8+(sc[d.route]||0)*1.4;}
+        return d.genre===state.origin.mainId?1.3:1.0;
+      });
       state.pendingDecision={id:d.id,age:state.age};return;
     }
     cands=W.decisions.filter(d=>d.genre==='generic'&&!state.usedDecisions.includes(d.id)&&state.age>=(d.minAge||12)&&!(d.forbidAuxRevealed&&state.hidden.auxRevealed)&&(!d.requiresFlag||state.flags.includes(d.requiresFlag)));
@@ -12967,6 +12964,7 @@ W.addFusionSaga=function(data){
     s.decisionsTaken.push({decisionId:d.id,title:d.title,optionIndex:optionIndex,label:opt.label,tag:opt.tag,age:s.age,tone:opt.tone||''});
     const fl=d.id+':'+optionIndex;if(!s.flags.includes(fl))s.flags.push(fl);
     if(opt.flags)opt.flags.forEach(f=>{if(!s.flags.includes(f))s.flags.push(f);});
+    if(opt.fusionLean){s.fusionLeans=s.fusionLeans||{};const k=opt.fusionLean.key,a=s.fusionLeans[k]||[0,0,0];a[opt.fusionLean.route]+=Number(opt.fusionLean.points)||1;s.fusionLeans[k]=a;}
     if(!s.usedDecisions.includes(d.id))s.usedDecisions.push(d.id);
     if(opt.echo)s.echoes.push({id:d.id+':'+optionIndex,from:d.title,tag:opt.tag,dueAge:s.age+(opt.echo.after||5),text:opt.echo.text,effects:opt.echo.effects||{},longevity:opt.echo.longevity||0});
     // 自选支线：同一选择种下 2–3 个后续节点，到岁数必定兑现并写入标记，后续事件/选项可据此分叉。
@@ -13047,7 +13045,7 @@ W.addFusionSaga=function(data){
       if(best){e.rank=best.rank;e.rankLabel=best.rankLabel;e.rankColor=best.color;e.specialEnding={id:best.id,name:best.name,glyph:best.glyph,desc:best.desc,quote:best.quote,rank:best.rank};}
     }
     const fxKey=state.origin.mainId+'|'+(state.hidden.auxRevealed?state.origin.auxId:'');const fxRules=W.fusionEndingRules&&W.fusionEndingRules[fxKey];
-    if(fxRules){const hit=fxRules.find(r=>r.flags.every(f=>state.flags.includes(f)));if(hit){e.fusionEnding={id:fxKey,name:hit.name,desc:hit.desc,text:hit.text,quote:hit.quote};e.title='《'+hit.name+'》';e.paragraphs.push(hit.desc);e.paragraphs.push(hit.text);e.quote=hit.quote;e.specialEnding={id:'fusion:'+fxKey,name:hit.name,glyph:'融',desc:hit.desc,quote:hit.quote,rank:e.rank};}}
+    if(fxRules){let hit=null;if(fxRules.some(r=>typeof r.route==='number')){if(state.fusionLeans&&state.fusionLeans[fxKey]){const sc=fusionScores(state,fxKey);let best=0;for(let i=1;i<sc.length;i++)if(sc[i]>sc[best])best=i;hit=fxRules.find(r=>r.route===best)||null;} }else hit=fxRules.find(r=>r.flags&&r.flags.every(f=>state.flags.includes(f)));if(hit){const earned=e.age>=45&&['A','B','S','SS','SSS'].includes(e.rank);if(earned){e.fusionEnding={id:fxKey,name:hit.name,desc:hit.desc,text:hit.text,quote:hit.quote};e.title='《'+hit.name+'》';e.paragraphs.push(hit.desc);e.paragraphs.push(hit.text);e.quote=hit.quote;e.specialEnding={id:'fusion:'+fxKey,name:hit.name,glyph:'融',desc:hit.desc,quote:hit.quote,rank:e.rank};}else{e.fusionEndingPartial={id:fxKey,name:hit.name,desc:hit.desc};e.paragraphs.push('你曾在'+getGenre(state.origin.mainId).name+'与'+(W.genres.find(g=>g.id===state.origin.auxId)||{name:''}).name+'的交界处看见另一条路，它的名字本该叫【'+hit.name+'】。可那时你才'+e.age+'岁，修为、声望或命数都还撑不起那篇长卷，这一章只写到一半便匆匆搁笔。');}}}
     state.rngState=rng.state;return state;
   }
 
@@ -15440,7 +15438,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.3.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.4.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -15705,7 +15703,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.3.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.4.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
