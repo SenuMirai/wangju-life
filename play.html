@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.1.0「万象续章·改命」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
+  <meta name="description" content="《网剧人生模拟器》v2.2.0「两界相融」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -8260,6 +8260,8 @@ body { min-height: var(--app-vh); }
   
   
   
+  
+  
 <script>
 
 /* ---- src/content/00-schema.js ---- */
@@ -11889,7 +11891,13 @@ W.addV12Decisions=function(genre,rows){
   for(let k=0;k<p.length;k++){let s=p[k];if(genre!=='showbiz'){s=s.replace(/导演/g,'领队').replace(/剧本/g,'稿本');}if(ancient){s=s.replace(/合同/g,'契约').replace(/加班/g,'操劳').replace(/办公室/g,'公房').replace(/公司/g,'商行').replace(/老板/g,'东家').replace(/贷款/g,'欠款').replace(/蛋糕/g,'糕点').replace(/同学/g,'同窗').replace(/电视/g,'小戏台').replace(/冰箱/g,'冰窖').replace(/手机/g,'书信').replace(/大学/g,'书院').replace(/银行/g,'钱庄').replace(/超市/g,'集市');}p[k]=s;}
   const isRoot=i===0, branch=i<=5?'A':'B';
   function opt(side,off){const label=p[off],tag=p[off+1],result=p[off+2],echo=p[off+3];const after=2+((i+off+(side==='A'?0:1))%3);const eff=side==='A'?IA[i%IA.length]:IB[i%IB.length];const dest=side==='A'?DA[i%DA.length]:DB[i%DB.length];const farAfter=after+4+((i+(side==='B'?1:0))%2);const farText=side==='A'?'又过数年，当年“'+tag+'”留下的回响终于显出后劲：你在'+gname+'这条路上的名声与底气，都比旁人厚了一层，旧日认识的人也愿为你搭一把手。':'岁月兜转，那个“'+tag+'”的决定仍在改写你的故事：' + gname+'路上曾经埋下的缘法，在你没留意时悄悄替你挡下一劫，还引来一位意想不到的同行者。';return {label:label,tone:tag,tag:tag,immediate:Object.assign({},eff),result:result,destiny:Object.assign({},dest),flags:isRoot?['v12_'+genre+'_root'+side]:['v12_'+genre+'_'+i+side],echo:{after:after,text:echo,effects:side==='A'?{will:1,insight:1}:{luck:1,charm:1}},ripples:[{after:farAfter,text:farText,effects:side==='A'?{fame:3,will:1}:{luck:1,charm:1},flags:['v12_'+genre+'_'+i+side+'_far']}]};}
-  W.decisions.push({id:'v12_'+genre+'_'+i,genre:genre,title:p[0],setup:p[1],minAge:isRoot?16:MIN[Math.min(i<=5?i-1:i-6,MIN.length-1)],requiresFlag:isRoot?undefined:'v12_'+genre+'_root'+branch,options:[opt('A',2),opt('B',6)]});
+  const shadows=[
+   {label:'把知情的人推出去挡刀，自己吞下最大好处',tag:'借人上位',tone:'阴暗面',immediate:{fame:5,wealth:16,charm:-2,will:-2},result:'你巧妙把错处全引到别人身上，自己拿着好处全身而退。对方看你的最后一眼满是不可置信，你移开了视线。',echoText:'当年被你推出去挡刀的人熬过了低谷，带着你的把柄回来了。',echoEff:{fame:-8,charm:-3,will:-1}},
+   {label:'偷走对手的心血，抢先署上自己的名字',tag:'窃名夺利',tone:'阴暗面',immediate:{insight:1,fame:6,wealth:12,will:-2},result:'你趁夜拿走了那份未公开的成果，从此旁人只记住你的名字。只有你每次听见掌声都忍不住看向门外。',echoText:'真正的主人找上门，当着所有人一条条对上了原稿的日期。',echoEff:{fame:-10,will:-2,wealth:-12}},
+   {label:'拿最信任你的人做筹码，换一条捷径',tag:'负心求荣',tone:'阴暗面',immediate:{wealth:24,power:4,luck:1,charm:-2,will:-2},result:'你出卖了那句只对你说的秘密，换来一张通向高处的入场券。梯子结实，只是往上每踩一级，心里就凉一寸。',echoText:'那个曾把后背交给你的人，在最关键的路口递出了反证。',echoEff:{charm:-4,luck:-2,will:-2}},
+   {label:'借刀除去挡路者，装作自己全然无辜',tag:'借刀布局',tone:'阴暗面',immediate:{power:5,wealth:10,luck:1,will:-2},result:'你只在人耳边说了半句真话，剩下的事便有人替你做得干干净净。夜里你梦见一双眼睛，醒来却告诉自己成大事不拘小节。',echoText:'被借的那把刀琢磨过味来，转头把你的那句半真半假的话原样递了出去。',echoEff:{fame:-6,luck:-3,will:-2}}];
+  const sh=shadows[(i+(genre.length))%shadows.length];const shadow={label:sh.label,tone:sh.tone,tag:sh.tag,immediate:Object.assign({},sh.immediate),result:sh.result,destiny:{behind:1,rebel:1},flags:['v12_'+genre+'_'+i+'shadow'],echo:{after:3+(i%3),text:sh.echoText,effects:Object.assign({},sh.echoEff)},ripples:[{after:7+(i%3),text:'再后来，那件以“'+sh.tag+'”起头的事终于结出苦果：你得到了想要的，却发现要花更久去修补自己不认的那一面。',effects:{will:-2,charm:-1},flags:['v12_'+genre+'_'+i+'shadow_far']}]};
+  W.decisions.push({id:'v12_'+genre+'_'+i,genre:genre,title:p[0],setup:p[1],minAge:isRoot?16:MIN[Math.min(i<=5?i-1:i-6,MIN.length-1)],requiresFlag:isRoot?undefined:'v12_'+genre+'_root'+branch,options:[opt('A',2),opt('B',6),shadow]});
  });
 };
 })(typeof globalThis!=='undefined'?globalThis:this);
@@ -12350,6 +12358,58 @@ W.addV12Decisions('anime',[
 ['很多年后你成了漫画家，新作第一页是樱花树后的猫','编辑问为什么开场这么怪，你笑说那是我真的经历过。签售时一个白发老头牵着老太太来排队，掏出当年那张合照说，同学，值日表还没擦。','把签名写成当年活动室门牌，再偷偷画只白猫','永远放学','老头老太太笑得像高中生，白猫在他们肩后露了个鬼脸。你低头在签名旁添了一行小字：亲爱的读者，明天见。','后来漫画再版，最后一页多了一格：五个背影走在樱花树下，校服有点皱，脚步却轻快。画面外有人喊，快走啦，要迟到了！']
 ]);
 })(typeof globalThis!=='undefined'?globalThis:this);
+/* ---- src/content/zz-fusion-bridges-v22.js ---- */
+(function(root){'use strict';const W=root.WDLS=root.WDLS||{};
+// v2.2：主辅融合后的“共同世界”篇章。每对已配对世界共享4个衔接事件，只在辅线真正揭开后出现。
+// 这些不是简单把两套事件轮播：每一段都明确处理主世界规则与辅世界力量之间的摩擦、换算与融合。
+const T=[
+{m:'两股力量第一次在同一件事上碰面',f:(m,a)=>'你在'+m+'里按老规矩办事，'+a+'带来的变数却横插一脚。两股力量在一件小事上较劲，你权衡半天各让半步，竟拼出一条两边都认的新路。',e:{insight:1,will:1}},
+{m:'旧日轻视你的人，撞见融合后的你',f:(m,a)=>'有人在'+m+'里照旧拿老眼光拿捏你，却发现'+a+'早把你从不属于那里的位置挪开。你还没亮底牌，对方已从你的气度里读出：那套欺负人的把戏不灵了。',e:{charm:2,power:3,fame:3}},
+{m:'用辅世界的法子还主世界的债',f:(m,a)=>''+m+'留下的旧账追上门，你索性用'+a+'学到的手段拆解。旁人以为你要吃亏，你却在两张桌面之间挪走了最重那块石头，连旁观的行家都暗暗点头。',e:{insight:2,power:2}},
+{m:'当夜你为两个世界立下第一条新规矩',f:(m,a)=>'夜色里，你把'+m+'的旧例与'+a+'的新理并排写下，划去彼此冲突的部分。新规矩只有一条：在这段人生里，两种身份都由你自己调度，不再任谁把你推来搡去。',e:{will:2,luck:1}},
+{m:'融合后的日常终于不再别扭',f:(m,a)=>'起初你总怕'+m+'与'+a+'撞在一起会撕裂，如今却能顺手用这边补那边的缺。集市上没人看出你身上有两套章法，只见你做事越来越像自己。',e:{charm:1,insight:1,will:1}},
+{m:'有人慕名来问你怎么把两样活成一样',f:(m,a)=>'一个同样卡在两种出身之间的年轻人问你，'+m+'与'+a+'到底该选哪边。你指指灶上正沸的汤：火和水没打架，才煮出饭。各自为营才最耗人。',e:{charm:2,fame:4,insight:1}}
+];
+const SPECIAL={'palace|xiuxian':[
+{m:'仙朝宫墙内，灵气与品阶一同流动',f:()=>'这座宫城原是修仙皇朝，位份与修为皆可晋升。你按新修的吐纳法门行过一宫，原先趾高气扬的掌事姑姑见你周身灵气凝而不散，第一次主动让开半步。',e:{power:3,charm:2,will:1}},
+{m:'贵妃借禁令压你，你以仙法拆局',f:()=>'贵妃拿宫规逼你跪在阶前受训，你抬眼只见她袖中暗藏镇灵钉。你顺她力道轻轻一引，钉匕倒飞进她脚边金砖。满殿噤声，你理理裙摆：宫规我守，脏手别伸过来。',e:{power:5,insight:2,fame:3}},
+{m:'后宫升位要过宗门试炼',f:()=>'你从答应晋为婕妤，按仙朝旧例还需在御花园灵脉阵里稳过三炷香。旁人等着看你出丑，你却借丹毒未清的心境顺势洗经，修为与位份一起稳稳升了一阶。',e:{body:2,power:4,charm:1}},
+{m:'你让宫人也能修行',f:()=>'你请旨开女官试炼，把吐纳入门教给掖庭小宫女。太后骂你乱了尊卑，等边关急报传来，这些初通灵法的宫女整夜守住了宫门。从此宫里没人敢再随便打骂下面的人。',e:{charm:2,will:2,fame:5,insight:1}}
+]};
+let count=0;
+for(const [mainId,arr] of Object.entries(W.fusions)){
+ for(const p of arr){
+  if(!Array.isArray(p.age)||!EvalidAux(p.aux))continue;
+  const m=(W.genres.find(g=>g.id===mainId)||{name:mainId}).name,a=(W.genres.find(g=>g.id===p.aux)||{name:p.aux}).name;
+  const lines=SPECIAL[mainId+'|'+p.aux]||T;
+  lines.forEach(function(t,i){
+   const text=t.f(m,a);if(Array.from(text.replace(/\s+/g,'')).length>85||Array.from(text).length>85)console.warn('too long',mainId,p.aux,i,text.length);
+   count++;W.addEvents('fusion',[[Math.max(2,p.age[0]+1),Number.MAX_SAFE_INTEGER,13,text,t.e,{pair:[mainId,p.aux],longLife:true,tags:['融合衔接','新世界共处',m+'×'+a],fusionStage:i}]]);
+  });
+ }
+}
+function EvalidAux(id){return W.genres.some(g=>g.id===id);}
+W._fusionBridgeCount=count;
+})(typeof globalThis!=='undefined'?globalThis:this);
+/* ---- src/content/101-shadows-v22.js ---- */
+(function(root){'use strict';const W=root.WDLS=root.WDLS||{};
+// v2.2 阴影事件：命运不总顺着你。每一条都真实扣属性，且没有“看似惨实际加运”的假摔。
+const B=[];
+function M(a,b,w,text,eff,tags){B.push([a,b,w,text,eff,{misfortune:true,tags:['阴影事件'].concat(tags||[])}]);}
+M(16,70,12,'你信了熟人拍胸脯担保的“稳赚”门路，把积蓄投进去，结果对方卷款失联。你攥着合同站了半天，只学到一个贵道理：有些笑脸比风险本身更贵。',{wealth:-28,will:-1},['轻信']);
+M(18,75,11,'你熬夜赶出来的成果被同伴顺手署上自己名字，还反过来说你拖后腿。你气得手抖却没留证据，只能眼睁睁看别人领走属于你的掌声。',{fame:-6,will:-2},['抢功']);
+M(8,80,10,'你仗着年轻逞强搬重物，腰背“咔”地一声，之后每逢阴雨就酸痛。那点没说出口的好强，换来从此要学会慢一点。',{body:-2,power:-3},['逞强伤身']);
+M(20,82,10,'你为帮朋友作保，对方却连夜跑路。债主找上门，你卖了攒了多年的物件才堵上窟窿，连原本计划的安稳日子也一并泡了汤。',{wealth:-35,luck:-1},['担保背债']);
+M(12,85,10,'你最信任的人在背后添油加醋，把一句无心的话传成恶意。原本要好的几个人忽然都疏远你，你解释半天，只听见门关上的声音。',{charm:-2,fame:-4,will:-1},['流言伤人']);
+M(18,78,10,'集市上有人故意撞你一下，转眼你怀里的钱袋就空了。你追出两条街，只看见对方拐进人群，连带原本要办的正事也耽搁了。',{wealth:-18,will:-1},['遭窃']);
+M(15,75,10,'你连日操劳又舍不得歇，夜里忽然病势汹汹地倒下，醒来已是几天后。病去如抽丝，原本能争一争的机会也只好拱手让人。',{body:-3,power:-3,wealth:-10},['积劳成疾']);
+M(20,84,10,'你一时嘴快，把该藏在心里的话当众说了出来。席间忽然安静，有人脸色发白，你也从此多了一位记恨很久的对手。',{charm:-2,fame:-2,luck:-1},['祸从口出']);
+M(14,88,10,'一场骤雨把你晾在院里的收成和旧书全泡了水。你连夜抢收，仍损失大半。坐在地上看发霉的纸页，你第一次明白有些事真不由人。',{wealth:-20,will:-1},['天灾']);
+M(22,90,9,'你信错了师傅，把最重要的手艺交给一个会奉承的人。那人出师转头就抢你饭碗，还到处说你的本事早已不如他。',{wealth:-22,fame:-5,insight:-1},['识人不清']);
+M(10,80,10,'你沉迷一场虚头巴脑的攀比，借钱买下根本用不上的排场。等账单堆起来，你才发觉旁人早把热闹忘了，只有债记得你。',{wealth:-30,will:-2,charm:-1},['虚荣负债']);
+M(30,90,9,'多年老友为一笔钱同你翻脸，临走还带走你半个人脉。你坐在空了的茶桌边收拾杯子，胸口堵得慌，却连恨都提不起劲。',{charm:-2,fame:-4,will:-2},['反目']);
+W.addEvents('generic',B);
+})(typeof globalThis!=='undefined'?globalThis:this);
 /* ---- src/engine.js ---- */
 (function (root) {
   'use strict';
@@ -12641,7 +12701,11 @@ W.addV12Decisions('anime',[
       if(state.age<ev.age[0]||state.age>ev.age[1])return false;
       return !state.usedEvents.includes(ev.id);
     }
-    if(ev.gfId){
+    if(ev.pair){
+      // 融合衔接事件：只在对应主辅世界都揭开、二者真正共处以后才发生。
+      if(opts.gfOnly)return false;
+      if(state.origin.mainId!==ev.pair[0]||state.origin.auxId!==ev.pair[1]||!state.hidden.auxRevealed)return false;
+    } else if(ev.gfId){
       // 命外之物的专属事件：只有真正觉醒、且正是这一件转机时才进入候选。
       if(!state.hidden.goldenAwakened||state.hidden.goldenId!==ev.gfId)return false;
     } else {
@@ -12662,6 +12726,8 @@ W.addV12Decisions('anime',[
     if(state.usedEvents.includes(ev.id))return false;
     if(ev.repeatable&&ev.id===state.lastEventId)return false;
     if(ev.reqStats){for(const k in ev.reqStats)if((state.stats[k]||0)<ev.reqStats[k])return false;}
+    // 融合后已拥有超凡力量的你，不再随机遭旧式掌嘴/罚跪/克扣戏码；世界要按新身份重新对待你。
+    if(!ev.pair&&!ev.gfId&&state.hidden.auxRevealed&&(state.stats.power||0)>=18&&/(掌嘴|打骂|被.{0,4}(打|骂|罚跪|欺负|羞辱|嘲笑|克扣)|罚跪|克扣|睡柴房|吃剩饭)/.test(ev.text||''))return false;
     if(ev.requireFlags&&!ev.requireFlags.every(f=>state.flags.includes(f)))return false;
     if(ev.forbidFlags&&ev.forbidFlags.some(f=>state.flags.includes(f)))return false;
     return true;
@@ -12681,14 +12747,14 @@ W.addV12Decisions('anime',[
     }
     const mainId=state.origin.mainId,auxId=state.origin.auxId;
     const revealed=!!(auxId&&state.hidden.auxRevealed);
-    const groups={main:[],aux:[],generic:[],gf:[]};
+    const groups={main:[],aux:[],generic:[],gf:[],bridge:[]};
     W.events.forEach(function(ev){
       if(ev.age[0]===0&&ev.age[1]===0)return;
       if(!eventAllowed(ev,state))return;
-      if(ev.gfId)groups.gf.push(ev);else if(ev.genre===mainId)groups.main.push(ev);else if(ev.genre===auxId&&revealed)groups.aux.push(ev);else groups.generic.push(ev);
+      if(ev.pair)groups.bridge.push(ev);else if(ev.gfId)groups.gf.push(ev);else if(ev.genre===mainId)groups.main.push(ev);else if(ev.genre===auxId&&revealed)groups.aux.push(ev);else groups.generic.push(ev);
     });
     // 转机觉醒后，专属事件以高权重进入每年的候选；它是改写剧情的一股活力量，不是面板上的摆设。
-    const factors=revealed?{main:6.0,aux:2.0,generic:0.25,gf:0.8}:{main:6.2,generic:0.25,gf:0.8};
+    const factors=revealed?{bridge:22.0,main:1.6,aux:1.1,generic:0.08,gf:0.7}:{main:6.2,generic:0.25,gf:0.8};
     const cats=Object.keys(factors).filter(c=>groups[c].length>0);
     if(!cats.length)return fallbackEvent(state);
     const totals={};cats.forEach(c=>{totals[c]=groups[c].reduce((n,e)=>n+(Number(e.weight)||10),0)*factors[c];});
@@ -12704,9 +12770,10 @@ W.addV12Decisions('anime',[
   function fallbackEvent(state){return {id:'fallback:'+state.age,genre:'generic',text:'这一年没什么大事。你照常吃饭、睡觉，把眼前的小麻烦一件件收拾好。',effects:{will:1},tags:['平常一年'],fallback:true};}
 
   function eventLine(state,ev,kind,rng){
-    const actualKind=kind==='event'&&ev.gfId?'gf':kind;
+    const actualKind=ev.pair?'fusion':(kind==='event'&&ev.gfId?'gf':kind);
     const gf=ev.gfId?getGolden(ev.gfId):null;
-    const src=gf?'命外之物的手笔 · '+gf.name:(ev.fallback?'日子':(kind==='birth'?'你出生了':kind==='twist'?'意料之外':'人生经历'));
+    const pairNames=ev.pair?ev.pair.map(id=>getGenre(id).name).join(' × '):'';
+    const src=ev.pair?'两界相融 · '+pairNames:(gf?'命外之物的手笔 · '+gf.name:(ev.fallback?'日子':(kind==='birth'?'你出生了':kind==='twist'?'意料之外':'人生经历')));
     const meta={age:state.age,source:src+(ev.fallback?'':' · '+ev.text.slice(0,14)),reason:ev.text,kind:actualKind==='birth'?'event':actualKind};
     const changes=applyEffects(state,ev.effects,meta,null,rng);
     if(ev.longevity)applyLongevity(state,ev.longevity,'经历 · '+ev.text.slice(0,12));
@@ -15307,7 +15374,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.1.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.2.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -15439,6 +15506,7 @@ var qrcode = function() {
     if (line.kind === 'gender-turn') return ['命途转弯', '◐'];
     if (line.kind === 'twist') return ['半路叩门', '◇'];
     if (line.kind === 'echo') return ['那年种下的因', '↩'];
+    if (line.kind === 'fusion') return ['两界相融', '✦']; 
     if (line.kind === 'ripple') return ['你选的那条路 · ' + (line.tags && line.tags[2] ? line.tags[2] : ''), '↯'];
     if (line.kind === 'choice-result') return ['你选的路 · ' + (line.tags && line.tags[0] ? line.tags[0] : ''), '◆'];
     if (line.kind === 'revive') return ['又被拉回来了', '✧'];
@@ -15571,7 +15639,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.1.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.2.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
