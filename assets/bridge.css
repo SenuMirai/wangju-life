@@ -1,0 +1,71 @@
+/* v0.8 增长桥接层的独立样式。只用 .wjg- 前缀，避免覆盖游戏自身主题。 */
+.wjg-fab {
+  --wjg-ink: #17130f; --wjg-paper: #f4ecdc; --wjg-cream: #fff4df; --wjg-red: #b33b2e; --wjg-muted: #706354;
+  position: relative; margin: 10px auto 28px;
+  display: flex; width: fit-content; align-items: center; gap: 8px; padding: 10px 14px; background: var(--wjg-paper); color: var(--wjg-ink);
+  border: 1px solid #8f7a5c; border-radius: 999px; box-shadow: 0 7px 22px rgba(0, 0, 0, .35);
+  font: 700 12px/1.3 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; cursor: pointer;
+}
+.wjg-fab:hover { background: var(--wjg-cream); }
+.wjg-fab-dot { width: 7px; height: 7px; background: var(--wjg-red); border-radius: 50%; box-shadow: 0 0 0 3px rgba(179, 59, 46, .16); }
+.wjg-fab-short { display: none; }
+
+.wjg-notice {
+  --wjg-ink: #17130f; --wjg-paper: #f4ecdc; --wjg-red: #b33b2e; --wjg-muted: #706354;
+  position: fixed; left: 50%; top: 12px; z-index: 70; width: min(680px, calc(100vw - 28px)); padding: 13px 44px 13px 16px;
+  background: var(--wjg-paper); color: var(--wjg-ink); border-left: 4px solid var(--wjg-red); box-shadow: 0 12px 34px rgba(0, 0, 0, .28);
+  font: 400 13px/1.7 "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  transform: translate(-50%, -150%); opacity: 0; visibility: hidden;
+  transition: transform .22s ease, opacity .22s ease, visibility 0s linear .22s;
+}
+.wjg-notice.is-show { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition: transform .22s ease, opacity .22s ease; }
+.wjg-notice-close { position: absolute; right: 8px; top: 6px; width: 32px; height: 32px; border: 0; background: transparent; font-size: 22px; cursor: pointer; color: var(--wjg-muted); }
+
+.wjg-dialog {
+  --wjg-ink: #17130f; --wjg-paper: #f4ecdc; --wjg-cream: #fff4df; --wjg-red: #b33b2e; --wjg-red-deep: #8f2a21; --wjg-gold: #b98a48; --wjg-muted: #706354; --wjg-line: rgba(23, 19, 15, .16); --wjg-line-strong: rgba(23, 19, 15, .36);
+  width: min(560px, calc(100vw - 24px)); max-height: min(86vh, 760px); margin: auto auto 0; padding: 0; color: var(--wjg-ink); background: var(--wjg-paper);
+  border: 1px solid var(--wjg-line-strong); border-bottom: 0; border-radius: 16px 16px 0 0; box-shadow: 0 -18px 60px rgba(0, 0, 0, .28); overflow: hidden;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif; text-align: left;
+}
+.wjg-dialog:not([open]) { display: none; }
+.wjg-dialog::backdrop { background: rgba(7, 7, 9, .56); backdrop-filter: blur(2px); }
+.wjg-drawer-inner { display: flex; flex-direction: column; max-height: min(86vh, 760px); }
+.wjg-drawer-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 22px 15px; border-bottom: 1px solid var(--wjg-line); }
+.wjg-kicker { margin: 0 0 5px; color: var(--wjg-red-deep); font: 600 10px/1.5 "Cascadia Mono", Consolas, monospace; letter-spacing: .08em; }
+.wjg-drawer-head h2 { margin: 0; font-family: "Songti SC", "STSong", SimSun, serif; font-size: 27px; line-height: 1.25; font-weight: 900; }
+.wjg-drawer-close { flex: 0 0 auto; width: 36px; height: 36px; border: 1px solid var(--wjg-line-strong); border-radius: 50%; background: transparent; color: var(--wjg-ink); font-size: 23px; line-height: 1; cursor: pointer; }
+.wjg-drawer-body { padding: 18px 22px 24px; overflow-y: auto; }
+.wjg-status { display: grid; grid-template-columns: auto 1fr; gap: 7px 14px; margin: 0; padding: 14px 15px; background: #ece1cb; border-left: 3px solid var(--wjg-gold); font-size: 13px; }
+.wjg-status dt { color: var(--wjg-muted); }
+.wjg-status dd { margin: 0; min-width: 0; overflow-wrap: anywhere; font-family: "Cascadia Mono", Consolas, monospace; font-size: 12px; }
+.wjg-lead { margin: 17px 0 10px; font-size: 13px; line-height: 1.8; color: #4f4235; }
+.wjg-link-box { padding: 11px 12px; background: #fff9ec; border: 1px dashed #bda987; font: 400 11px/1.65 "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; color: #4a3a2b; }
+.wjg-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.wjg-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 7px 13px; border: 1px solid transparent; border-radius: 2px; font: 700 13px/1.3 "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; text-decoration: none; cursor: pointer; }
+.wjg-btn-primary { background: var(--wjg-ink); color: var(--wjg-cream); border-color: var(--wjg-ink); }
+.wjg-btn-primary:hover { background: var(--wjg-red); border-color: var(--wjg-red); }
+.wjg-btn-outline { background: transparent; color: var(--wjg-ink); border-color: var(--wjg-line-strong); }
+.wjg-btn-outline:hover { background: rgba(255, 255, 255, .28); border-color: var(--wjg-ink); }
+.wjg-btn:disabled { opacity: .45; cursor: not-allowed; }
+.wjg-mini-title { margin: 22px 0 8px; font-family: "Songti SC", "STSong", SimSun, serif; font-size: 19px; font-weight: 700; }
+.wjg-stats { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 11px; }
+.wjg-stats li { padding: 4px 8px; border: 1px solid var(--wjg-line); color: #544638; }
+.wjg-events { margin: 0; padding: 0; list-style: none; font: 400 10px/1.6 "Cascadia Mono", Consolas, monospace; color: var(--wjg-muted); }
+.wjg-events li { padding: 6px 0; border-bottom: 1px solid var(--wjg-line); overflow-wrap: anywhere; }
+.wjg-foot { margin: 16px 0 0; font-size: 11px; color: var(--wjg-muted); line-height: 1.75; }
+.wjg-foot strong { color: var(--wjg-red-deep); }
+@media (min-width: 700px) {
+  .wjg-dialog { margin: auto; border-bottom: 1px solid var(--wjg-line-strong); border-radius: 14px; }
+}
+@media (max-width: 560px) {
+  .wjg-fab { padding: 9px 11px; font-size: 11px; }
+  .wjg-fab-full { display: none; }
+  .wjg-fab-short { display: inline; }
+  .wjg-drawer-head { padding: 18px 16px 13px; }
+  .wjg-drawer-head h2 { font-size: 24px; }
+  .wjg-drawer-body { padding: 16px 16px 22px; }
+  .wjg-actions .wjg-btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wjg-notice, .wjg-notice.is-show { transition-duration: .001ms !important; }
+}
