@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.6.0「一眼会玩」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
+  <meta name="description" content="《网剧人生模拟器》v2.6.1「一眼会玩」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -12562,7 +12562,7 @@ W.addFusionSaga=function(data){
     { key:'insight', name:'悟性', glyph:'悟', core:true, desc:'学东西、看破局面、想明白事情的脑子。' },
     { key:'charm', name:'魅力', glyph:'魅', core:true, desc:'让人愿意多看你一眼、多听你说一句的本事。' },
     { key:'will', name:'心性', glyph:'心', core:true, desc:'被日子按在地上时，还能不能把自己捞起来。' },
-    { key:'luck', name:'气运', glyph:'运', core:true, desc:'说不清道不明的好运。有时，它就体现在你能多走几步。' },
+    { key:'luck', name:'机遇', glyph:'运', core:true, desc:'碰上好事、解锁隐藏选项的可能。有时，它就体现在你能多走几步、多遇一次机会。' },
     { key:'power', name:'战力', glyph:'战', core:false, desc:'遇到正面冲突时，你有多能打、多能扛。' },
     { key:'fame', name:'名气', glyph:'名', core:false, desc:'有多少人知道你、记得你、提起你。' },
     { key:'wealth', name:'资产', glyph:'财', core:false, desc:'手头的积蓄与家底，可以为负。' }
@@ -15475,7 +15475,7 @@ var qrcode = function() {
     insight:[[3,'榆木脑袋'],[8,'偶尔开窍'],[15,'一点就透'],[24,'心思通透'],[38,'算无遗策'],[60,'近乎妖孽'],[Infinity,'洞悉天机']],
     charm:[[3,'丢人堆里找不着'],[8,'干净顺眼'],[15,'招人喜欢'],[24,'走到哪都亮眼'],[38,'一见难忘'],[60,'颠倒众生'],[Infinity,'神颜降世']],
     will:[[3,'一碰就碎'],[8,'还算扛事'],[15,'稳得住'],[24,'心志坚定'],[38,'泰山崩前不变色'],[60,'百劫不磨'],[Infinity,'道心如铁']],
-    luck:[[3,'喝凉水塞牙'],[8,'平平无奇'],[15,'小有福气'],[24,'总能逢凶化吉'],[38,'天选锦鲤'],[60,'气运之子'],[Infinity,'天道亲闺女/亲儿子']],
+    luck:[[3,'常踩小坑'],[8,'平平无奇'],[15,'有点小确幸'],[24,'常遇好事'],[38,'欧气满满'],[60,'幸运锦鲤'],[Infinity,'意外之喜常客']],
     power:[[3,'手无缚鸡之力'],[10,'能对付两三个'],[22,'不好惹'],[40,'能打一群'],[80,'万人莫敌'],[150,'人形天灾'],[Infinity,'一怒山河变色']],
     fame:[[3,'无人知晓'],[15,'街坊脸熟'],[50,'小有名气'],[120,'名动一方'],[260,'天下闻名'],[500,'活着的传说'],[Infinity,'名字本身就是传奇']],
     wealth:[[0,'两手空空'],[20,'捉襟见肘'],[60,'小有积蓄'],[150,'吃穿不愁'],[300,'家底殷实'],[600,'富甲一方'],[Infinity,'富可敌国']]
@@ -15519,7 +15519,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.6.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.6.1 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -15627,7 +15627,7 @@ var qrcode = function() {
       return '<div class="alloc-row" data-key="' + k + '"><div class="alloc-head"><span class="alloc-glyph">' + st.glyph + '</span><div><h3>' + st.name + '</h3><p>' + st.desc + '</p></div></div><div class="alloc-control"><button type="button" class="alloc-btn" data-action="alloc-dec" data-key="' + k + '" aria-label="减少' + st.name + '"' + (v <= 0 ? ' disabled' : '') + '>−</button><div class="pips" aria-label="' + st.name + ' ' + v + ' 点">' + pips + '</div><button type="button" class="alloc-btn" data-action="alloc-inc" data-key="' + k + '" aria-label="增加' + st.name + '"' + (v >= 10 || remaining <= 0 ? ' disabled' : '') + '>+</button><b class="alloc-value">' + v + '</b></div></div>';
     }).join('');
     const previewChips = E.CORE_KEYS.concat(E.DERIVED_KEYS).map(function (k) { return '<span class="preview-chip"><small>' + statName(k) + '</small><b>' + preview[k] + '</b></span>'; }).join('');
-    return '<section class="setup-head"><div class="eyebrow">第三步 · 你的底子</div><h1>这二十点，<em>是你与生俱来的。</em></h1><p>分给五样本钱。体力与气运不只决定眼下，也悄悄影响你能走多远；但没人能因此算出你的寿数。剩下的，交给遇见的事。</p></section>' +
+    return '<section class="setup-head"><div class="eyebrow">第三步 · 你的底子</div><h1>这二十点，<em>是你与生俱来的。</em></h1><p>分给五样本钱。体力与机遇不只决定眼下，也悄悄影响你能走多远；但没人能因此算出你的寿数。剩下的，交给遇见的事。</p></section>' +
       '<div class="allocate-layout"><div class="alloc-panel">' + rows + '</div><aside class="alloc-side"><div class="alloc-side-head"><span>还剩</span><b class="alloc-remaining' + (remaining === 0 ? ' is-zero' : '') + '">' + remaining + '</b><span>点</span></div><div class="preview-box"><h3>出生时的底子</h3><p>加点与天赋已计入。战力、名气、资产会由五维折算。</p><div class="preview-chips">' + previewChips + '</div></div><div class="alloc-tip">不用急，点数分配完才能出生。想不好，可以先点“都分一点”。</div></aside></div>' +
       '<div class="setup-footer"><span class="setup-count">已分配 <b>' + total + '</b> / 20</span><div class="setup-footer-actions"><button class="btn btn-outline" data-action="balance-allocation">都分一点</button><button class="btn btn-red" data-action="begin-life"' + (remaining !== 0 ? ' disabled' : '') + '>走进这一生<span class="btn-arrow">→</span></button></div></div>';
   }
@@ -15750,7 +15750,7 @@ var qrcode = function() {
   function helpModal() {
     const html = '<div class="modal-eyebrow">怎么玩</div><h2 class="modal-title">你只是来过这一生</h2>' +
       '<p class="modal-lead">没有事先写好的答案，也没有人提前告诉你这一回是什么故事。你要做的只有几件事：定下自己以什么模样来，挑好带来的本事，分好起点，然后一步一步往前走。</p>' +
-      '<ol class="help-list"><li><b>先定下：你是男孩，还是女孩。</b><span>这是很重要的一项。它不会给五维或寿数加减点，却决定别人怎样称呼你、你的身体会经历什么、婚恋与哪些世界会向你敞开。有些世界只向某一性别开放；有些会在半路让你换一副身体，之后的事件与称谓会跟着当前性别走。</span></li><li><b>再从十件天赋里选三件。</b><span>天赋只影响你的身体、脑子、脾气和运气，不会泄露这一局的世界。</span></li><li><b>把二十点分给体力、悟性、魅力、心性、气运。</b><span>体力与气运不仅决定眼下，也悄悄影响这一生能走多远。具体能走多远，游戏不会告诉你。</span></li><li><b>出生后，一岁只走一步。</b><span>每一年只给一两笔，替你把画面立住。按“又长一岁”或空格键推进；也可以“让岁月自流”，遇到抉择会自动停下。</span></li><li><b>题材不预告，结局才揭晓。</b><span>这一局可能是单一世界，也可能主题材走到半路，被另一段具体事件牵出辅题材。事件不贴标签，你只管经历。</span></li><li><b>金手指不看开局，看命。</b><span>它随机在某个年纪因某件事觉醒：可能儿时、青年、中年，也可能快走到头才来，甚至一辈子都不来。来了，界面右侧才会出现。</span></li><li><b>命数不可见，但并非不由你。</b><span>界面里没有寿元数字，也没有进度条。科技药物、修仙、飞升、数字生命、重生、异世界转生、变身种族、成神都可能改写你能走多远，意外与疾病也会。</span></li></ol>' +
+      '<ol class="help-list"><li><b>先定下：你是男孩，还是女孩。</b><span>这是很重要的一项。它不会给五维或寿数加减点，却决定别人怎样称呼你、你的身体会经历什么、婚恋与哪些世界会向你敞开。有些世界只向某一性别开放；有些会在半路让你换一副身体，之后的事件与称谓会跟着当前性别走。</span></li><li><b>再从十件天赋里选三件。</b><span>天赋只影响你的身体、脑子、脾气和运气，不会泄露这一局的世界。</span></li><li><b>把二十点分给体力、悟性、魅力、心性、机遇。</b><span>体力与机遇不仅决定眼下，也悄悄影响这一生能走多远。具体能走多远，游戏不会告诉你。</span></li><li><b>出生后，一岁只走一步。</b><span>每一年只给一两笔，替你把画面立住。按“又长一岁”或空格键推进；也可以“让岁月自流”，遇到抉择会自动停下。</span></li><li><b>题材不预告，结局才揭晓。</b><span>这一局可能是单一世界，也可能主题材走到半路，被另一段具体事件牵出辅题材。事件不贴标签，你只管经历。</span></li><li><b>金手指不看开局，看命。</b><span>它随机在某个年纪因某件事觉醒：可能儿时、青年、中年，也可能快走到头才来，甚至一辈子都不来。来了，界面右侧才会出现。</span></li><li><b>命数不可见，但并非不由你。</b><span>界面里没有寿元数字，也没有进度条。科技药物、修仙、飞升、数字生命、重生、异世界转生、变身种族、成神都可能改写你能走多远，意外与疾病也会。</span></li></ol>' +
       '<div class="help-callout">重大岔路选定后不会回头。多年以后，有些选择会带着结果回来找你——到那时，你才会知道当年种下了什么。</div><div class="modal-footer"><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>';
     return modalShell(html, 'help-modal');
   }
@@ -15782,7 +15782,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.6.0「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.6.1「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
