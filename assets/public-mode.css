@@ -1,6 +1,0 @@
-/* 公开测试版模式：仅由 deploy/public-site 构建加载；本地完整 v0.9 原件/原型不加载本文件。 */
-html.wjg-public-mode [data-action="open-sponsor"],
-html.wjg-public-mode .sponsor-modal,
-html.wjg-public-mode .about-sponsor-figure .about-sponsor-qr {
-  display: none !important;
-}
