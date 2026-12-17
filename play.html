@@ -12824,7 +12824,9 @@ W.addEvents('generic',B);
   }
   function chooseDecision(state,rng){
     if(state.pendingDecision)return;
-    const active=new Set([state.origin.mainId]);if(state.hidden.auxRevealed&&state.origin.auxId)active.add(state.origin.auxId);
+    // 有专属融合篇章的配对：辅线揭开后，下一次人生岔路优先让玩家决定两种规则如何共处，而不是继续随机无关抉择。
+    if(state.hidden.auxRevealed&&state.origin.auxId){const fkey='fx:'+state.origin.mainId+':'+state.origin.auxId;const fxCands=W.decisions.filter(d=>d.genre===fkey&&!state.usedDecisions.includes(d.id)&&state.age>=(d.minAge||16)&&(!d.requiresFlag||state.flags.includes(d.requiresFlag)));if(fxCands.length){state.pendingDecision={id:fxCands[0].id,age:state.age};return;}}
+    const active=new Set([state.origin.mainId]);if(state.hidden.auxRevealed&&state.origin.auxId){active.add(state.origin.auxId);active.add('fx:'+state.origin.mainId+':'+state.origin.auxId);}
     let cands=W.decisions.filter(d=>d.genre!=='generic'&&active.has(d.genre)&&!state.usedDecisions.includes(d.id)&&state.age>=(d.minAge||16)&&!(d.forbidAuxRevealed&&state.hidden.auxRevealed)&&(!d.requiresFlag||state.flags.includes(d.requiresFlag)));
     if(cands.length){
       const d=pickWeighted(rng,cands,d=>d.genre===state.origin.mainId?1.3:1.0);
@@ -12982,6 +12984,8 @@ W.addEvents('generic',B);
       for(const c of W.transcendentEndings){if(c.genre!==e.mainId)continue;const v=state.stats[c.key]||0;const ok=(c.rank==='SS'&&(v>=c.need||e.age>=150))||(c.rank==='SSS'&&(v>=c.need||e.age>=220));if(ok&&(!best||c.rank==='SSS'))best=c;}
       if(best){e.rank=best.rank;e.rankLabel=best.rankLabel;e.rankColor=best.color;e.specialEnding={id:best.id,name:best.name,glyph:best.glyph,desc:best.desc,quote:best.quote,rank:best.rank};}
     }
+    const fxKey=state.origin.mainId+'|'+(state.hidden.auxRevealed?state.origin.auxId:'');const fxRules=W.fusionEndingRules&&W.fusionEndingRules[fxKey];
+    if(fxRules){const hit=fxRules.find(r=>r.flags.every(f=>state.flags.includes(f)));if(hit){e.fusionEnding={id:fxKey,name:hit.name,desc:hit.desc,text:hit.text,quote:hit.quote};e.title='《'+hit.name+'》';e.paragraphs.push(hit.desc);e.paragraphs.push(hit.text);e.quote=hit.quote;e.specialEnding={id:'fusion:'+fxKey,name:hit.name,glyph:'融',desc:hit.desc,quote:hit.quote,rank:e.rank};}}
     state.rngState=rng.state;return state;
   }
 
