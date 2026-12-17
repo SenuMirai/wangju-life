@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.6.1「一眼会玩」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
+  <meta name="description" content="《网剧人生模拟器》v2.6.2「五维顺口」：千宇·未来作品，一局几分钟的离线中文文字人生模拟。30个隐藏题材、1033个事件、103段岔路、28种转机；不预告题材、不显示寿元。手机支持长按屏幕自动流逝、按住右滑提速、底部完整状态面板与可晒人生战报。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -8478,56 +8478,56 @@ body { min-height: var(--app-vh); }
   // 这些是出生时就能看见的天赋，不包含任何会暴露隐藏世界的信息。
   W.talents = [
     { id:'t001', name:'身强体壮', rarity:0, desc:'体力 +1。从小很少生病。', mods:{ stats:{ body:1 } } },
-    { id:'t002', name:'记性好', rarity:0, desc:'悟性 +1。看过的东西不容易忘。', mods:{ stats:{ insight:1 } } },
+    { id:'t002', name:'记性好', rarity:0, desc:'才智 +1。看过的东西不容易忘。', mods:{ stats:{ insight:1 } } },
     { id:'t003', name:'眉清目秀', rarity:0, desc:'魅力 +1。长辈见了总愿意多夸一句。', mods:{ stats:{ charm:1 } } },
-    { id:'t004', name:'心宽', rarity:0, desc:'心性 +1。天大的事先睡一觉再说。', mods:{ stats:{ will:1 } } },
+    { id:'t004', name:'心宽', rarity:0, desc:'心态 +1。天大的事先睡一觉再说。', mods:{ stats:{ will:1 } } },
     { id:'t005', name:'小有福气', rarity:0, desc:'气运 +1。摔一跤常能捡到点小东西。', mods:{ stats:{ luck:1 } } },
-    { id:'t006', name:'夜猫子', rarity:0, desc:'悟性 +1，体力 -1。越到夜里脑子越清楚。', mods:{ stats:{ insight:1, body:-1 } } },
+    { id:'t006', name:'夜猫子', rarity:0, desc:'才智 +1，体力 -1。越到夜里脑子越清楚。', mods:{ stats:{ insight:1, body:-1 } } },
     { id:'t007', name:'脸皮厚', rarity:0, desc:'魅力 +1。当众出糗也能跟着别人一起笑。', mods:{ stats:{ charm:1 } } },
-    { id:'t008', name:'倔脾气', rarity:0, desc:'心性 +1。认准的事十头牛都拉不回来。', mods:{ stats:{ will:1 } } },
+    { id:'t008', name:'倔脾气', rarity:0, desc:'心态 +1。认准的事十头牛都拉不回来。', mods:{ stats:{ will:1 } } },
     { id:'t009', name:'手气不错', rarity:0, desc:'气运 +1。抽奖总比别人多一包纸。', mods:{ stats:{ luck:1 } } },
-    { id:'t010', name:'耳根软', rarity:0, desc:'魅力 +1，心性 -1。别人一求，你就不好意思拒绝。', mods:{ stats:{ charm:1, will:-1 } } },
-    { id:'t011', name:'玻璃心', rarity:0, desc:'悟性 +1，心性 -1。一句重话能想半宿。', mods:{ stats:{ insight:1, will:-1 } } },
-    { id:'t012', name:'粗枝大叶', rarity:0, desc:'心性 +1，悟性 -1。烦恼通常不过夜。', mods:{ stats:{ will:1, insight:-1 } } },
+    { id:'t010', name:'耳根软', rarity:0, desc:'魅力 +1，心态 -1。别人一求，你就不好意思拒绝。', mods:{ stats:{ charm:1, will:-1 } } },
+    { id:'t011', name:'玻璃心', rarity:0, desc:'才智 +1，心态 -1。一句重话能想半宿。', mods:{ stats:{ insight:1, will:-1 } } },
+    { id:'t012', name:'粗枝大叶', rarity:0, desc:'心态 +1，才智 -1。烦恼通常不过夜。', mods:{ stats:{ will:1, insight:-1 } } },
     { id:'t013', name:'嘴甜', rarity:0, desc:'魅力 +1。开口先叫人，办事顺三分。', mods:{ stats:{ charm:1 } } },
-    { id:'t014', name:'骨头硬', rarity:0, desc:'心性 +1。疼能忍，累能扛。', mods:{ stats:{ will:1 } } },
+    { id:'t014', name:'骨头硬', rarity:0, desc:'心态 +1。疼能忍，累能扛。', mods:{ stats:{ will:1 } } },
     { id:'t015', name:'精力充沛', rarity:0, desc:'体力 +1。一天跑三趟不带喘。', mods:{ stats:{ body:1 } } },
-    { id:'t016', name:'心软', rarity:0, desc:'魅力 +1，心性 -1。见不得别人为难。', mods:{ stats:{ charm:1, will:-1 } } },
+    { id:'t016', name:'心软', rarity:0, desc:'魅力 +1，心态 -1。见不得别人为难。', mods:{ stats:{ charm:1, will:-1 } } },
 
     { id:'t101', name:'福星高照', rarity:1, desc:'气运 +2。遇到坏事也常能留一线转机。', mods:{ stats:{ luck:2 } } },
     { id:'t102', name:'体魄过人', rarity:1, desc:'体力 +2。从小病假都比别人少。', mods:{ stats:{ body:2 } } },
     { id:'t103', name:'明眸善睐', rarity:1, desc:'魅力 +2。还没开口，别人就愿意多听两句。', mods:{ stats:{ charm:2 } } },
-    { id:'t104', name:'脑筋转得快', rarity:1, desc:'悟性 +2。老师的问题还没问完，你已经想到答案。', mods:{ stats:{ insight:2 } } },
-    { id:'t105', name:'铁打的心', rarity:1, desc:'心性 +2。别人慌作一团，你还能慢慢吃饭。', mods:{ stats:{ will:2 } } },
+    { id:'t104', name:'脑筋转得快', rarity:1, desc:'才智 +2。老师的问题还没问完，你已经想到答案。', mods:{ stats:{ insight:2 } } },
+    { id:'t105', name:'铁打的心', rarity:1, desc:'心态 +2。别人慌作一团，你还能慢慢吃饭。', mods:{ stats:{ will:2 } } },
     { id:'t106', name:'财运不错', rarity:1, desc:'开局资产 +30；以后资产变化 ×1.1。', mods:{ stats:{ wealth:30 }, mult:{ wealth:1.1 } } },
-    { id:'t107', name:'定力十足', rarity:1, desc:'心性 +1，体力 +1。坐得住，也熬得动。', mods:{ stats:{ will:1, body:1 } } },
-    { id:'t108', name:'每天进步一点', rarity:1, desc:'每满 5 岁，悟性 +1。', mods:{ periodic:[{ every:5, effects:{ insight:1 }, title:'厚积薄发' }] } },
-    { id:'t109', name:'关键时刻不怵', rarity:1, desc:'悟性 +1，心性 +1。越到大事越清醒。', mods:{ stats:{ insight:1, will:1 } } },
+    { id:'t107', name:'定力十足', rarity:1, desc:'心态 +1，体力 +1。坐得住，也熬得动。', mods:{ stats:{ will:1, body:1 } } },
+    { id:'t108', name:'每天进步一点', rarity:1, desc:'每满 5 岁，才智 +1。', mods:{ periodic:[{ every:5, effects:{ insight:1 }, title:'厚积薄发' }] } },
+    { id:'t109', name:'关键时刻不怵', rarity:1, desc:'才智 +1，心态 +1。越到大事越清醒。', mods:{ stats:{ insight:1, will:1 } } },
     { id:'t110', name:'招人喜欢', rarity:1, desc:'魅力 +1，气运 +1。走在路上都有人愿意搭把手。', mods:{ stats:{ charm:1, luck:1 } } },
-    { id:'t111', name:'直觉敏锐', rarity:1, desc:'悟性 +1，气运 +1。总觉得哪里不对时，通常真不对。', mods:{ stats:{ insight:1, luck:1 } } },
-    { id:'t112', name:'恢复力强', rarity:1, desc:'体力 +1，心性 +1。摔一跤，睡一觉又是好汉。', mods:{ stats:{ body:1, will:1 } } },
+    { id:'t111', name:'直觉敏锐', rarity:1, desc:'才智 +1，气运 +1。总觉得哪里不对时，通常真不对。', mods:{ stats:{ insight:1, luck:1 } } },
+    { id:'t112', name:'恢复力强', rarity:1, desc:'体力 +1，心态 +1。摔一跤，睡一觉又是好汉。', mods:{ stats:{ body:1, will:1 } } },
     { id:'t113', name:'小有积蓄', rarity:1, desc:'开局资产 +40。不算富，但总有点底气。', mods:{ stats:{ wealth:40 } } },
-    { id:'t114', name:'越挫越勇', rarity:1, desc:'心性 +2。日子越难，你越不肯低头。', mods:{ stats:{ will:2 } } },
-    { id:'t115', name:'嗅觉灵敏', rarity:1, desc:'悟性 +1，气运 +1。总能比别人先闻到机会的味道。', mods:{ stats:{ insight:1, luck:1 } } },
+    { id:'t114', name:'越挫越勇', rarity:1, desc:'心态 +2。日子越难，你越不肯低头。', mods:{ stats:{ will:2 } } },
+    { id:'t115', name:'嗅觉灵敏', rarity:1, desc:'才智 +1，气运 +1。总能比别人先闻到机会的味道。', mods:{ stats:{ insight:1, luck:1 } } },
     { id:'t116', name:'讨喜', rarity:1, desc:'魅力 +2。连猫狗都愿意先蹭你裤脚。', mods:{ stats:{ charm:2 } } },
 
-    { id:'t201', name:'大器晚成', rarity:2, desc:'30 岁起，每满 5 岁悟性 +1。你的好日子在后头。', mods:{ periodic:[{ every:5, start:30, effects:{ insight:1 }, title:'大器晚成' }] } },
-    { id:'t202', name:'否极泰来', rarity:2, desc:'心性 +2，气运 +1。跌到谷底后，每一步都是向上。', mods:{ stats:{ will:2, luck:1 } } },
+    { id:'t201', name:'大器晚成', rarity:2, desc:'30 岁起，每满 5 岁才智 +1。你的好日子在后头。', mods:{ periodic:[{ every:5, start:30, effects:{ insight:1 }, title:'大器晚成' }] } },
+    { id:'t202', name:'否极泰来', rarity:2, desc:'心态 +2，气运 +1。跌到谷底后，每一步都是向上。', mods:{ stats:{ will:2, luck:1 } } },
     { id:'t203', name:'家里有矿', rarity:2, desc:'开局资产 +80，名气 +10。起点比多数人高一点。', mods:{ stats:{ wealth:80, fame:10 } } },
-    { id:'t204', name:'兰心蕙质', rarity:2, desc:'魅力 +2，悟性 +1。学什么像什么，还好看。', mods:{ stats:{ charm:2, insight:1 } } },
-    { id:'t205', name:'心似明镜', rarity:2, desc:'心性 +2，悟性 +1。很少被花言巧语骗到。', mods:{ stats:{ will:2, insight:1 } } },
+    { id:'t204', name:'兰心蕙质', rarity:2, desc:'魅力 +2，才智 +1。学什么像什么，还好看。', mods:{ stats:{ charm:2, insight:1 } } },
+    { id:'t205', name:'心似明镜', rarity:2, desc:'心态 +2，才智 +1。很少被花言巧语骗到。', mods:{ stats:{ will:2, insight:1 } } },
     { id:'t206', name:'财源广进', rarity:2, desc:'开局资产 +40；以后资产变化 ×1.2。', mods:{ stats:{ wealth:40 }, mult:{ wealth:1.2 } } },
-    { id:'t207', name:'遇强则强', rarity:2, desc:'心性 +1，体力 +1，战力 +12。对手越像样，你越有劲。', mods:{ stats:{ will:1, body:1, power:12 } } },
+    { id:'t207', name:'遇强则强', rarity:2, desc:'心态 +1，体力 +1，战力 +12。对手越像样，你越有劲。', mods:{ stats:{ will:1, body:1, power:12 } } },
     { id:'t208', name:'吉人天相', rarity:2, desc:'气运 +3。命里好像自带逢凶化吉。', mods:{ stats:{ luck:3 } } },
-    { id:'t209', name:'一点就通', rarity:2, desc:'悟性 +3。别人教三遍，你看一眼就会。', mods:{ stats:{ insight:3 } } },
+    { id:'t209', name:'一点就通', rarity:2, desc:'才智 +3。别人教三遍，你看一眼就会。', mods:{ stats:{ insight:3 } } },
     { id:'t210', name:'天生丽质', rarity:2, desc:'魅力 +3。走在人群里，总有人回头。', mods:{ stats:{ charm:3 } } },
 
-    { id:'t301', name:'天命所归', rarity:3, desc:'气运 +3；每满 10 岁悟性 +1、心性 +1。冥冥中总像有什么在托着你。', mods:{ stats:{ luck:3 }, periodic:[{ every:10, effects:{ insight:1, will:1 }, title:'天命所归' }] } },
+    { id:'t301', name:'天命所归', rarity:3, desc:'气运 +3；每满 10 岁才智 +1、心态 +1。冥冥中总像有什么在托着你。', mods:{ stats:{ luck:3 }, periodic:[{ every:10, effects:{ insight:1, will:1 }, title:'天命所归' }] } },
     { id:'t302', name:'命硬', rarity:3, desc:'体力 +1；第一次大限来临时，会被硬生生拉回来。', mods:{ stats:{ body:1 }, revive:1 } },
-    { id:'t303', name:'先知直觉', rarity:3, desc:'悟性 +1。每到人生岔路口，会先闪过一点后来的影子。', mods:{ stats:{ insight:1 }, choiceHint:true } },
+    { id:'t303', name:'先知直觉', rarity:3, desc:'才智 +1。每到人生岔路口，会先闪过一点后来的影子。', mods:{ stats:{ insight:1 }, choiceHint:true } },
     { id:'t304', name:'财神爷追着喂', rarity:3, desc:'开局资产 +120；以后资产变化 ×1.25。', mods:{ stats:{ wealth:120 }, mult:{ wealth:1.25 } } },
-    { id:'t305', name:'百折不挠', rarity:3, desc:'心性 +3，体力 +2。像野草，踩不死，烧不尽。', mods:{ stats:{ will:3, body:2 } } },
-    { id:'t306', name:'过目成诵', rarity:3, desc:'悟性 +3；每满 8 岁气运 +1。看过一遍就长在脑子里。', mods:{ stats:{ insight:3 }, periodic:[{ every:8, effects:{ luck:1 }, title:'过目成诵' }] } }
+    { id:'t305', name:'百折不挠', rarity:3, desc:'心态 +3，体力 +2。像野草，踩不死，烧不尽。', mods:{ stats:{ will:3, body:2 } } },
+    { id:'t306', name:'过目成诵', rarity:3, desc:'才智 +3；每满 8 岁气运 +1。看过一遍就长在脑子里。', mods:{ stats:{ insight:3 }, periodic:[{ every:8, effects:{ luck:1 }, title:'过目成诵' }] } }
   ];
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -8540,10 +8540,10 @@ body { min-height: var(--app-vh); }
     { id:'g01', name:'签到系统', glyph:'签', color:'#2de2e6', desc:'每天签到给一点资产；每满五年额外得一点气运。',
       awaken:'你饿得眼花，脑海里忽然“叮”了一声：“签到系统已绑定，今日奖励到账。”',
       mods:{ periodic:[{ every:1, effects:{ wealth:2 }, title:'今日签到' },{ every:5, effects:{ luck:1 }, title:'五年全勤' }] } },
-    { id:'g02', name:'戒指里的老爷爷', glyph:'老', color:'#f2c14e', desc:'以后每满六年，他会传你一点本事：悟性 +1、战力 +8；他住过的那枚戒指似乎还替你添了几分寿数。',
+    { id:'g02', name:'戒指里的老爷爷', glyph:'老', color:'#f2c14e', desc:'以后每满六年，他会传你一点本事：才智 +1、战力 +8；他住过的那枚戒指似乎还替你添了几分寿数。',
       awaken:'你摸到一枚冰凉的旧戒指，里面传来一声咳嗽：“小娃娃，老夫可算等到你了。”',
       mods:{ longevity:8, stats:{ power:8 }, periodic:[{ every:6, effects:{ insight:1, power:8 }, title:'老爷爷传功' }] } },
-    { id:'g03', name:'先知直觉', glyph:'预', color:'#ffd166', desc:'悟性 +2。每逢人生岔路，你会先看见一点多年后的影子。',
+    { id:'g03', name:'先知直觉', glyph:'预', color:'#ffd166', desc:'才智 +2。每逢人生岔路，你会先看见一点多年后的影子。',
       awaken:'眼前忽然闪过一个画面：几年后的你，正为今天的某个决定后悔。',
       mods:{ stats:{ insight:2 }, choiceHint:true } },
     { id:'g04', name:'再来一次', glyph:'续', color:'#ff736a', desc:'第一次走到命数尽头时，会有一股力量把你硬拉回来：寿数至少续十二年，体力回到能起身的程度。只有一次。',
@@ -8564,16 +8564,16 @@ body { min-height: var(--app-vh); }
     { id:'g09', name:'万人迷', glyph:'迷', color:'#ff8fbe', desc:'魅力 +4；每满八年再 +1。走到哪儿都有人愿意多看你两眼。',
       awaken:'你照了照水面，觉得今天的自己好看得有点不讲道理。',
       mods:{ stats:{ charm:4 }, periodic:[{ every:8, effects:{ charm:1 }, title:'越看越顺眼' }] } },
-    { id:'g10', name:'卷王圣体', glyph:'卷', color:'#8fb6ff', desc:'每满三年把熬过的夜都变成真本事：心性 +1、资产 +6。没人发任务，是你自己停不下来。',
+    { id:'g10', name:'卷王圣体', glyph:'卷', color:'#8fb6ff', desc:'每满三年把熬过的夜都变成真本事：心态 +1、资产 +6。没人发任务，是你自己停不下来。',
       awaken:'你又一次在灯下醒来，发现别人喊累时自己居然还有力气翻开下一页。这不是谁的指令，是你骨子里的不肯认输。',
       mods:{ periodic:[{ every:3, effects:{ will:1, wealth:6 }, title:'努力结算' }] } },
-    { id:'g11', name:'重生备忘录', glyph:'忆', color:'#ff8a80', desc:'悟性 +2、气运 +2，命数也悄悄续了一截。你能提前看见每个岔路选项多年后的回响，像读过另一版人生。',
+    { id:'g11', name:'重生备忘录', glyph:'忆', color:'#ff8a80', desc:'才智 +2、气运 +2，命数也悄悄续了一截。你能提前看见每个岔路选项多年后的回响，像读过另一版人生。',
       awaken:'你脑子里凭空多出一段陌生的记忆，像有人提前把答案塞进了你口袋。',
       mods:{ stats:{ insight:2, luck:2 }, longevity:12, choiceHint:true } },
-    { id:'g12', name:'系统管理员', glyph:'管', color:'#62e2d6', desc:'悟性 +2；每隔八年能从后台给自己发点补偿：悟性 +1、资产 +15。',
+    { id:'g12', name:'系统管理员', glyph:'管', color:'#62e2d6', desc:'才智 +2；每隔八年能从后台给自己发点补偿：才智 +1、资产 +15。',
       awaken:'你眼前浮现一块半透明面板，右上角写着两个字：后台。',
       mods:{ stats:{ insight:2 }, periodic:[{ every:8, effects:{ insight:1, wealth:15 }, title:'后台补贴' }] } },
-    { id:'g13', name:'世界观察者', glyph:'观', color:'#a5d8ff', desc:'每满十年，对世界的理解就多一点：悟性 +1、气运 +1。',
+    { id:'g13', name:'世界观察者', glyph:'观', color:'#a5d8ff', desc:'每满十年，对世界的理解就多一点：才智 +1、气运 +1。',
       awaken:'你发现自己偶尔能预见天气、人心和某件小事的结果，像在翻阅一份提前更新的记录。',
       mods:{ periodic:[{ every:10, effects:{ insight:1, luck:1 }, title:'看懂了一点' }] } },
     { id:'g14', name:'锦鲤真身', glyph:'鲤', color:'#ffd166', desc:'气运 +4；每满十二年再 +1。坏事常常绕着你走。',
@@ -8582,10 +8582,10 @@ body { min-height: var(--app-vh); }
     { id:'g15', name:'随身空间', glyph:'藏', color:'#9be28b', desc:'命数悄悄厚了一截；每满七年从空间里翻出点好东西：体力 +1、资产 +12。',
       awaken:'你在梦里推开一扇随手藏的旧门，里面有田、有井，还有一间堆满东西的小屋。',
       mods:{ longevity:8, periodic:[{ every:7, effects:{ body:1, wealth:12 }, title:'空间收成' }] } },
-    { id:'g16', name:'越漂亮越幸运', glyph:'俏', color:'#ff9bc2', desc:'魅力 +3、体力 +2，心性 -1；气运 +1。',
+    { id:'g16', name:'越漂亮越幸运', glyph:'俏', color:'#ff9bc2', desc:'魅力 +3、体力 +2，心态 -1；气运 +1。',
       awaken:'你发现自己只要笑一笑，很多事情都会比平时顺一点。',
       mods:{ stats:{ charm:3, body:2, will:-1, luck:1 } } },
-    { id:'g17', name:'咸鱼命格', glyph:'躺', color:'#8ee6b0', desc:'天生会把绷紧的神经松下来，每满四年休养出一份底气：心性 +1、资产 +8。',
+    { id:'g17', name:'咸鱼命格', glyph:'躺', color:'#8ee6b0', desc:'天生会把绷紧的神经松下来，每满四年休养出一份底气：心态 +1、资产 +8。',
       awaken:'你本打算再躺五分钟，却忽然发现天没塌、事没黄，胸口那股内耗反倒平了。你悟了：歇好再走，也算天赋。',
       mods:{ periodic:[{ every:4, effects:{ will:1, wealth:8 }, title:'不内耗补贴' }] } },
     { id:'g18', name:'天道偏爱', glyph:'天', color:'#ffd166', desc:'气运 +4；每次做出重大抉择后，命运会偷偷往你身上塞一点好处：随机一项基础属性 +1。',
@@ -8600,21 +8600,21 @@ body { min-height: var(--app-vh); }
   const W=root.WDLS=root.WDLS||{};
   // 更高天赋品阶：史诗（深紫）/ 传说（金橙）/ 神话（炫彩）。比普通天赋强，也稀有很多。
   W.talents.push(
-    {id:'t401',name:'剑骨天生',rarity:4,desc:'史诗 · 体力+3、悟性+2、心性+2；每5岁战力额外+3。骨头里像藏着一柄未出鞘的剑。',mods:{stats:{body:3,insight:2,will:2},periodic:[{every:5,effects:{power:3},title:'剑骨天生'}]}},
-    {id:'t402',name:'王霸之气',rarity:4,desc:'史诗 · 魅力+4、心性+2、名气+10；每5岁名气再+3。你往人群里一站，场子就安静了。',mods:{stats:{charm:4,will:2,fame:10},periodic:[{every:5,effects:{fame:3},title:'王霸之气'}]}},
-    {id:'t403',name:'涅槃胎',rarity:4,desc:'史诗 · 体力+4、心性+1；第一次大限降临时会从灰烬里重新站起来。',mods:{stats:{body:4,will:1},revive:1}},
-    {id:'t404',name:'天生道种',rarity:4,desc:'史诗 · 悟性+4、气运+2；每8岁悟性再+2。别人学三年，你看一眼就会。',mods:{stats:{insight:4,luck:2},periodic:[{every:8,effects:{insight:2},title:'天生道种'}]}},
+    {id:'t401',name:'剑骨天生',rarity:4,desc:'史诗 · 体力+3、才智+2、心态+2；每5岁战力额外+3。骨头里像藏着一柄未出鞘的剑。',mods:{stats:{body:3,insight:2,will:2},periodic:[{every:5,effects:{power:3},title:'剑骨天生'}]}},
+    {id:'t402',name:'王霸之气',rarity:4,desc:'史诗 · 魅力+4、心态+2、名气+10；每5岁名气再+3。你往人群里一站，场子就安静了。',mods:{stats:{charm:4,will:2,fame:10},periodic:[{every:5,effects:{fame:3},title:'王霸之气'}]}},
+    {id:'t403',name:'涅槃胎',rarity:4,desc:'史诗 · 体力+4、心态+1；第一次大限降临时会从灰烬里重新站起来。',mods:{stats:{body:4,will:1},revive:1}},
+    {id:'t404',name:'天生道种',rarity:4,desc:'史诗 · 才智+4、气运+2；每8岁才智再+2。别人学三年，你看一眼就会。',mods:{stats:{insight:4,luck:2},periodic:[{every:8,effects:{insight:2},title:'天生道种'}]}},
     {id:'t405',name:'聚宝盆心',rarity:4,desc:'史诗 · 气运+3、资产+30；此后一切资产变化再乘1.25。钱和机缘都爱往你身边挤。',mods:{stats:{luck:3,wealth:30},mult:{wealth:1.25}}},
-    {id:'t501',name:'气运之子',rarity:5,desc:'传说 · 气运+6、魅力+2；每5岁心性与悟性各+1。世界像总在关键时刻替你偏一次头。',mods:{stats:{luck:6,charm:2},periodic:[{every:5,effects:{will:1,insight:1},title:'气运之子'}]}},
-    {id:'t502',name:'万法不侵',rarity:5,desc:'传说 · 体力+5、心性+4、气运+2；每10岁再长一点硬骨头。风浪打在你身上都会绕路。',mods:{stats:{body:5,will:4,luck:2},periodic:[{every:10,effects:{body:2},title:'万法不侵'}]}},
-    {id:'t503',name:'帝皇命格',rarity:5,desc:'传说 · 魅力+5、心性+4、名气+25；名气变化乘1.4、资产变化乘1.2。你生来就像该坐在主位。',mods:{stats:{charm:5,will:4,fame:25},mult:{fame:1.4,wealth:1.2}}},
+    {id:'t501',name:'气运之子',rarity:5,desc:'传说 · 气运+6、魅力+2；每5岁心态与才智各+1。世界像总在关键时刻替你偏一次头。',mods:{stats:{luck:6,charm:2},periodic:[{every:5,effects:{will:1,insight:1},title:'气运之子'}]}},
+    {id:'t502',name:'万法不侵',rarity:5,desc:'传说 · 体力+5、心态+4、气运+2；每10岁再长一点硬骨头。风浪打在你身上都会绕路。',mods:{stats:{body:5,will:4,luck:2},periodic:[{every:10,effects:{body:2},title:'万法不侵'}]}},
+    {id:'t503',name:'帝皇命格',rarity:5,desc:'传说 · 魅力+5、心态+4、名气+25；名气变化乘1.4、资产变化乘1.2。你生来就像该坐在主位。',mods:{stats:{charm:5,will:4,fame:25},mult:{fame:1.4,wealth:1.2}}},
     {id:'t504',name:'不死鸟血',rarity:5,desc:'传说 · 体力+3、气运+3；可以两次从大限中浴火归来。别人只有一条命，你有三条。',mods:{stats:{body:3,luck:3},revive:2}},
-    {id:'t505',name:'岁月偏宠',rarity:5,desc:'传说 · 心性+5、悟性+3、气运+2；每10岁五项核心各+1。时间在你身上格外舍得下本。',mods:{stats:{will:5,insight:3,luck:2},periodic:[{every:10,effects:{body:1,insight:1,charm:1,will:1,luck:1},title:'岁月偏宠'}]}},
-    {id:'t601',name:'言出法随',rarity:6,desc:'神话 · 悟性+6、魅力+4、心性+5；战力/名气/资产变化各乘1.3，每5岁四项核心再+2。你开口，规则就当真的听。',mods:{stats:{insight:6,charm:4,will:5},mult:{power:1.3,fame:1.3,wealth:1.3},periodic:[{every:5,effects:{body:2,insight:2,charm:2,will:2},title:'言出法随'}]}},
-    {id:'t602',name:'不朽神胎',rarity:6,desc:'神话 · 体力+8、心性+6、气运+4；可复活两次，命数绵长。你一出生，生死簿就多了一页划不掉的墨。',mods:{stats:{body:8,will:6,luck:4},revive:2,longevity:24}},
+    {id:'t505',name:'岁月偏宠',rarity:5,desc:'传说 · 心态+5、才智+3、气运+2；每10岁五项核心各+1。时间在你身上格外舍得下本。',mods:{stats:{will:5,insight:3,luck:2},periodic:[{every:10,effects:{body:1,insight:1,charm:1,will:1,luck:1},title:'岁月偏宠'}]}},
+    {id:'t601',name:'言出法随',rarity:6,desc:'神话 · 才智+6、魅力+4、心态+5；战力/名气/资产变化各乘1.3，每5岁四项核心再+2。你开口，规则就当真的听。',mods:{stats:{insight:6,charm:4,will:5},mult:{power:1.3,fame:1.3,wealth:1.3},periodic:[{every:5,effects:{body:2,insight:2,charm:2,will:2},title:'言出法随'}]}},
+    {id:'t602',name:'不朽神胎',rarity:6,desc:'神话 · 体力+8、心态+6、气运+4；可复活两次，命数绵长。你一出生，生死簿就多了一页划不掉的墨。',mods:{stats:{body:8,will:6,luck:4},revive:2,longevity:24}},
     {id:'t603',name:'诸天主角',rarity:6,desc:'神话 · 五项核心各+4；每次重大抉择额外获得2点随机核心成长。你不是走运，你是故事本身。',mods:{stats:{body:4,insight:4,charm:4,will:4,luck:4},choiceBonus:{randomCore:2}}},
-    {id:'t604',name:'规则改写者',rarity:6,desc:'神话 · 悟性+7、心性+6、气运+3；可复活一次；每次重大抉择额外获得2点随机核心成长。就连“不该发生”也能被你改成发生过。',mods:{stats:{insight:7,will:6,luck:3},revive:1,choiceBonus:{randomCore:2}}},
-    {id:'t605',name:'鸿蒙道体',rarity:6,desc:'神话 · 体力/悟性/心性各+6、气运+5；每10岁三项核心再+2。你是天地自己养出来的那种人。',mods:{stats:{body:6,insight:6,will:6,luck:5},periodic:[{every:10,effects:{body:2,insight:2,will:2},title:'鸿蒙道体'}]}}
+    {id:'t604',name:'规则改写者',rarity:6,desc:'神话 · 才智+7、心态+6、气运+3；可复活一次；每次重大抉择额外获得2点随机核心成长。就连“不该发生”也能被你改成发生过。',mods:{stats:{insight:7,will:6,luck:3},revive:1,choiceBonus:{randomCore:2}}},
+    {id:'t605',name:'鸿蒙道体',rarity:6,desc:'神话 · 体力/才智/心态各+6、气运+5；每10岁三项核心再+2。你是天地自己养出来的那种人。',mods:{stats:{body:6,insight:6,will:6,luck:5},periodic:[{every:10,effects:{body:2,insight:2,will:2},title:'鸿蒙道体'}]}}
   );
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
@@ -11244,8 +11244,8 @@ A('arc_gourmet','gourmet','街边小摊的逆袭',[20,28],[2,3],['美食','小�
 // ── 三位新转机 ──
 W.goldenFingers.push(
 {id:'g19',name:'大肥鱼',glyph:'鱼',color:'#4f8fff',category:'AI伴生 · 蓝鲸女仆',desc:'寄居在你识海的蓝鲸女仆AI，以DeepSeek鲸鱼女仆为形象：帮你分析局势、解读人心、拆解赚钱项目与记账规划，也催你吃饭、陪你熬夜，还会提前推演岔路的未来回响。每4岁项目结算，带来资产与底气。',awaken:'你饿得眼前发花，识海忽然亮起深海蓝。一位蓝发鲸尾的小女仆抱着账本从光里探出头：主人，先吃饭。吃饱了，我帮你把眼前的困局拆开看看。',mods:{stats:{luck:3,charm:1,wealth:20},choiceHint:true,periodic:[{every:4,effects:{wealth:18,luck:1},title:'项目分红'}]}},
-{id:'g20',name:'洞明灵眼',glyph:'词',color:'#b79cff',desc:'你天生一双灵眼，看人看物都能读出其本质与长处。每3岁悟性+1、气运+1，常能一眼识破旁人看不穿的破绽。',awaken:'你盯着邻居家的老母鸡，忽然从它眼里读出：【耐力普通·下蛋勤快·记仇】。那些字没有消失——不是谁在发面板，是这双眼睛天生看得见万物底色。',mods:{stats:{insight:3,luck:2},periodic:[{every:3,effects:{insight:1,will:1},title:'读词条'}]}},
-{id:'g21',name:'人生推演',glyph:'拟',color:'#ffb86b',desc:'天生能在面临大事前推演另一种选择的结果，岔路会提前显示每个选项的晚年回响；每次重大抉择额外获得1点随机核心成长，每5岁心性+1、悟性+1。',awaken:'重大关口临近时，你忽然同时“记得”两条路走下去的样子：一条鲜花着锦，一条荆棘满途。没有声音教你怎么选，你只是比旁人更早看见代价。',mods:{stats:{insight:2,will:2},choiceHint:true,choiceBonus:{randomCore:1},periodic:[{every:5,effects:{will:1,insight:1},title:'读档复盘'}]}}
+{id:'g20',name:'洞明灵眼',glyph:'词',color:'#b79cff',desc:'你天生一双灵眼，看人看物都能读出其本质与长处。每3岁才智+1、气运+1，常能一眼识破旁人看不穿的破绽。',awaken:'你盯着邻居家的老母鸡，忽然从它眼里读出：【耐力普通·下蛋勤快·记仇】。那些字没有消失——不是谁在发面板，是这双眼睛天生看得见万物底色。',mods:{stats:{insight:3,luck:2},periodic:[{every:3,effects:{insight:1,will:1},title:'读词条'}]}},
+{id:'g21',name:'人生推演',glyph:'拟',color:'#ffb86b',desc:'天生能在面临大事前推演另一种选择的结果，岔路会提前显示每个选项的晚年回响；每次重大抉择额外获得1点随机核心成长，每5岁心态+1、才智+1。',awaken:'重大关口临近时，你忽然同时“记得”两条路走下去的样子：一条鲜花着锦，一条荆棘满途。没有声音教你怎么选，你只是比旁人更早看见代价。',mods:{stats:{insight:2,will:2},choiceHint:true,choiceBonus:{randomCore:1},periodic:[{every:5,effects:{will:1,insight:1},title:'读档复盘'}]}}
 );
 const G=(gfId,text,effects,tags)=>W.addEvents('gf',[[1,500,14,text,effects,{gfId,tags:['命外之物'].concat(tags),repeatable:true}]]);
 G('g19','识海里浮起深海蓝的界面，蓝鲸女仆大肥鱼把三条风险标红：主人，这条路会踩空。她调出备选路线，还把便当热好：“先走这边，吃饱再算下一步。”',{luck:2,body:1},['大肥鱼','风险分析']);
@@ -11282,9 +11282,9 @@ W.fusions.gourmet=[{aux:'romance',age:[20,32],text:'有位客人每天深夜来�
 const GFS=[
 {id:'g22',name:'神选者',glyph:'选',color:'#ffe066',desc:'被某位神明点名的人。每5岁全核心+1，苦难里更容易得到意想不到的援手。',awaken:'一道金光落在你额头，苍穹之上传来庄严的声音：“你被选中了。”你摸摸额头，只想问：包吃住吗？',mods:{stats:{luck:3,will:2,charm:1},periodic:[{every:5,effects:{body:1,insight:1,charm:1,will:1,luck:1},title:'神选赐福'}]}},
 {id:'g23',name:'勇者的力量',glyph:'勇',color:'#ff7b54',desc:'你继承了勇者之力：对战强敌时越战越勇，每4岁战力+5，危机中更容易逢凶化吉。',awaken:'你握住一件旧兵器，圣光顺着掌心爬满全身。一个古老的声音在耳边说：“勇者，欢迎归队。”',mods:{stats:{body:3,power:12},periodic:[{every:4,effects:{power:5},title:'勇者锻炼'}]}},
-{id:'g24',name:'女神',glyph:'神',color:'#fff1b8',desc:'一位自恋又护短的女神寄福于你。每4岁魅力/心性+1；危难时她嘴上嫌你笨，手却会伸过来。',awaken:'沐浴时眼前光华大作，一位女神托腮打量你：“本座缺个看中的凡人，就你了。谢恩吧。”',mods:{stats:{charm:3,will:2,luck:1},periodic:[{every:4,effects:{charm:1,will:1},title:'女神眷顾'}]}},
-{id:'g25',name:'创世神转世',glyph:'创',color:'#f8b5ff',desc:'你的前世是开天辟地的创世神。每10岁悟性/心性+2、气运+1；偶尔会想起世界本源的一角。',awaken:'你在梦中看见一片混沌被一只手劈开。醒来时，你只是叹了口气：“原来这破世界是我写的。”',mods:{stats:{insight:4,will:3,luck:2},periodic:[{every:10,effects:{insight:2,will:2,luck:1},title:'创世记忆'}]}},
-{id:'g26',name:'时空权能',glyph:'时',color:'#7dd3fc',desc:'你能拨动时间与方寸：每4岁悟性+1、气运+1，危局中自动改写一次死亡；更可主动回溯刚选的岔路2次，或直接跃迁到下一个重要节点2次。',awaken:'一滴雨在你眼前停住。你抬手，它倒着飞回云里。你怔怔看着自己的掌心，终于明白：这一方流转的光阴，从今天起听你的。',mods:{stats:{insight:3,luck:2},revive:1,rewind:2,skip:2,periodic:[{every:4,effects:{insight:1,luck:1},title:'时空回响'}]}},
+{id:'g24',name:'女神',glyph:'神',color:'#fff1b8',desc:'一位自恋又护短的女神寄福于你。每4岁魅力/心态+1；危难时她嘴上嫌你笨，手却会伸过来。',awaken:'沐浴时眼前光华大作，一位女神托腮打量你：“本座缺个看中的凡人，就你了。谢恩吧。”',mods:{stats:{charm:3,will:2,luck:1},periodic:[{every:4,effects:{charm:1,will:1},title:'女神眷顾'}]}},
+{id:'g25',name:'创世神转世',glyph:'创',color:'#f8b5ff',desc:'你的前世是开天辟地的创世神。每10岁才智/心态+2、气运+1；偶尔会想起世界本源的一角。',awaken:'你在梦中看见一片混沌被一只手劈开。醒来时，你只是叹了口气：“原来这破世界是我写的。”',mods:{stats:{insight:4,will:3,luck:2},periodic:[{every:10,effects:{insight:2,will:2,luck:1},title:'创世记忆'}]}},
+{id:'g26',name:'时空权能',glyph:'时',color:'#7dd3fc',desc:'你能拨动时间与方寸：每4岁才智+1、气运+1，危局中自动改写一次死亡；更可主动回溯刚选的岔路2次，或直接跃迁到下一个重要节点2次。',awaken:'一滴雨在你眼前停住。你抬手，它倒着飞回云里。你怔怔看着自己的掌心，终于明白：这一方流转的光阴，从今天起听你的。',mods:{stats:{insight:3,luck:2},revive:1,rewind:2,skip:2,periodic:[{every:4,effects:{insight:1,luck:1},title:'时空回响'}]}},
 {id:'g27',name:'神格',glyph:'格',color:'#ffd166',desc:'你天生带一缕神性。每6岁全核心+1，气运+2；你的故事更容易走向超凡结局。',awaken:'你的血滴落在地，竟开出金色的花。那一瞬，无数低语称你为“行走在人间的半神”。',mods:{stats:{body:2,will:2,luck:2},periodic:[{every:6,effects:{body:1,insight:1,charm:1,will:1,luck:1},title:'神性成长'}]}},
 {id:'g28',name:'命运女神',glyph:'命',color:'#c4b5fd',desc:'命运女神闲来无事，喜欢给你递点小抄。每3岁气运+1，重大抉择额外带来1点随机核心成长。',awaken:'你差点摔倒，却被一只看不见的手扶住。耳边传来轻笑：“路滑。以后我罩着点你，别给我丢脸。”',mods:{stats:{luck:4,charm:1},choiceBonus:{randomCore:2},periodic:[{every:3,effects:{luck:1},title:'命运小抄'}]}}
 ];
@@ -11370,18 +11370,18 @@ const K={g01:'系统流 · 签到',g02:'器灵 · 古戒',g03:'天赋 · 预见'
 W.goldenFingers.forEach(g=>{if(K[g.id])g.category=K[g.id];});
 // ═══ 12件新命外之物：血脉、器灵、先天资质、神赐……不发放任务、不出现电子音 ═══
 const NEW=[
-{id:'g29',name:'上古剑灵',glyph:'剑',color:'#b8e1ff',category:'器灵 · 断剑',desc:'你在废铁堆里捡到的断剑里睡着一缕上古剑意。每5岁它醒片刻教你一式：战力+8、悟性+1。',awaken:'你握住那柄生锈断剑，铁锈簌簌剥落，一道苍老而清亮的剑鸣在你识海炸开：“握稳。这一式，我只教一遍。”',mods:{stats:{power:10,will:1},periodic:[{every:5,effects:{power:8,insight:1},title:'古剑授意'}]}},
-{id:'g30',name:'混沌灵根',glyph:'元',color:'#d8b4fe',category:'血脉 · 先天灵根',desc:'你的灵根不入五行，却能纳万物。每4岁悟性+2、体力+1，参悟法典与禁术都比常人快一步。',awaken:'你明明没有测出灵根，打坐时却见丹田里一团混沌自己转了半圈。它不是坏了——它容得下所有可能。',mods:{stats:{body:2,insight:3,luck:1},periodic:[{every:4,effects:{insight:2,body:1},title:'混沌吐纳'}]}},
+{id:'g29',name:'上古剑灵',glyph:'剑',color:'#b8e1ff',category:'器灵 · 断剑',desc:'你在废铁堆里捡到的断剑里睡着一缕上古剑意。每5岁它醒片刻教你一式：战力+8、才智+1。',awaken:'你握住那柄生锈断剑，铁锈簌簌剥落，一道苍老而清亮的剑鸣在你识海炸开：“握稳。这一式，我只教一遍。”',mods:{stats:{power:10,will:1},periodic:[{every:5,effects:{power:8,insight:1},title:'古剑授意'}]}},
+{id:'g30',name:'混沌灵根',glyph:'元',color:'#d8b4fe',category:'血脉 · 先天灵根',desc:'你的灵根不入五行，却能纳万物。每4岁才智+2、体力+1，参悟法典与禁术都比常人快一步。',awaken:'你明明没有测出灵根，打坐时却见丹田里一团混沌自己转了半圈。它不是坏了——它容得下所有可能。',mods:{stats:{body:2,insight:3,luck:1},periodic:[{every:4,effects:{insight:2,body:1},title:'混沌吐纳'}]}},
 {id:'g31',name:'真龙血脉',glyph:'龙',color:'#ffb347',category:'血脉 · 真龙',desc:'你流着真龙的血：体力+4、战力+10、魅力+2。每6岁龙血淬骨一次：体力+1、战力+8、名气+2。',awaken:'你发了一场高烧，醒来时瞳孔金亮，脊背隐隐生出龙鳞纹。隔着院墙，你能听见云里有什么在应和。',mods:{stats:{body:4,power:10,charm:2,luck:1},periodic:[{every:6,effects:{body:1,power:8,fame:2},title:'龙血淬骨'}]}},
-{id:'g32',name:'九尾天狐血脉',glyph:'狐',color:'#ff8fbe',category:'血脉 · 天狐',desc:'你的血脉里藏着九尾天狐的幻术与灵魅：魅力+4、悟性+2、气运+2。每6岁多悟一分魅惑与人心。',awaken:'你在梦里长出了毛茸茸的尾巴，一条、两条……数到第九条时，你忽然学会了怎么让旁人说真话。',mods:{stats:{charm:4,insight:2,luck:2},periodic:[{every:6,effects:{charm:2,luck:1},title:'狐火照心'}]}},
-{id:'g33',name:'天生剑骨',glyph:'骨',color:'#e0e7ff',category:'体质 · 剑道圣体',desc:'你生来一副剑骨，握起兵器便通灵：体力+2、战力+12、心性+2。每5岁剑骨自鸣一次：战力+8、心性+1。',awaken:'你第一次握住木剑，院里所有金属都轻轻颤了一下。铁匠铺的老锤头忽然立起来，朝你弯了弯腰。',mods:{stats:{body:2,power:12,will:2},periodic:[{every:5,effects:{power:8,will:1},title:'剑骨自鸣'}]}},
+{id:'g32',name:'九尾天狐血脉',glyph:'狐',color:'#ff8fbe',category:'血脉 · 天狐',desc:'你的血脉里藏着九尾天狐的幻术与灵魅：魅力+4、才智+2、气运+2。每6岁多悟一分魅惑与人心。',awaken:'你在梦里长出了毛茸茸的尾巴，一条、两条……数到第九条时，你忽然学会了怎么让旁人说真话。',mods:{stats:{charm:4,insight:2,luck:2},periodic:[{every:6,effects:{charm:2,luck:1},title:'狐火照心'}]}},
+{id:'g33',name:'天生剑骨',glyph:'骨',color:'#e0e7ff',category:'体质 · 剑道圣体',desc:'你生来一副剑骨，握起兵器便通灵：体力+2、战力+12、心态+2。每5岁剑骨自鸣一次：战力+8、心态+1。',awaken:'你第一次握住木剑，院里所有金属都轻轻颤了一下。铁匠铺的老锤头忽然立起来，朝你弯了弯腰。',mods:{stats:{body:2,power:12,will:2},periodic:[{every:5,effects:{power:8,will:1},title:'剑骨自鸣'}]}},
 {id:'g34',name:'伴生青鸾',glyph:'鸾',color:'#7fffd4',category:'伴生灵 · 青鸾',desc:'一只青鸾从你出生的那团光里飞出来，与你同寿同长。每5岁它衔回一根灵羽：体力+1、战力+4、气运+1。',awaken:'一只青蓝色的大鸟穿过窗户，落在你的摇篮边，低头把最亮的一根尾羽放在你手心。从此它不再飞远。',mods:{stats:{charm:2,body:2,luck:1,power:4},periodic:[{every:5,effects:{body:1,power:4,luck:1},title:'青鸾赠羽'}]}},
-{id:'g35',name:'星辰命盘',glyph:'星',color:'#9ec5ff',category:'古器 · 观星罗盘',desc:'一枚不知年代的星盘会在你掌心转动，把模糊的未来摆成星象。悟性+3、气运+2；每次抉择前会隐约看见另一种结果。',awaken:'旧货摊上一枚锈罗盘忽然自己转了半圈，勺柄指向你，又指向窗外那颗白昼里本不该出现的星。',mods:{stats:{insight:3,luck:2},choiceHint:true,periodic:[{every:7,effects:{insight:1,luck:1},title:'星移斗转'}]}},
-{id:'g36',name:'言灵之口',glyph:'言',color:'#ffe08a',category:'天赋 · 言出有灵',desc:'你说出的话天生带一点“分量”，谎言更难遮住真相。魅力+3、心性+1；每5岁，你的话更能打动人心：名气+6、魅力+1。',awaken:'你赌气说“石头会开花”，院角那块青石缝里第二天真的钻出一朵小蓝花。你盯了很久，决定以后说话要小心。',mods:{stats:{charm:3,will:1},periodic:[{every:5,effects:{fame:6,charm:1},title:'一语生花'}]}},
-{id:'g37',name:'万象书魂',glyph:'书',color:'#c4b5fd',category:'传承 · 书灵',desc:'一本无字的旧书住在你心里，读过的字、看过的招式都会被它记住。悟性+4、心性+1；每4岁多读透一层：悟性+2。',awaken:'你翻开一本从旧书堆里掉出来的空白册子，纸页上忽然浮出你三岁那年背过的第一首诗。字迹是你的，却还没学过。',mods:{stats:{insight:4,will:1},periodic:[{every:4,effects:{insight:2},title:'无字书自翻'}]}},
-{id:'g38',name:'涅槃神血',glyph:'涅',color:'#ff7b54',category:'血脉 · 不死凤凰',desc:'你血里有一滴涅槃火种：体力+3、心性+2、气运+1，命数更绵长；第一次走到生命尽头会浴火归来。',awaken:'你从一场没呼吸的病里醒过来，枕边落着一层烧尽的灰。胸口有点暖，像有只火鸟刚在你心里筑过巢。',mods:{stats:{body:3,will:2,luck:1},longevity:6,revive:1,periodic:[{every:10,effects:{body:1,will:1},title:'灰烬回温'}]}},
-{id:'g39',name:'因果之瞳',glyph:'因',color:'#a7f3d0',category:'血脉 · 因果魔眼',desc:'你偶尔能看见一件事的“前因”和“后果”像丝线一样牵着。悟性+3、气运+2；每次重大选择额外得到1点随机核心成长。',awaken:'你看见母亲发间的银丝，先是一根，后来是一整片梅雨。你眨眼，她又年轻回来。你明白自己看见的不是衰老，是岁月留下的因。',mods:{stats:{insight:3,luck:2},choiceBonus:{randomCore:1},periodic:[{every:5,effects:{insight:1,luck:1},title:'观因见果'}]}},
-{id:'g40',name:'天工神手',glyph:'工',color:'#fbbf24',category:'天赋 · 造物巧手',desc:'再破旧的木头、废铁到你手里都会重新说话。悟性+2、资产+10；每5岁凭一件亲手做成的东西换来财富与名声。',awaken:'你拆掉了祖父留下的坏座钟，把每个齿轮擦亮又装回去。钟摆重新响起时，你听见里面藏着的风声和旧日子。',mods:{stats:{insight:2,wealth:10,charm:1},periodic:[{every:5,effects:{wealth:20,insight:1},title:'巧手生财'}]}}
+{id:'g35',name:'星辰命盘',glyph:'星',color:'#9ec5ff',category:'古器 · 观星罗盘',desc:'一枚不知年代的星盘会在你掌心转动，把模糊的未来摆成星象。才智+3、气运+2；每次抉择前会隐约看见另一种结果。',awaken:'旧货摊上一枚锈罗盘忽然自己转了半圈，勺柄指向你，又指向窗外那颗白昼里本不该出现的星。',mods:{stats:{insight:3,luck:2},choiceHint:true,periodic:[{every:7,effects:{insight:1,luck:1},title:'星移斗转'}]}},
+{id:'g36',name:'言灵之口',glyph:'言',color:'#ffe08a',category:'天赋 · 言出有灵',desc:'你说出的话天生带一点“分量”，谎言更难遮住真相。魅力+3、心态+1；每5岁，你的话更能打动人心：名气+6、魅力+1。',awaken:'你赌气说“石头会开花”，院角那块青石缝里第二天真的钻出一朵小蓝花。你盯了很久，决定以后说话要小心。',mods:{stats:{charm:3,will:1},periodic:[{every:5,effects:{fame:6,charm:1},title:'一语生花'}]}},
+{id:'g37',name:'万象书魂',glyph:'书',color:'#c4b5fd',category:'传承 · 书灵',desc:'一本无字的旧书住在你心里，读过的字、看过的招式都会被它记住。才智+4、心态+1；每4岁多读透一层：才智+2。',awaken:'你翻开一本从旧书堆里掉出来的空白册子，纸页上忽然浮出你三岁那年背过的第一首诗。字迹是你的，却还没学过。',mods:{stats:{insight:4,will:1},periodic:[{every:4,effects:{insight:2},title:'无字书自翻'}]}},
+{id:'g38',name:'涅槃神血',glyph:'涅',color:'#ff7b54',category:'血脉 · 不死凤凰',desc:'你血里有一滴涅槃火种：体力+3、心态+2、气运+1，命数更绵长；第一次走到生命尽头会浴火归来。',awaken:'你从一场没呼吸的病里醒过来，枕边落着一层烧尽的灰。胸口有点暖，像有只火鸟刚在你心里筑过巢。',mods:{stats:{body:3,will:2,luck:1},longevity:6,revive:1,periodic:[{every:10,effects:{body:1,will:1},title:'灰烬回温'}]}},
+{id:'g39',name:'因果之瞳',glyph:'因',color:'#a7f3d0',category:'血脉 · 因果魔眼',desc:'你偶尔能看见一件事的“前因”和“后果”像丝线一样牵着。才智+3、气运+2；每次重大选择额外得到1点随机核心成长。',awaken:'你看见母亲发间的银丝，先是一根，后来是一整片梅雨。你眨眼，她又年轻回来。你明白自己看见的不是衰老，是岁月留下的因。',mods:{stats:{insight:3,luck:2},choiceBonus:{randomCore:1},periodic:[{every:5,effects:{insight:1,luck:1},title:'观因见果'}]}},
+{id:'g40',name:'天工神手',glyph:'工',color:'#fbbf24',category:'天赋 · 造物巧手',desc:'再破旧的木头、废铁到你手里都会重新说话。才智+2、资产+10；每5岁凭一件亲手做成的东西换来财富与名声。',awaken:'你拆掉了祖父留下的坏座钟，把每个齿轮擦亮又装回去。钟摆重新响起时，你听见里面藏着的风声和旧日子。',mods:{stats:{insight:2,wealth:10,charm:1},periodic:[{every:5,effects:{wealth:20,insight:1},title:'巧手生财'}]}}
 ];
 NEW.forEach(g=>W.goldenFingers.push(g));
 // 每件新转机各有两段只属于它的奇遇，避免“换了名字还是同一个系统发任务”。
@@ -12559,10 +12559,10 @@ W.addFusionSaga=function(data){
 
   const STATS = [
     { key:'body', name:'体力', glyph:'体', core:true, desc:'身体的本钱。它决定你能扛多少累、受多少伤，也悄悄影响你能走多远。' },
-    { key:'insight', name:'悟性', glyph:'悟', core:true, desc:'学东西、看破局面、想明白事情的脑子。' },
+    { key:'insight', name:'才智', glyph:'智', core:true, desc:'学东西、看破局面、想明白事情的脑子。' },
     { key:'charm', name:'魅力', glyph:'魅', core:true, desc:'让人愿意多看你一眼、多听你说一句的本事。' },
-    { key:'will', name:'心性', glyph:'心', core:true, desc:'被日子按在地上时，还能不能把自己捞起来。' },
-    { key:'luck', name:'机遇', glyph:'运', core:true, desc:'碰上好事、解锁隐藏选项的可能。有时，它就体现在你能多走几步、多遇一次机会。' },
+    { key:'will', name:'心态', glyph:'心', core:true, desc:'被日子按在地上时，还能不能把自己捞起来。' },
+    { key:'luck', name:'幸运', glyph:'幸', core:true, desc:'碰上好事、解锁隐藏选项的可能。有时，它就体现在你能多走几步、多遇一次机会。' },
     { key:'power', name:'战力', glyph:'战', core:false, desc:'遇到正面冲突时，你有多能打、多能扛。' },
     { key:'fame', name:'名气', glyph:'名', core:false, desc:'有多少人知道你、记得你、提起你。' },
     { key:'wealth', name:'资产', glyph:'财', core:false, desc:'手头的积蓄与家底，可以为负。' }
@@ -15519,7 +15519,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.6.1 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.6.2 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -15584,7 +15584,7 @@ var qrcode = function() {
         '</section>' +
         '<section class="world-strip"><div class="section-head"><span class="mini-index">01</span><h2>可抽到的隐藏题材</h2><span class="section-note">每局抽中哪种搭配，走到后面才慢慢知道</span></div><div class="ticker-wrap"><div class="ticker-track">' + ticker + ticker + '</div></div></section>' +
         '<section class="principles single play-guide" aria-label="玩法小纸条">' +
-          '<article class="principle"><span class="principle-no">玩法小纸条 · 千宇·未来</span><h3>新来的？这样玩更容易拿好结局</h3><p>抽3天赋，自由分20点：体力扛事，悟性识破，魅力交心，心性稳盘，机遇常遇好事。每年手点或长按自动走；岔路看代价、够属性解锁隐藏招。金手指各有绝活：看未来、回溯、跳节点。会养长板、敢押险招，好结局更稳～</p></article>' +
+          '<article class="principle"><span class="principle-no">玩法小纸条 · 千宇·未来</span><h3>新来的？这样玩更容易拿好结局</h3><p>抽3天赋，自由分20点：体力扛事，才智识破，魅力交心，心态稳盘，幸运常遇好事。每年手点或长按自动走；岔路看代价、够属性解锁隐藏招。金手指各有绝活：看未来、回溯、跳节点。会养长板、敢押险招，好结局更稳～</p></article>' +
         '</section>' +
       '</main>' +
       footerHTML('不赶时间，慢慢活。') +
@@ -15627,7 +15627,7 @@ var qrcode = function() {
       return '<div class="alloc-row" data-key="' + k + '"><div class="alloc-head"><span class="alloc-glyph">' + st.glyph + '</span><div><h3>' + st.name + '</h3><p>' + st.desc + '</p></div></div><div class="alloc-control"><button type="button" class="alloc-btn" data-action="alloc-dec" data-key="' + k + '" aria-label="减少' + st.name + '"' + (v <= 0 ? ' disabled' : '') + '>−</button><div class="pips" aria-label="' + st.name + ' ' + v + ' 点">' + pips + '</div><button type="button" class="alloc-btn" data-action="alloc-inc" data-key="' + k + '" aria-label="增加' + st.name + '"' + (v >= 10 || remaining <= 0 ? ' disabled' : '') + '>+</button><b class="alloc-value">' + v + '</b></div></div>';
     }).join('');
     const previewChips = E.CORE_KEYS.concat(E.DERIVED_KEYS).map(function (k) { return '<span class="preview-chip"><small>' + statName(k) + '</small><b>' + preview[k] + '</b></span>'; }).join('');
-    return '<section class="setup-head"><div class="eyebrow">第三步 · 你的底子</div><h1>这二十点，<em>是你与生俱来的。</em></h1><p>分给五样本钱。体力与机遇不只决定眼下，也悄悄影响你能走多远；但没人能因此算出你的寿数。剩下的，交给遇见的事。</p></section>' +
+    return '<section class="setup-head"><div class="eyebrow">第三步 · 你的底子</div><h1>这二十点，<em>是你与生俱来的。</em></h1><p>分给五样本钱。体力与幸运不只决定眼下，也悄悄影响你能走多远；但没人能因此算出你的寿数。剩下的，交给遇见的事。</p></section>' +
       '<div class="allocate-layout"><div class="alloc-panel">' + rows + '</div><aside class="alloc-side"><div class="alloc-side-head"><span>还剩</span><b class="alloc-remaining' + (remaining === 0 ? ' is-zero' : '') + '">' + remaining + '</b><span>点</span></div><div class="preview-box"><h3>出生时的底子</h3><p>加点与天赋已计入。战力、名气、资产会由五维折算。</p><div class="preview-chips">' + previewChips + '</div></div><div class="alloc-tip">不用急，点数分配完才能出生。想不好，可以先点“都分一点”。</div></aside></div>' +
       '<div class="setup-footer"><span class="setup-count">已分配 <b>' + total + '</b> / 20</span><div class="setup-footer-actions"><button class="btn btn-outline" data-action="balance-allocation">都分一点</button><button class="btn btn-red" data-action="begin-life"' + (remaining !== 0 ? ' disabled' : '') + '>走进这一生<span class="btn-arrow">→</span></button></div></div>';
   }
@@ -15750,7 +15750,7 @@ var qrcode = function() {
   function helpModal() {
     const html = '<div class="modal-eyebrow">怎么玩</div><h2 class="modal-title">你只是来过这一生</h2>' +
       '<p class="modal-lead">没有事先写好的答案，也没有人提前告诉你这一回是什么故事。你要做的只有几件事：定下自己以什么模样来，挑好带来的本事，分好起点，然后一步一步往前走。</p>' +
-      '<ol class="help-list"><li><b>先定下：你是男孩，还是女孩。</b><span>这是很重要的一项。它不会给五维或寿数加减点，却决定别人怎样称呼你、你的身体会经历什么、婚恋与哪些世界会向你敞开。有些世界只向某一性别开放；有些会在半路让你换一副身体，之后的事件与称谓会跟着当前性别走。</span></li><li><b>再从十件天赋里选三件。</b><span>天赋只影响你的身体、脑子、脾气和运气，不会泄露这一局的世界。</span></li><li><b>把二十点分给体力、悟性、魅力、心性、机遇。</b><span>体力与机遇不仅决定眼下，也悄悄影响这一生能走多远。具体能走多远，游戏不会告诉你。</span></li><li><b>出生后，一岁只走一步。</b><span>每一年只给一两笔，替你把画面立住。按“又长一岁”或空格键推进；也可以“让岁月自流”，遇到抉择会自动停下。</span></li><li><b>题材不预告，结局才揭晓。</b><span>这一局可能是单一世界，也可能主题材走到半路，被另一段具体事件牵出辅题材。事件不贴标签，你只管经历。</span></li><li><b>金手指不看开局，看命。</b><span>它随机在某个年纪因某件事觉醒：可能儿时、青年、中年，也可能快走到头才来，甚至一辈子都不来。来了，界面右侧才会出现。</span></li><li><b>命数不可见，但并非不由你。</b><span>界面里没有寿元数字，也没有进度条。科技药物、修仙、飞升、数字生命、重生、异世界转生、变身种族、成神都可能改写你能走多远，意外与疾病也会。</span></li></ol>' +
+      '<ol class="help-list"><li><b>先定下：你是男孩，还是女孩。</b><span>这是很重要的一项。它不会给五维或寿数加减点，却决定别人怎样称呼你、你的身体会经历什么、婚恋与哪些世界会向你敞开。有些世界只向某一性别开放；有些会在半路让你换一副身体，之后的事件与称谓会跟着当前性别走。</span></li><li><b>再从十件天赋里选三件。</b><span>天赋只影响你的身体、脑子、脾气和运气，不会泄露这一局的世界。</span></li><li><b>把二十点分给体力、才智、魅力、心态、幸运。</b><span>体力与幸运不仅决定眼下，也悄悄影响这一生能走多远。具体能走多远，游戏不会告诉你。</span></li><li><b>出生后，一岁只走一步。</b><span>每一年只给一两笔，替你把画面立住。按“又长一岁”或空格键推进；也可以“让岁月自流”，遇到抉择会自动停下。</span></li><li><b>题材不预告，结局才揭晓。</b><span>这一局可能是单一世界，也可能主题材走到半路，被另一段具体事件牵出辅题材。事件不贴标签，你只管经历。</span></li><li><b>金手指不看开局，看命。</b><span>它随机在某个年纪因某件事觉醒：可能儿时、青年、中年，也可能快走到头才来，甚至一辈子都不来。来了，界面右侧才会出现。</span></li><li><b>命数不可见，但并非不由你。</b><span>界面里没有寿元数字，也没有进度条。科技药物、修仙、飞升、数字生命、重生、异世界转生、变身种族、成神都可能改写你能走多远，意外与疾病也会。</span></li></ol>' +
       '<div class="help-callout">重大岔路选定后不会回头。多年以后，有些选择会带着结果回来找你——到那时，你才会知道当年种下了什么。</div><div class="modal-footer"><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>';
     return modalShell(html, 'help-modal');
   }
@@ -15782,7 +15782,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.6.1「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一本命簿，是谁写的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.6.2「万象续章」（31个隐藏世界 · 1532条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
