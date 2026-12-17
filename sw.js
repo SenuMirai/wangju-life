@@ -1,6 +1,6 @@
 /* 网剧人生模拟器 · 公开测试版 Service Worker（仅缓存同源静态文件）。 */
 'use strict';
-const CACHE = 'wangju-life-public-v1.1.0-r1';
+const CACHE = 'wangju-life-public-v2.1.0-r3';
 const PRECACHE = [
   "./",
   "./index.html",
