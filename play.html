@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.8.2「异世界重写 · 命外成长」：千宇·未来作品。31个隐藏题材、7941个事件、811段岔路（2099个选项）、40件命外之物；31个单题材主包与77条融合路线各有身份轨、切线岔路、专属事件与事件链。">
+  <meta name="description" content="《网剧人生模拟器》v2.9.0「出身入戏 · 万族有命」：千宇·未来作品。31个隐藏题材、8022个事件、838段岔路（2153个选项，含27个出身岔路）、40件命外之物；31个单题材主包与77条融合路线各有身份轨、切线岔路、专属事件与事件链。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -475,6 +475,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -646,6 +649,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -1417,6 +1438,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -1588,6 +1612,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -2359,6 +2401,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -2530,6 +2575,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -3301,6 +3364,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -3472,6 +3538,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -4243,6 +4327,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -4414,6 +4501,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -5185,6 +5290,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -5356,6 +5464,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -6127,6 +6253,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -6298,6 +6427,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -7069,6 +7216,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -7240,6 +7390,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -8011,6 +8179,9 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .kind-gf { margin:5px 0 3px; padding:13px 15px 11px; border-left:3px solid #c89128; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(219,160,50,.20), rgba(219,160,50,.035)); }
 .kind-gf .line-kicker { color:#895b0d; font-weight:800; }
 .kind-gf .line-text { color:#3c2a10; font-weight:600; }
+.kind-origin { margin:8px 0 4px; padding:13px 15px 11px; border-left:3px solid #4f8f8b; border-radius:0 8px 8px 0; background:linear-gradient(90deg, rgba(98,153,148,.20), rgba(98,153,148,.035)); }
+.kind-origin .line-kicker { color:#2f6664; font-weight:800; letter-spacing:.03em; }
+.kind-origin .line-text { color:#223c3d; font-family:var(--font-serif); font-weight:600; }
 .kind-arc { margin:8px 0 5px; padding:16px 18px 13px; border-left:4px solid #b44836; border-radius:0 10px 10px 0; background:linear-gradient(95deg, rgba(188,83,54,.16), rgba(188,83,54,.025)); }
 .kind-arc .line-kicker { color:#963425; font-weight:800; letter-spacing:.06em; }
 .kind-arc .line-text { color:#382217; font-family:var(--font-serif); font-size:16.5px; font-weight:600; line-height:1.82; }
@@ -8182,6 +8353,24 @@ h1, h2, h3, h4, p { margin-top: 0; }
 .identity-rail b { font-size: 15px; letter-spacing: .04em; color: #f4d8a3; }
 .identity-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(232, 221, 202, .68); }
 .mobile-dock-body .identity-rail { margin-top: 4px; }
+/* v2.9：出身/种族从开局就挂在手边，不是结算才揭晓的一行标签 */
+.origin-rail {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1px 10px;
+  align-items: baseline;
+  margin: 4px 0 10px;
+  padding: 9px 12px;
+  border: 1px solid rgba(122, 190, 184, .34);
+  border-left: 3px solid rgba(135, 207, 199, .8);
+  border-radius: 9px;
+  background: rgba(48, 102, 101, .16);
+}
+.origin-rail span { grid-row: 1 / span 2; align-self: center; font-size: 10px; letter-spacing: .12em; color: rgba(199, 232, 228, .68); white-space: nowrap; }
+.origin-rail b { font-size: 15px; letter-spacing: .04em; color: #b9efe7; }
+.origin-rail small { grid-column: 2; font-size: 11px; line-height: 1.5; color: rgba(219, 237, 233, .72); }
+.origin-rail em { grid-column: 2; font-style: normal; font-size: 10px; color: rgba(170, 222, 216, .62); letter-spacing: .04em; }
+.mobile-dock-body .origin-rail { margin-top: 4px; }
 
 /* assets/ending.css */
 /* v0.2 结局：走到最后，才看见这一生叫什么 */
@@ -8496,6 +8685,10 @@ body { min-height: var(--app-vh); }
   <noscript>
     <div style="padding:40px;color:#f6efe3;font-family:sans-serif">《网剧人生模拟器》需要启用 JavaScript 才能走进这一生。</div>
   </noscript>
+  
+  
+  
+  
   
   
   
@@ -14918,6 +15111,7 @@ W.addEvents('gf',T);
   };
   X.applyChoice = function (state, d, optionIndex) {
     if (!X.isActive(state) || !state.story) return;
+    if (d.origin) return;
     if (d.v28) {
       const opt = d.options[optionIndex];
       if (opt && opt.v28TrackTo) X.enterTrack(state, opt.v28TrackTo);
@@ -23706,6 +23900,497 @@ W.addEvents('gf',T);
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ---- src/content/zzzzzzzzzzzzzzz-v29-origins-01.js ---- */
+/* v2.9.0 origin-become-story layer (part 1: modern / ancient origins). */
+(function (root) {
+  'use strict';
+  const W = root.WDLS = root.WDLS || {};
+  W.originLore = W.originLore || {};
+  W.originDecisions = W.originDecisions || [];
+  function L(id, title, glyph, stages, events, decision) {
+    W.originLore[id] = { id, title, glyph, stages, events };
+    W.originDecisions.push(Object.assign({ id: 'origin:' + id, genre: 'origin', originId: id, originTitle: title }, decision));
+  }
+
+  L('oldmoney', '老钱世家', '宅', [
+    { age: 3, text: '除夕祭祖，你被抱到太师椅上认族谱。满屋长辈笑着说这孩子眼神稳，将来能守住家业。', effects: { insight: 1, will: 1 } },
+    { age: 13, text: '家里给你排了三门课：账目、仪态、看人。堂兄在门外背错一句家训被罚站，你第一次觉得这座大宅也会吃人。', effects: { insight: 1, charm: 1 } },
+    { age: 26, embrace: '你接过祖宅的账本和钥匙，在族老面前一条条念出亏空与旧账。从今往后，这座宅子养活你，也由你来改规矩。', conceal: '你把姓氏留在祠堂，只带一只旧皮箱去了外地。租来的小屋没有佣人，你第一次自己煮饭，却睡得比在祖宅安稳。', effects: { insight: 2, will: 1 } }
+  ], [
+    { text: '族里要修祠堂，几位叔伯都哭穷。你回去翻出十年前的老账，哪一房挪了多少木料、哪一笔捐银没入册，都摊在了供桌上。', effects: { insight: 2, charm: 1 }, tag: '祠堂旧账' },
+    { text: '联姻的对方来老宅吃饭，席间只谈两家的地皮。你看出对方袖口沾着颜料，一问才知他偷偷在画戏院的海报。', effects: { charm: 2, insight: 1 }, tag: '宴席试探' },
+    { text: '你第一次主持家庭会议，几位长辈按规矩要你先敬茶再开口。你把茶放在桌中央，说先把今年谁管哪块地说清，再分长幼。', effects: { will: 2, fame: 1 }, tag: '第一次主持' }
+  ], {
+    title: '家里的规矩，你认不认', setup: '老宅祠堂前摆着两样东西：祖传的账本和一张离家的车票。长辈们都在等你开口。',
+    options: [
+      { label: '接过账本，按自己的方式守住家业', tone: '承家', tag: '接手祖宅', flags: ['origin_embraced'], immediate: { insight: 1, will: 1, wealth: 10 }, result: '你翻开账本，第一页记的不是进项，而是家里养了多少年的老仆。你当众说：日后照旧供着，但每笔账都得见光。', echo: { after: 6, text: '六年里，老宅被你改得少了几分阴森，多了几分人声。族里提起你，不再只说你是哪一房的少爷。', effects: { fame: 2, charm: 2 } } },
+      { label: '收起姓氏，带着旧皮箱去外地', tone: '离家', tag: '自立门户', flags: ['origin_concealed'], immediate: { will: 2, luck: 1 }, result: '你没要家里一分钱，只带走母亲留下的一只旧皮箱。站台上的风掀起衣角，你回头看了一眼，没有回祠堂。', echo: { after: 6, text: '六年里，你从一间小铺做到自己的字号。有人来打听家世，你只笑说：吃饭靠手艺，不靠祖宗。', effects: { will: 2, insight: 1 } } }
+    ]
+  });
+
+  L('alley', '老巷人家', '巷', [
+    { age: 3, text: '老巷的夏天，竹床摆到门口，邻居端来半盆绿豆汤。你坐在门槛上认每一家的脚步声，谁家钥匙响、谁家晚归，你都知道。', effects: { charm: 2, will: 1 } },
+    { age: 13, text: '巷口贴了改建通知，几个老街坊排队问政策，越问越慌。你把楼里每户的情况记在本上：谁家老人腿不好，谁家孩子要中考。', effects: { insight: 1, charm: 1 } },
+    { age: 26, embrace: '你带着大家把老巷的规矩重新定下来：店面招牌要留、公共厨房要留、老人上下楼的扶手也要留。老巷不再只是破旧，成了人人都肯回来住的地方。', conceal: '你终究搬离了老巷，却还留着邻居塞给你的备用钥匙。工作累了，你会回去坐在门槛上喝一碗糖水，听各家炒菜的声响。', effects: { charm: 2, will: 1 } }
+  ], [
+    { text: '楼上漏水，楼下骂到门口。你爬上去一看，是独居老人忘了关龙头，便先替两家拖干地，再翻出一只旧水桶接住滴水。', effects: { charm: 2, will: 1 }, tag: '漏水风波' },
+    { text: '巷口修鞋摊被两个管理者催着搬走。你翻出老街门牌和几十年的旧照片，跟他们一条条说这条巷子从什么时候就有人摆摊。', effects: { will: 2, fame: 1 }, tag: '巷口修鞋摊' },
+    { text: '下了暴雨，巷子排水口堵了。你卷起裤腿去掏，邻居们一个递手电、一个拿竹竿，最后整条巷子的人蹲在雨里，把水口掏通了。', effects: { will: 2, charm: 1, luck: 1 }, tag: '雨夜掏排水口' }
+  ], {
+    title: '老街要拆，你站哪边', setup: '巷口的改建告示贴了三天。邻居有的想签，有的不敢作声，都看着从小在巷里长大的你。',
+    options: [
+      { label: '留下来，代表老巷和上面谈条件', tone: '护巷', tag: '留下老街', flags: ['origin_embraced'], immediate: { charm: 2, will: 1 }, result: '你把几百户的名字和诉求写成一本册子，推到会议桌中央。谈得成最好，谈不成，你也得让他们知道这条巷子不是没人说话。', echo: { after: 6, text: '几年后，老巷真的翻新了。新招牌还留着旧样式，街坊们把第一碗汤端到你门口。', effects: { fame: 2, charm: 2 } } },
+      { label: '签下同意书，搬去新楼开始新生活', tone: '搬走', tag: '离开老巷', flags: ['origin_concealed'], immediate: { will: 1, luck: 2 }, result: '你在同意书上签了字，把旧钥匙留给房东。搬家那天，邻居们往你行李里塞了咸菜和糖，谁也没说舍不得。', echo: { after: 6, text: '新楼有电梯和地暖，却没人敲门送汤。你吃完外卖，有时会想起老巷里那声「回来啦」。', effects: { insight: 1, will: 2 } } }
+    ]
+  });
+
+  L('scholar', '书香门第', '书', [
+    { age: 3, text: '旧书房里，你踩着凳子够不到最上层的书，只好请父亲抱你上去。他一边翻页一边说：读书先学生字，再学怎么把人字写正。', effects: { insight: 2, will: 1 } },
+    { age: 13, text: '族学考试前，先生把一篇策论传下来，要你们写读书人该不该问政。堂兄想抄现成的，你把稿纸翻到背面，自己写了三行又划掉。', effects: { insight: 1, will: 1 } },
+    { age: 26, embrace: '你打开祖上传下的藏书楼，把从不外借的孤本搬出来抄录。纸墨香里，你第一次觉得那些规矩不是压人的，是让后来的人有书读。', conceal: '你背着一箱书离开老宅，没有拿走任何一张地契。外头没有窗明几净的书房，你就在灯下一页页抄，才知道学问原来可以只属于自己。', effects: { insight: 2, will: 1 } }
+  ], [
+    { text: '亲戚来借祖传的砚台，实则是想问家里还有多少藏书。你把话题绕回他孩子的功课，顺手送了一本启蒙书，没让他进书房。', effects: { insight: 2, charm: 1 }, tag: '亲戚借砚' },
+    { text: '文会上有人引经据典压你，你发现他引的那句少了后半段。你没有当众拆穿，只在散会后把原书摊开在他面前。', effects: { insight: 2, will: 1 }, tag: '文会引经' },
+    { text: '抄家谱时，你发现一位女儿的名字被墨点涂掉。老人说旧规矩不记女眷；你把她的名字重新写回去，又在旁注上她的生卒。', effects: { charm: 2, will: 1 }, tag: '家谱里的名字' }
+  ], {
+    title: '书楼要交给你，还是留给自己', setup: '父亲把藏书楼钥匙放在书案上。宗族想把它改成祠堂，书局的人却来问，这些孤本愿不愿意公开刻印。',
+    options: [
+      { label: '接过书楼，让藏书被更多人读到', tone: '开卷', tag: '书楼开门', flags: ['origin_embraced'], immediate: { insight: 2, charm: 1 }, result: '你把藏书楼的门打开，允许苦读的年轻人进来看书，只定一条规矩：翻旧书前先净手，不许把一句不懂的当懂了。', echo: { after: 6, text: '书楼的门槛被踏得发亮，窗台上总有人留下几行读后批注。父亲说，这才像书香门第。', effects: { fame: 2, insight: 2 } } },
+      { label: '把钥匙压回书案，离开书楼去找自己的路', tone: '出园', tag: '不带书走', flags: ['origin_concealed'], immediate: { will: 2, insight: 1 }, result: '你没拿那些孤本，只带走了自己抄满的笔记。走出家门时，门房问你要不要回头再看一眼，你说书在心里，回头做什么。', echo: { after: 6, text: '六年后，你从一个小抄书摊做起，编的书竟被人抢着买。没人再问你姓什么，只问下一卷何时出。', effects: { will: 2, insight: 1, fame: 1 } } }
+    ]
+  });
+
+  L('dock', '码头寒门', '帆', [
+    { age: 3, text: '码头清早的雾里，你替父亲提着一只半旧工具箱。脚夫们把麻袋往肩上一甩就过跳板，你站在岸上看他们腰怎么使力，也学他们喊号子。', effects: { body: 2, will: 1 } },
+    { age: 13, text: '有批货在海上损了半箱，船主把责任推给码头的临时工。你看见那张货单上的墨迹是后添的，却不敢马上开口。', effects: { insight: 1, body: 1 } },
+    { age: 26, embrace: '你带着码头的兄弟把装卸的行规一条条写出来，谁掌秤、谁点货、工钱怎么结都贴到墙上。你包揽了最重的活，也把靠一双手吃饭的腰板挺到了底。', conceal: '你离开码头，换了份轻省些的活。夜里听见汽笛还是会醒，想起那些一起扛过麻袋的人，便把攒下的钱寄回给老船主。', effects: { body: 2, will: 1 } }
+  ], [
+    { text: '台风前夜，还有一条船的缆绳没系牢。你带着两个人跳上湿滑的码头，把缆绳一圈圈缠上石桩，手被磨破也没有松。', effects: { body: 2, will: 1 }, tag: '台风前的缆绳' },
+    { text: '新来的管事把工钱压了三成，大家不敢吭声。你把每日装卸的数量记在木板背面，拿去一条条对账，逼得管事把少掉的工钱吐了出来。', effects: { insight: 2, will: 1 }, tag: '木板背面的账' },
+    { text: '你在货堆里捡到一只被压扁的木匣，里头是船工的遗书和几枚工钱。你把它送回给船工的家眷，从此记住了每一张在码头上熬着的脸。', effects: { charm: 2, will: 1 }, tag: '压扁的木匣' }
+  ], {
+    title: '码头的秤，由谁来掌', setup: '老船主年纪大了，要把码头的秤交出去。管事的说谁能带来更多货，秤就归谁；工友们却都看着你。',
+    options: [
+      { label: '接过秤，替靠力气吃饭的人把工钱守住', tone: '扛事', tag: '掌秤', flags: ['origin_embraced'], immediate: { will: 2, charm: 1 }, result: '你把秤盘擦亮，当众约法三章：货要足、秤要平、工钱要当天结。有人不服，你便脱下外衣，跟最难缠的脚夫比了一趟扛包。', echo: { after: 6, text: '码头的号子声又响起来了，墙上贴着每月的账。工友们遇见难处，第一个想到的是来找你。', effects: { fame: 2, body: 2 } } },
+      { label: '背上包袱离开码头，去岸上找另一条路', tone: '离岸', tag: '离开码头', flags: ['origin_concealed'], immediate: { body: 1, will: 1, luck: 1 }, result: '你把工具箱交还给父亲，最后听了一次码头的号子，转身往城里的长街走。身后汽笛响了一声，你没有回头。', echo: { after: 6, text: '你在岸上做过几种营生，手上的茧慢慢退了。可每次签下带自己名字的契据，你都会想起码头上那只公道的秤。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+
+  L('noble', '钟鸣鼎食', '鼎', [
+    { age: 3, text: '府里开宴，你的座位排在嫡系孩儿的下首。一道菜端上来，母亲在你耳边轻声说：别伸长手，钟鸣鼎食之家，先学会看座次。', effects: { charm: 1, insight: 1 } },
+    { age: 13, text: '族里为爵位继承吵起来，几个堂兄在祠堂外拦住你，问你会不会替他们说话。你看见供桌上的鼎擦得发亮，鼎底却压着一封求援的信。', effects: { insight: 2, will: 1 } },
+    { age: 26, embrace: '你接下一家之主的印，把族里逾制的田租和亏空摊在祠堂供桌上。有人骂你反了祖宗规矩，你说规矩要让一族人活得下去才算规矩。', conceal: '你脱下锦衣，从侧门离开府第。城外的茶棚没人知道你是谁家的孩子，你第一次端起一碗粗茶，觉得烫得真实。', effects: { charm: 2, will: 1 } }
+  ], [
+    { text: '老太爷做寿，满府歌舞，门前却跪着来讨欠薪的匠人。你让随从把寿礼分了一半出来，先结清他们三个月没拿到的工钱。', effects: { charm: 2, fame: 1 }, tag: '寿宴与欠薪' },
+    { text: '私塾里论出身，几位世家子弟嘲笑布衣学生。你当众把自己的座位让给那个学生，叫人把屏风搬走，让满室都能看见。', effects: { will: 2, insight: 1 }, tag: '挪开屏风' },
+    { text: '翻修祖坟时，你在夹层里找到一本旧账簿，记的是祖父那辈借荒年囤粮的发家史。你把那页折好，放进了族谱第一页。', effects: { insight: 2, will: 1 }, tag: '族谱夹页' }
+  ], {
+    title: '这爵位，接还是不接', setup: '嫡系的印绶摆在案上，族老、门客、前来试探的姻亲都等着你伸手。门外，还有一户佃农在寒雨里等今年的减租答复。',
+    options: [
+      { label: '接印，把爵位的规矩重立一遍', tone: '承爵', tag: '掌家', flags: ['origin_embraced'], immediate: { charm: 2, will: 1 }, result: '你接过印绶，没有先受贺，先把佃农请进侧厅，把减租的字据签了。族老拍案，你抬眼说：田种不下去，爵位也只是空架子。', echo: { after: 6, text: '族里怨声渐平，佃农们按时送来的新米却比从前更香。他们改口叫你小公爷，语气里多了几分真。', effects: { fame: 2, charm: 2 } } },
+      { label: '辞去爵位，改名换姓去城外谋生', tone: '弃爵', tag: '走出朱门', flags: ['origin_concealed'], immediate: { will: 2, insight: 1 }, result: '你把印绶端端正正放在祠堂中央，磕了三个头，从侧门走出去。城外的风很冷，却没有人在意你祖上出过几个官。', echo: { after: 6, text: '你在外头开了间小塾，学生有寒门也有旧仆的孩子。有人认出你的来历，你只让他们叫你先生。', effects: { will: 2, insight: 2 } } }
+    ]
+  });
+
+  L('hunter', '山野猎户', '弓', [
+    { age: 3, text: '天还没亮，你被父亲从被窝里拎起来，蹲在院门口看雪上的脚印。他说：兔子的脚印是并排的，狐狸的会多出爪尖，人心比脚印难认。', effects: { body: 1, insight: 2 } },
+    { age: 13, text: '镇上的猎户最近不敢进山，说林子里有比熊更凶的东西。你发现那痕迹不像兽，倒像有人故意设下的套。', effects: { insight: 1, will: 1 } },
+    { age: 26, embrace: '你带路进山，把偷猎的套索一张张挖出来，又给带着幼崽的母兽留出路。从此村里人打猎前，会先来问你哪片林子可以进。', conceal: '你收起了祖传的弓，在镇口支了个皮货摊，只卖以前存下的熟皮。有人约你进山，你总是摆手，说手艺忘了。', effects: { body: 2, will: 1 } }
+  ], [
+    { text: '暴雪封了山道，邻村猎户的孩子误入林子。你凭风里一点松脂味找到他，把自己的外袍裹在他身上，背着他踏雪回来。', effects: { body: 2, charm: 1 }, tag: '雪夜寻人' },
+    { text: '皮货商要收你的药草和兽皮，出价很高，条件是带人去猎一只还在喂崽的母鹿。你把定金推回去，说山里的东西不能挖根。', effects: { will: 2, luck: 1 }, tag: '不接的定金' },
+    { text: '你在废弃的猎棚里捡到一窝未睁眼的幼獾，母兽被兽夹夺了命。你把它们裹在襁褓里带回去，用羊奶一口口喂大，再送归山林。', effects: { charm: 2, luck: 1 }, tag: '一窝幼獾' }
+  ], {
+    title: '有人出钱，让你带路进山', setup: '一个客商把一袋银子放在案上，要你带人去后山密林，说只要一张最好的皮子。村里几个年轻人也扛着猎叉等在门口。',
+    options: [
+      { label: '带路，但按你的规矩来', tone: '守山', tag: '立猎规', flags: ['origin_embraced'], immediate: { will: 2, insight: 1 }, result: '你带上弓出门，先立规矩：不带火，不杀带崽的，不碰林中那片老树。客商嫌你多事，你只说山是村子的，不是你一个人的。', echo: { after: 6, text: '那片林子后来成了附近唯一还听得见鹿鸣的地方。猎户们说，是你把山留住了。', effects: { fame: 2, will: 2 } } },
+      { label: '把银子退回，劝村里人今年封山', tone: '封山', tag: '收弓一年', flags: ['origin_concealed'], immediate: { charm: 2, will: 1 }, result: '你把那袋银子原样推回去，转身对门口的人说今年封山，谁家揭不开锅，先来我家拿粮。有人骂你傻，也有人悄悄放下猎叉。', echo: { after: 6, text: '封山一年，山里的野物肥了，来年的草药的也长得旺。村里人终于承认你那天的傻话有大用。', effects: { insight: 1, will: 2 } } }
+    ]
+  });
+
+  L('border', '边关将门', '旗', [
+    { age: 3, text: '镇北的号角一响，府里的人立刻放下碗筷。父亲披甲出门，母亲抱着你站在门楼下看。你还不会说长句，只记住了号角和回家。', effects: { body: 2, will: 1 } },
+    { age: 13, text: '边关传来急报，兄长们争着要上阵，府里却收到了一封求粮的信。战报和催粮文书一同压在案上，写的是两笔互相打架的账。', effects: { insight: 1, will: 1 } },
+    { age: 26, embrace: '你披上父亲的旧甲站到城头，亲手点名、分粮、布防。风雪打在铁甲上作响，城下的兵丁却第一次抬头看清了守将的脸。', conceal: '你脱下甲胄，从边城后门离开。母亲塞给你的护心镜被你藏在包袱最底层，走夜路时你总是下意识摸一摸胸口。', effects: { body: 2, will: 1 } }
+  ], [
+    { text: '巡逻队抓到一个偷越边境的少年，搜出一包干粮和半张地图。你没按军令打他，先问清他是去找被乱兵冲散的妹妹，再派两个人去寻。', effects: { charm: 2, insight: 1 }, tag: '越境的少年' },
+    { text: '大雪封了粮道，营中粮草只够三日。你把自己的口粮减半，带着亲兵去凿冰取鱼，回来时靴子冻成了冰壳。', effects: { body: 2, will: 1 }, tag: '凿冰取鱼' },
+    { text: '新兵第一次上城听见擂鼓，腿软得拿不住枪。你没骂他，只把自己的长枪递过去让他握住，再站到另一边陪他听完一整通鼓。', effects: { charm: 2, will: 1 }, tag: '第一通鼓' }
+  ], {
+    title: '边关来信：守，还是退', setup: '北境军报说敌骑异动，城中粮草不多；朝廷调令却要你带兵退守，把城外三个村子留给风雪。',
+    options: [
+      { label: '不听调令，带兵出城把百姓接进来', tone: '守民', tag: '违令守城', flags: ['origin_embraced'], immediate: { will: 2, power: 2 }, result: '你把调令压在案下，亲自带队出城。雪夜里，你们把三个村子的老小一个个接进瓮城，自家丢下的粮袋却谁也没去捡。', echo: { after: 6, text: '那一年，边城没有丢，朝廷也没有真治你的罪。城外来的那些人，后来在城下盖起了一排新屋。', effects: { fame: 3, will: 2 } } },
+      { label: '依令退守，先在城内站稳脚跟', tone: '守城', tag: '奉令退守', flags: ['origin_concealed'], immediate: { insight: 2, will: 1 }, result: '你下令收拢兵力，封城固守，派人去追调令之外的补给。城外的村子没能全接进来，但城头上的旗第三天还在。', echo: { after: 6, text: '你守住了城，也记住了那晚没来得及关上的城门。此后每次升帐，你总先问城外有几户人家。', effects: { will: 2, insight: 1 } } }
+    ]
+  });
+
+  L('merchant', '行商铺户', '算', [
+    { age: 3, text: '铺子里算盘声从早响到晚。你还不识数，就把木算盘上的珠子当糖葫芦数。父亲说：做买卖先学会算，再学会舍。', effects: { insight: 1, charm: 1 } },
+    { age: 13, text: '跟着商队出门，第一次遇上劫道的。护卫要硬拼，你看见对方腰间系的是本地商帮的旧结，便叫大家放下刀，先去谈谈。', effects: { insight: 2, charm: 1 } },
+    { age: 26, embrace: '你把手里的商路一条条连起来，在城门设平价仓，沿途修驿站。别人说你算盘打得精明，你指着账本说：我算的是十年后的回头客。', conceal: '你把算盘锁进箱底，去了很远的地方。再有人问起行商的事，你只说自己是个赶路的，绝口不提家里那间老商号。', effects: { insight: 2, charm: 1 } }
+  ], [
+    { text: '一个供货的织户送来一批布，有半边褪了色。他跪在店里求你别退，你把布挂在太阳下晒了三天，最后按瑕疵价收下，钱先借他买新线。', effects: { charm: 2, insight: 1 }, tag: '褪色的布' },
+    { text: '邻镇遭了水灾，别家商号都在涨价。你把自己库里的粗粮分三天卖平价，伙计急得跺脚，你说赚这笔快钱，明年谁还肯给你种粮。', effects: { will: 2, fame: 1 }, tag: '平价仓' },
+    { text: '商队经过山道，车上掉了一箱货。回头找时，路边的猎户替你守着，一样没少。你抽了一匹布留给他，在货单上写下这条山道。', effects: { luck: 2, charm: 1 }, tag: '守货的猎户' }
+  ], {
+    title: '一笔能翻本的快钱，接不接', setup: '一位贵人的管事送来一笔大单：把府库里的陈粮高价卖给遭灾的人，一月就能翻本。对方把定金拍在柜台上，笑得笃定。',
+    options: [
+      { label: '不接，把陈粮按平价放出去', tone: '让利', tag: '平价放粮', flags: ['origin_embraced'], immediate: { will: 2, charm: 1, wealth: -5 }, result: '你把定金退回去，叫伙计把粮仓打开。那天的队排了三条街，你站在柜台后拨算盘，算来算去都是亏，却笑得比赚钱还轻。', echo: { after: 6, text: '来年开春，三乡八镇的粮户都愿把新粮先送你的仓。你终于明白，商道上最值钱的不是银子。', effects: { fame: 2, charm: 2, wealth: 10 } } },
+      { label: '接下，趁这波把本金做大', tone: '逐利', tag: '接快钱', flags: ['origin_concealed'], immediate: { insight: 1, wealth: 12 }, result: '你接下这单，连夜调车把陈粮往灾区送。银子进账很快，可你每次路过粮仓，都觉得自己鞋底沾了灰。', echo: { after: 6, text: '六年里你确实赚了大钱，商号也开到了府外。只是有人提起你的名字时，总会先叹一口气，再说一声那个粮商。', effects: { wealth: 8, fame: -1 } } }
+    ]
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- src/content/zzzzzzzzzzzzzzz-v29-origins-02.js ---- */
+/* v2.9.0 origin-become-story layer (part 2: future origins + eight fantasy bloodlines). */
+(function (root) {
+  'use strict';
+  const W = root.WDLS = root.WDLS || {};
+  W.originLore = W.originLore || {};
+  W.originDecisions = W.originDecisions || [];
+  function L(id, title, glyph, stages, events, decision) {
+    W.originLore[id] = { id, title, glyph, stages, events };
+    W.originDecisions.push(Object.assign({ id: 'origin:' + id, genre: 'origin', originId: id, originTitle: title }, decision));
+  }
+
+  L('arcology', '穹顶新贵', '顶', [
+    { age: 3, text: '你是在云层之上的玻璃塔里长大的。育儿舱的空气滤过三遍，窗外的云海每天按点放晴，被允许下到地面的人叫得出你的姓氏。', effects: { insight: 1, charm: 1, wealth: 5 } },
+    { age: 13, text: '塔里的学堂教你辨认股权、气层与资源配额。同学都在讨论谁能继承哪一层楼，你却在通风井里第一次闻到了地面的味道。', effects: { insight: 2, will: 1 } },
+    { age: 26, embrace: '你在董事会上投下自己的票，把穹顶的一整层改成分时开放给下层区。玻璃外的人第一次抬头看见你的名字被投在云幕上。', conceal: '你把继承权让给了堂亲，只带着一箱滤芯离开穹顶。地面下的空气呛人，可你第一次不用戴身份徽章就能走进人群。', effects: { insight: 2, charm: 1 } }
+  ], [
+    { text: '穹顶的年宴上，侍者端来下层区新种出的蔬菜，几位董事捂着鼻子笑。你尝了一口，问清它的产地，当场把今年那层餐厅的供货合同签给了那片农场。', effects: { charm: 2, insight: 1 }, tag: '一碟下层蔬菜' },
+    { text: '你巡查通风井，发现清洁 robot 把一段滤网调成了最低档，只因为上面那层要省电。你当场改了权限，却也第一次知道云下的风有多呛。', effects: { insight: 2, will: 1 }, tag: '通风井的低档' },
+    { text: '塔里一个清洁工的孩子不能上来读书，你让守卫把他的名字写进临时访客名单。第二天，你把整层学堂的门禁改成了按工时开放。', effects: { charm: 2, fame: 1 }, tag: '访客名单' }
+  ], {
+    title: '穹顶的椅子，你要坐到哪一层', setup: '家族要你接下一层楼的经营权，条件是签下终身留在穹顶的契约。楼下，一群在地面工作的旧同学正等你给个答复。',
+    options: [
+      { label: '接下椅子，把规则往地面改一改', tone: '掌权', tag: '留在穹顶', flags: ['origin_embraced'], immediate: { insight: 2, charm: 1, wealth: 8 }, result: '你接过钥匙，第一份签的文件是把底层通行的费用降了一半。董事们瞪你，你只把报告摊平，说气层是大家的，不是哪一层的房顶。', echo: { after: 6, text: '六年后，穹顶的电梯第一次给地面来的孩子开了研学通道。有人把你的名字写在通行证背面，你看见了，没让人擦。', effects: { fame: 2, charm: 2 } } },
+      { label: '拒接钥匙，走到地面去过自己的日子', tone: '下落', tag: '离开穹顶', flags: ['origin_concealed'], immediate: { will: 2, body: 1 }, result: '你把继承文书推回去，第一次坐电梯一路下到地面。空气里混着灰尘和铁锈，你吸了一口，咳了半天，却觉得胸口是开的。', echo: { after: 6, text: '六年里，你在地面做过修滤网的活，也开过一间给旧同学做气检的小店。再没人提你姓什么，他们只叫你老板。', effects: { will: 2, insight: 1 } } }
+    ]
+  });
+
+  L('undercity', '下层区', '霓', [
+    { age: 3, text: '霓虹照不到你出生的那条街。你最早学会的是看电闸什么时候跳、谁家门后的铜线还热着；巷口的雨都是带铁锈味的。', effects: { body: 1, luck: 2 } },
+    { age: 13, text: '你在夜市里给人跑腿、修旧义体的外壳。上面的孩子不认识你这条街，可他们用的旧零件，每样都要先经过你的手。', effects: { insight: 2, will: 1 } },
+    { age: 26, embrace: '你在旧下水道里建起一间不收介绍费的义体诊所。上面的人开始绕路来找你，你只认一条规矩：没钱也能先接上胳膊。', conceal: '你攒够了钱搬去上层，把旧名留在巷口的涂鸦底下。新的公寓很干净，你却总把义体的旧接口留在耳朵里，舍不得换掉。', effects: { body: 2, will: 1 } }
+  ], [
+    { text: '一个送外卖的少年撞坏了义眼外壳，不敢回家。你把他领到巷口的小摊，拆了一只废弃读卡器给他做眼罩，又在里面多装了一颗小灯。', effects: { charm: 2, insight: 1 }, tag: '外卖员的义眼' },
+    { text: '城管的无人机来拆夜市摊位，邻居们忙着搬锅。你把旧冰箱改成充电柜，让无人机先找不到电；等它们飞远，摊子已经换了一条街重开。', effects: { insight: 2, will: 1 }, tag: '会躲的夜市' },
+    { text: '你在垃圾站拆旧义体时，摸到一只还在发烫的记忆芯片。把它接上屏，里面是上一位主人写给孩子的十岁生日。你找到那个孩子，把芯片交还了。', effects: { luck: 2, charm: 1 }, tag: '垃圾站的记忆芯片' }
+  ], {
+    title: '上层递来的体检券，你拿不拿', setup: '一张上层医院的体检券放在你桌上，附带的合约写着：移居上层后，需停止为旧区居民提供未登记的义体维护。',
+    options: [
+      { label: '不拿，留在旧区开一间不收门路的义体诊所', tone: '扎根', tag: '下层义体诊所', flags: ['origin_embraced'], immediate: { will: 2, charm: 1 }, result: '你把体检券折成纸飞机，从楼顶放了下去。第二天，旧区的卷帘门上多出一行白天也能看见的字：义体维修，先看伤，后算钱。', echo: { after: 6, text: '六年后，来找你的不只有旧区的人，还有楼下偷偷摘下工牌的上层技工。诊所门口那盏小灯，一直没人舍得多关。', effects: { fame: 2, charm: 2 } } },
+      { label: '拿券去上层，换个身份重新开始', tone: '上行', tag: '离开旧区', flags: ['origin_concealed'], immediate: { insight: 2, wealth: 8 }, result: '你把体检券插进口袋，最后巡了一遍旧巷。几个孩子问你还回不回来，你说会；电梯门关上时，你没敢回头。', echo: { after: 6, text: '六年里，你有了干净的房间和新的工牌。旧区的消息越来越少，只有那只旧充电柜还亮在你的梦里。', effects: { insight: 2, wealth: 5 } } }
+    ]
+  });
+
+  L('orbital', '轨道移民', '星', [
+    { age: 3, text: '你在离心重力里出生，第一次学走路就摔得飘起来。窗外的蓝星慢慢转过一整圈，父母说那叫故乡', effects: { insight: 1, body: 1 } },
+    { age: 13, text: '轨道学校的老师让你写“我的家乡”。你画了一颗蓝色小球，还画了楼里那台总在漏气的重力舱。同学有人说地面的人一天只有二十四小时，你不太信。', effects: { insight: 2, will: 1 } },
+    { age: 26, embrace: '你加入轨道维修队，在太阳翼和生氧舱之间钻来钻去。第一次出舱时，你回头看见自己出生的那截舱体，像一截被轻轻抛下的家。', conceal: '你申请调回地面，第一次闻到雨打湿的泥土。重力把你整个人往下拽，你站了两分钟才学会不发抖。', effects: { insight: 2, will: 1 } }
+  ], [
+    { text: '循环水系统漏了一夜，楼里的植物舱开始发黄。你摸黑爬上管道，在零重力里把漏点一圈圈包住；第二天，院里那盆你种的小番茄活了过来。', effects: { body: 2, insight: 1 }, tag: '漏了一夜的循环水' },
+    { text: '地面转来一条求援消息，说他们想看一次从轨道拍的日出。你按常规这不合规，还是把镜头调向霞光，让那段画面在公共频道里多停了十秒。', effects: { charm: 2, luck: 1 }, tag: '多停的十秒' },
+    { text: '你的骨密度检查结果不好。医生建议多吃钙片，你却在夜里偷偷去低重力舱练了很久，直到能把身体压成一条线，从舱门钻过去。', effects: { body: 1, will: 2 }, tag: '骨密度与夜练' }
+  ], {
+    title: '蓝星招人，你回不回头', setup: '地面发来邀请：需要熟悉轨道设备的人回去建新的空港。与此同时，轨道站也把下一任设备长的位置留给了你。',
+    options: [
+      { label: '留下来，把轨道站修成后来人也能安稳住的地方', tone: '守站', tag: '留在轨道', flags: ['origin_embraced'], immediate: { insight: 2, will: 1 }, result: '你接下了设备长的钥匙。第一件事不是签文件，而是把公共区的窗户擦干净，好让下一批出生的孩子能看见蓝星。', echo: { after: 6, text: '六年里，轨道站新增了一整层植物舱。有孩子指着窗外问那里是什么，你蹲下来回答：是我们的老家，现在也有人住着。', effects: { insight: 2, fame: 2 } } },
+      { label: '回去，看看那颗只在窗外见过的蓝球', tone: '落地', tag: '回到地面', flags: ['origin_concealed'], immediate: { body: 2, will: 1 }, result: '你搭上返回舱，落地时腿软得站不起来。有人扶了你一把，你抬头看见真正的天空，蓝得比舷窗里更不讲道理。', echo: { after: 6, text: '六年里，你在地面学会了淋雨、踩泥和坐拥挤的早班车。偶尔抬头看夜里的亮点，你会对它挥手。', effects: { body: 2, luck: 2 } } }
+    ]
+  });
+
+  L('android', '仿生后代', '零', [
+    { age: 3, text: '你的第一声啼哭被监护人记录成一串自检日志。别的孩子学会说“我疼”，你学会说“这处传感器偏了”，但你确实会疼。', effects: { insight: 2, body: 1 } },
+    { age: 13, text: '学校让你做一次身体检查，机器说你一切正常，同桌却小声问：仿生人也会长高吗？你看着她手里的糖，第一次不知道该怎么回答。', effects: { insight: 1, will: 2 } },
+    { age: 26, embrace: '你在旧厂区建起一间能维修仿生人的工坊，让没有户口编号的旧机体也能换关节。每接好一只手，你就在门后刻一道浅浅的线。', conceal: '你把外壳换成了最普通的通勤款，不仔细看没有人知道你体内有哪些东西。你在城市里安静地生活，只是每次过安检，都下意识屏住呼吸。', effects: { insight: 2, charm: 1 } }
+  ], [
+    { text: '你在废料场翻到一只旧仿生小狗，胸口还亮着半格电。它认不出你是谁，却在你伸手时叫了一声，声音像生锈的门轴，你把它带回了家。', effects: { charm: 2, luck: 1 }, tag: '旧仿生小狗' },
+    { text: '你在一场骚乱里被人推倒，手臂外壳裂开，露出里面的线束。周围有人喊“机器打人了”，你却先看见一个倒地的老人；你蹲下去，用那只露着线的手替她压住流血的地方。', effects: { charm: 2, will: 2 }, tag: '露出线束的手' },
+    { text: '你去办理身份更新，窗口的系统总把你的名字认成上一任机主。你没有争，只从背包里拿出自己一路记下的日记本：第一页写着今天天气很好。', effects: { will: 2, insight: 1 }, tag: '一个名字的证明' }
+  ], {
+    title: '你的身份，由谁来定义', setup: '城市推行新的机体登记法：仿生后代若要保留居民身份，需由人类监护人签字担保，并接受每年一次的“性能评估”。',
+    options: [
+      { label: '公开站出来，为没有编号的仿生人争取同一种身份', tone: '发声', tag: '为自己命名', flags: ['origin_embraced'], immediate: { will: 2, charm: 1 }, result: '你站到听证会门口，把自己的机体编号念了一遍，又念了自己的名字。你说机器也会有名字，这不是故障，是人话。', echo: { after: 6, text: '六年后，登记表上多了一栏“自我命名”。你去换证时，工作人员第一次问的是：该怎么称呼您？', effects: { fame: 2, will: 2 } } },
+      { label: '换上普通外壳，做个不被人注意的普通人', tone: '隐身', tag: '把外壳换旧', flags: ['origin_concealed'], immediate: { insight: 2, will: 1 }, result: '你在旧货摊挑了一副最不起眼的外壳，把原装徽记拆下来收进抽屉。新日子安静、稳妥，没有人再用那种眼神打量你。', echo: { after: 6, text: '六年里你过得很平稳，直到某天看见一个小仿生人被拦在门外。你站在人群里犹豫了很久，才记得自己会怎么修那只手。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+
+  L('dragonblood', '龙裔', '龙', [
+    { age: 3, text: '你额角有两枚不显眼的细鳞，平时藏在头发里。生气时掌心会发烫，母亲用井水给你敷手，井沿竟被烫出一圈白气。', effects: { body: 1, power: 2 } },
+    { age: 13, text: '你在山道上被一头野猪拦住，本能地瞪了它一眼，野猪竟夹着尾巴让开。你低头看自己的手，指缝里冒出一点火星。', effects: { body: 2, will: 1 } },
+    { age: 26, embrace: '你不再藏额角的鳞，迎着人群的目光抬起头。有人被你的竖瞳吓得后退，你只说了一句：我生来有角有鳞，不是来求你们喜欢。', conceal: '你学会用布带压住额角，藏在人群里做个不起眼的普通人。只有在雷雨夜里，你会一个人走到河边，让掌心那点火在水面上烧一会儿。', effects: { body: 2, power: 2 } }
+  ], [
+    { text: '村里祭河神，要往水里丢一对童男女。你跳上祭台把绳子扯断，掌心的火窜上了旗杆。村里人跪成一圈，你却先把两个孩子抱下来，问他们的名字。', effects: { body: 2, fame: 2 }, tag: '祭河神' },
+    { text: '一支商队在雪岭被雪怪围住。你冲过去时额角发烫，细鳞片片竖起，雪怪闻到你身上的硫火味，竟往后退了三步。', effects: { power: 2, body: 1 }, tag: '雪岭上的火' },
+    { text: '你在旧书摊翻到一本龙族图谱，摊主偷偷说你的额角像龙。你把书合上，留下一枚铜币，没有告诉他：我早就知道。', effects: { insight: 2, will: 1 }, tag: '龙族图谱' }
+  ], {
+    title: '你的龙血，是藏还是亮', setup: '村中的老祭司闻到你身上的硫火味，要你当众喝下验血的冷水。旁边，镇上的骑士正在招募讨伐山中恶龙的队伍。',
+    options: [
+      { label: '当众亮出鳞片与火，自己决定怎么用这份血', tone: '承血', tag: '亮出龙血', flags: ['origin_embraced'], immediate: { body: 2, power: 2 }, result: '你把额发绑起，让那对细鳞露在日光下。验血的水被掌心的火烘得冒泡，你看着骑士说：山里的恶龙，我会去看；但我先去看它是不是也有一本图谱。', echo: { after: 6, text: '六年后，雪岭下的孩子都知道那头的龙裔不随便喷火。你走在街上，额角的鳞在日光里亮得像两枚小勋章。', effects: { power: 2, fame: 3 } } },
+      { label: '把鳞片藏好，以人的样子去当一个普通骑士', tone: '藏血', tag: '藏起龙裔', flags: ['origin_concealed'], immediate: { will: 2, insight: 1 }, result: '你用布带把额角缠得严严实实，冷水的验杯在指尖发烫，却被你硬压成常温。骑士长看了你一眼，把新兵牌递过来：明天起，跟他们一起练。', echo: { after: 6, text: '六年里，没有人发现你额角的鳞。只是每次火把熄灭的夜，你的影子总比别人的多出一点摇晃的尾。', effects: { will: 2, insight: 1 } } }
+    ]
+  });
+
+  L('elf', '深林精灵', '叶', [
+    { age: 3, text: '你在月桂树下出生，林间的风绕着你转了一圈，把落叶摆成一个圆。母亲说精灵不急着长大，你先听，再学会说话。', effects: { insight: 2, charm: 1 } },
+    { age: 13, text: '你走进伐木队砍过的林地，看见新桩上还渗着树汁。你把手贴上去，整片林子安静得像屏住了呼吸，远远有人在喊下一批木材。', effects: { insight: 1, will: 1 } },
+    { age: 26, embrace: '你在被砍秃的山坡上种下第一棵月桂，和树约好等它长高。从此每一年你都会回到这里，听风从枝叶间穿过的声音，像在报平安。', conceal: '你离开森林去了城里的药铺，用干燥的草药替人配药。没有人知道你听得见树根深处的声音，你也不打算告诉他们。', effects: { insight: 2, charm: 1 } }
+  ], [
+    { text: '你在集市里看见有人卖一只被抓住的幼鹿，笼子上缠着荆棘。你蹲下用精灵的旧调低声哼了几句，幼鹿安静下来；你掏空钱袋把它买走，放回了山边。', effects: { charm: 2, luck: 1 }, tag: '笼中的幼鹿' },
+    { text: '一场山火从坡下烧起来，你在林间清出一条旧水道。水冲下来的那一刻，焦黑的树根旁竟有一株嫩芽顶开了土。', effects: { insight: 2, will: 1 }, tag: '焦土下的嫩芽' },
+    { text: '人类商队迷路进了精灵的禁林，踩坏了月桂的根。长老要罚他们，你却看见队伍里有个发烧的小孩。你求了一个时辰的情，换来他们替林子补种三年的约定。', effects: { charm: 2, will: 1 }, tag: '禁林里的商队' }
+  ], {
+    title: '人类的斧头进山，你怎么选', setup: '王都的伐木队带着许可证来到林边，说只砍枯木。可你听得见，那些“枯木”的根下都睡着还在发芽的种子。',
+    options: [
+      { label: '留在林里，和他们谈出一份必须遵守的采伐约', tone: '护林', tag: '森林之约', flags: ['origin_embraced'], immediate: { insight: 2, charm: 1 }, result: '你带伐木队的头领走遍林区，让他亲手摸那些还活着的树根。你们在月桂树下画了一张地图，红线圈住禁伐的地方，白线才准下斧。', echo: { after: 6, text: '六年里，伐木队按约砍了三片枯林，补种了两倍新苗。林子的细雨落在你发梢上，像在说谢谢。', effects: { insight: 2, fame: 2 } } },
+      { label: '出山去王都，替林子把声音带到人前', tone: '出山', tag: '替林说话', flags: ['origin_concealed'], immediate: { will: 2, insight: 1 }, result: '你把一截被砍断的树根包好，带着它走上王都的石阶。守卫问你凭什么进殿，你打开布包，让所有人先闻那截根上的土味。', echo: { after: 6, text: '六年里，王都的告示多了采伐的限制令。有人记得那个带着树根上殿的精灵，你却说：他们记得的是树的声音。', effects: { fame: 2, will: 1 } } }
+    ]
+  });
+
+  L('dwarf', '矮人铁匠', '锤', [
+    { age: 3, text: '铁砧是你的摇篮，火星落到皮肤上只留下一点暖。你还没比铁锤高，就会蹲在炉边看火色，奶声奶气地喊：那块铁还不够红。', effects: { body: 2, will: 1 } },
+    { age: 13, text: '师傅让你打一把没有花纹的匕首。你打到第三把才肯交，刀背上刻满了自己认得的矿脉纹，师傅骂你多此一举，手却摸了很久。', effects: { body: 1, insight: 1 } },
+    { age: 26, embrace: '你在山腹里开出自己的炉膛，把祖传的锤子挂回墙上，换上自己新锻的那把。矮人说炉火就是族谱，你听见每一锤都有祖先在应声。', conceal: '你摘下铁匠围裙离开炉火，去城里做了个不响的匠工。手上的老茧慢慢变软，但每次听见打铁声，你总会不自觉地站直。', effects: { body: 2, will: 2 } }
+  ], [
+    { text: '矿洞里一根旧支柱开始渗水，矿工们舍不得扔下刚挖出的好矿。你敲了敲柱听回声，说必须撤离；半个时辰后，那段坑道真的塌了。', effects: { insight: 2, will: 1 }, tag: '渗水的支柱' },
+    { text: '你替村里的铁匠铺修了一口破钟。钟身裂了三道，别人都说没救了，你重新配了铜，敲响时声音比原来还沉，半座山都听得见。', effects: { body: 1, fame: 2 }, tag: '修好的钟' },
+    { text: '一个跑江湖的刀客拿一把花哨的刀来炫耀，你只往刀身上吐了点水，水珠顺着纹路滚下来，你便知道它里面夹了脆铁。刀客脸一红，掏钱请你吃酒。', effects: { insight: 2, charm: 1 }, tag: '一张嘴识破刀' }
+  ], {
+    title: '炉火传给谁', setup: '山腹里的老炉快熄了，族里的老人要你接过炉门，从此一辈子为族人打器物。与此同时，王都来的工匠头递来聘书，要你去造一座跨河的大桥。',
+    options: [
+      { label: '接下炉火，守着山腹和族人的铁器', tone: '守炉', tag: '继承炉火', flags: ['origin_embraced'], immediate: { body: 2, will: 1 }, result: '你把手伸进炉门，让火把掌心的老茧重新烤硬。第一件打出来的东西不是兵器，是一把小小的犁头，你把它挂在了炉前。', echo: { after: 6, text: '六年里，山腹的炉火一夜没熄。族里的孩子都知道，有把好犁是那位铁匠亲手打的，犁过的地格外松。', effects: { fame: 2, body: 2 } } },
+      { label: '接过王都聘书，去造一座让人过河的大桥', tone: '出山', tag: '造桥', flags: ['origin_concealed'], immediate: { insight: 2, body: 1 }, result: '你把祖传小锤别在腰间，走出山腹，来到河边。看着脚下汹涌的水，你量了量第一块桥墩的位置，说：给我三年，先让马拉石头能过。', echo: { after: 6, text: '桥合龙那天，河两岸的人把花环绑在栏杆上。有人问桥是什么锤打的，你指了指山的方向，又指了指自己的手。', effects: { fame: 3, insight: 1 } } }
+    ]
+  });
+
+  L('slime', '史莱姆', '滴', [
+    { age: 3, text: '你是一团透明的软乎乎。被门槛绊倒后你扁成一张薄片，又自己鼓了回来，把旁边看着的老仆人吓得把茶盘都摔了。', effects: { body: 1, luck: 2 } },
+    { age: 13, text: '你开始学着维持一个不那么像果冻的轮廓。生气时身上会冒小泡，喜欢的人你会忍不住分自己一点黏在他袖口，被人嫌得直往后缩。', effects: { will: 1, luck: 1 } },
+    { age: 26, embrace: '你已经能把身体塑成清楚的人形，也不再怕被碰扁。有人打翻热汤时，你伸手把一桌人都裹在软壳后面；那层半透明的身体像一面会疼的盾。', conceal: '你把自己缩进一件宽大的斗篷，尽量不在人前变形。只有在深夜，你会把身体摊成一片水，让月亮完整地映在你里面。', effects: { body: 2, luck: 1 } }
+  ], [
+    { text: '村里的井里掉进一只小羊，大家怕淹死都不敢下去。你把自己拉长成一条软绳垂进去，让羊咬住你的边，一点一点把它拉了起来。', effects: { charm: 2, luck: 1 }, tag: '井里的小羊' },
+    { text: '有人拿盐撒你，想看你化掉。你缩成一团，把盐连同泥水一起裹在身体里慢慢沉到桶底；等那人探头时，你从桶沿跳出来，把盐袋甩回他脸上。', effects: { will: 2, body: 1 }, tag: '盐与泥水' },
+    { text: '你在一场暴雨里被砸扁好几次，路过的孩子把你装进罐子带回家。她没有嫌你黏手，还每天把最甜的果核留给你；后来你从罐口探出一个圆圆的头。', effects: { charm: 2, luck: 1 }, tag: '罐子里的朋友' }
+  ], {
+    title: '有人怕你，也有人想用你', setup: '镇上的炼金师说史莱姆的内核能做黏合剂，愿出高价买你“一小块”。围观的村民一边往后躲，一边问你会不会把小孩裹走。',
+    options: [
+      { label: '走到人前，让他们看清史莱姆也能护人', tone: '现身', tag: '透明的盾', flags: ['origin_embraced'], immediate: { body: 2, charm: 1 }, result: '你当众把自己摊成一面薄薄的墙，让人用石头打过来，又用软边把石头裹住。石头停了，你没有伤人。人们第一次看清你里面并没有藏着怪物。', echo: { after: 6, text: '六年里，村里孩子掉进水塘、碰到野蜂，都爱往你身后躲。他们不再问你是什么，只叫你的名字。', effects: { charm: 2, fame: 2 } } },
+      { label: '缩进斗篷离开镇子，不让任何人拿你去炼', tone: '藏身', tag: '离开镇子', flags: ['origin_concealed'], immediate: { luck: 2, will: 1 }, result: '你把斗篷裹紧，趁着夜色从镇口滑出去。身后的水桶还留着一点透明的印子，但没有人追上来。', echo: { after: 6, text: '六年里，你学会维持最普通的人形，也学会在人群里把自己的软藏好。只是夜里脱了鞋，脚趾还会不自觉地并成一片。', effects: { luck: 2, will: 1 } } }
+    ]
+  });
+
+  L('merm', '鲛人', '珠', [
+    { age: 3, text: '你在潮声里出生，尾巴比双腿更早学会打水。母亲把你举到海面，让你听浪里细碎的说话声；你一张嘴，吐出的泡泡里带着光。', effects: { charm: 2, luck: 1 } },
+    { age: 13, text: '岸上的人来换鱼，有孩子指着你说你的眼睛像夜里的海。你躲在礁石后，悄悄学他们说话的腔调；第一次开口时，他们愣了很久才回你一句。', effects: { charm: 1, insight: 1 } },
+    { age: 26, embrace: '你已经能自由在岸上与海里往来，把鲛人的歌带进渔村，又把岸上的种子带回礁滩。潮水拍岸时，你站在中间，两边都听得见你的歌声。', conceal: '你把自己的尾巴藏在长长的裙摆下，去了离海很远的城里。没有人知道你哭时落下的眼泪会变成珠子，你只把那些珠子埋在窗下的花盆里。', effects: { charm: 2, insight: 1 } }
+  ], [
+    { text: '海上起风暴，一条渔船翻了。你逆着浪游过去，把落水的人一个接一个顶到木板上。有人醒来时看见你发间的珠光，跪在甲板上说那是鲛人显灵。', effects: { charm: 2, body: 1, fame: 1 }, tag: '逆浪的渔船' },
+    { text: '一个商人在码头上出价买你的一颗泪珠。你说那只有伤心时才落，他便当众弄哭一个卖花的小女孩。你把商人手里的钱袋推回给女孩，自己游回了海里。', effects: { will: 2, luck: 1 }, tag: '一颗不卖的泪珠' },
+    { text: '你在退潮的礁缝里救了一只搁浅的海月水母。把它送回水里时，它用发光的触须碰了碰你的指尖；第二天，那片浅滩里的鱼比你见过的任何一年都多。', effects: { charm: 1, luck: 2 }, tag: '搁浅的海月' }
+  ], {
+    title: '岸和海，你总得选一个', setup: '渔村要修堤挡海，祭海的旧例却要送一个鲛人入海眼。你在村里住了三年，孩子们都叫你先生。',
+    options: [
+      { label: '走进海里，把旧例改成一个不用活人祭的约定', tone: '入海', tag: '改祭海旧例', flags: ['origin_embraced'], immediate: { charm: 1, will: 2 }, result: '你独自游向海眼，带着村里人写的契约。你把珠子按在礁石上，说从此每一年的潮水我来听，你们别再拿活人填。', echo: { after: 6, text: '六年里，海堤修起来了，祭台改成了放灯的亭子。每年潮起，你都在水里听岸上的人喊你的名字。', effects: { charm: 2, fame: 2 } } },
+      { label: '离开渔村，去远方的城里重新生活', tone: '离岸', tag: '离海', flags: ['origin_concealed'], immediate: { insight: 2, luck: 1 }, result: '你把尾巴裹进长裙，在岸上找了份抄写的活。窗下的花盆里埋着几颗珠子，偶尔夜里有潮声，你会从梦里坐起来。', echo: { after: 6, text: '六年里，你在城里站稳了脚。有人夸你写的一笔好字，也有人说你眼睛像海。你笑着说是小时候住得近。', effects: { insight: 2, charm: 1 } } }
+    ]
+  });
+
+  L('orc', '兽人', '牙', [
+    { age: 3, text: '你出生时哭声震落屋瓦，族里的狼都跟着嚎。别的孩子还在学走，你已经能抱起一整只石臼，被大人们笑着拍脑袋。', effects: { body: 2, power: 2 } },
+    { age: 13, text: '山寨的男孩们推举你当孩子头。你带人去河里搬石头筑坝，一下午垒起半人高的坎，回家时肩膀被晒得脱皮，也没喊过累。', effects: { body: 1, will: 1 } },
+    { age: 26, embrace: '你在部落校场上拉起一面大旗，收下被各族赶出来的混血孩子。有人笑你收一群杂种，你举起最重的那把石槌，说能护住人的就是好牙。', conceal: '你离开山寨，去城里做了个普通的脚夫。你把獠牙磨平了些，说话也放轻，可扛货时还是没人比得过你。', effects: { body: 2, will: 1 } }
+  ], [
+    { text: '镇上的守卫拦住一个替人送药的小兽人，说兽人不准进城。你把自己的肩牌解下来押在岗前，替他送药进药铺，回来时肩牌被扔在泥里，你捡起来擦了擦。', effects: { will: 2, charm: 1 }, tag: '岗前的肩牌' },
+    { text: '矿洞里有人被石头压住了腿。你一个人顶起那根横梁，让旁人把人拖出去；等到人都撤了，你的后背已经磨出一道血槽。', effects: { body: 2, power: 1 }, tag: '顶住横梁的人' },
+    { text: '部落里两个年轻人为了争猎场打起来。你把武器一左一右架开，让他们各带了一半人去不同的山头，约定谁的猎物多谁回来当教头。', effects: { will: 2, insight: 1 }, tag: '分开的猎场' }
+  ], {
+    title: '你的力气，是打出去还是用来护人', setup: '王都的将军来部落征兵，说兽人天生就该上阵；族里的老人却担心，你带走的年轻人不会全回来。',
+    options: [
+      { label: '带人出山，但只守边关，不去替谁抢地盘', tone: '守土', tag: '守关的兽人', flags: ['origin_embraced'], immediate: { body: 2, power: 2 }, result: '你把石槌背在身后，挑的都是自家愿意去的年轻人。到关下第一件事，你让所有人记住：我们有力气，不是替谁争功的刀。', echo: { after: 6, text: '六年里，边关的旗没倒过一次。城下的百姓遇见兽人守军，会先问要不要喝碗热汤。', effects: { fame: 2, body: 2, power: 2 } } },
+      { label: '留在山里，把部落的孩子练成不欺负人的人', tone: '留山', tag: '回山教人', flags: ['origin_concealed'], immediate: { will: 2, body: 1 }, result: '你送走将军的使者，回到校场。你把武器收了一半，先教孩子们怎么抬起一根压住同伴的梁，再教他们怎么分清什么时候该挥拳。', echo: { after: 6, text: '六年里，山里的孩子长得比树还快。他们下山换盐时会说，山里的兽人不吃人，只扛最重的东西。', effects: { will: 2, charm: 1 } } }
+    ]
+  });
+
+  L('titan', '泰坦', '山', [
+    { age: 3, text: '你学走路时扶了一下院墙，那堵半人高的石墙往后挪了半尺。父亲握着你的手看了半天，最后只叹了口气说：以后别拿力气吓人。', effects: { body: 2, power: 1 } },
+    { age: 13, text: '你在山上被落石堵住了小道。别人都绕行，你推了推，石头纹丝不动。晚上下雪，你忽然觉得自己长高了一点，连屋梁都碰头。', effects: { body: 1, will: 1 } },
+    { age: 26, embrace: '你站在裂开的山道上，双手抵住要塌下来的巨石，让身后的人全都跑了过去。等最后一个过去，你把石头推到一边，山壁上留下一个清清楚楚的掌印。', conceal: '你尽量把力气收着用，走路也放轻脚步。可偶尔帮人举起磨盘时，别人看你的眼神还是像在看一座会走路的山。', effects: { body: 3, power: 2 } }
+  ], [
+    { text: '村里修桥缺人抬石梁，青壮们三个人抬一头，你一个人抬起另一头。桥合龙那天，石匠问你叫什么名字，你说不用刻，桥能站住就行。', effects: { body: 2, fame: 1 }, tag: '一头石梁' },
+    { text: '山洪冲倒了磨坊的木门，水正往粮仓里灌。你扑过去用肩膀顶住门框，一直顶到洪水退下，肩膀肿了三天，粮仓里的谷子却一粒没湿。', effects: { body: 2, will: 2 }, tag: '顶住的磨坊门' },
+    { text: '小孩子拿着一只破了口的陶埙问你，泰坦是不是都踩坏东西。你蹲下来用粗大的手指捏了捏陶埙，竟把它补好了。孩子放在嘴边一吹，声音比原来更圆。', effects: { charm: 2, luck: 1 }, tag: '补好的陶埙' }
+  ], {
+    title: '泰坦的血，只该用来举石吗', setup: '国王下令，要你随军去攻一座城，用你的力气把城门撞开；山寨的乡亲却来求你留下，说山里的桥和粮仓还等着你修。',
+    options: [
+      { label: '留下修桥护寨，力气只用来扛住要塌的天', tone: '守寨', tag: '留在山里', flags: ['origin_embraced'], immediate: { body: 2, will: 1 }, result: '你把国王的令箭插在寨门口，转身扛起第一根石梁。乡亲们跟在你身后，大家一起把断了的桥重新接回两岸。', echo: { after: 6, text: '六年里，你修的桥没有塌过，桥头刻着你的身高线。山里的孩子把拳头抵在石墙上，学着你的样子玩。', effects: { body: 2, fame: 2 } } },
+      { label: '随军出征，去看看山外的世界有多大', tone: '出山', tag: '随军出征', flags: ['origin_concealed'], immediate: { power: 2, body: 2 }, result: '你跟着军队走出山口，脚程比骑兵还稳。第一次看见城墙时，你抬头量了量，只说了一句：这墙不怎么结实。', echo: { after: 6, text: '六年里，你推过城门也抬过伤兵。军营里提起你，没人敢再拿你当一座只会撞墙的投石机。', effects: { power: 2, body: 2 } } }
+    ]
+  });
+
+  L('halfdragon', '半龙人', '鳞', [
+    { age: 3, text: '你额角有细密的鳞片，掌心偶尔冒出一朵火星。冬天你比别的孩子暖，靠着你的猫会翻肚皮睡，母亲却总把你的手往井水里按。', effects: { body: 1, power: 2, charm: 1 } },
+    { age: 13, text: '学堂里有人拿镜子照你的额角，说你是龙和人的杂种。你攥紧的手心蹿出火苗，把桌角烧黑了一块；老师没有骂你，只把你的座位换到了窗边。', effects: { will: 2, insight: 1 } },
+    { age: 26, embrace: '你学会让鳞片只在该出来的时候出来。有人怕你半人半龙，你不再低头，只把自己的手摊开：这双手既能烧火，也能把火按住。', conceal: '你学着用头发遮住鳞片，也学着把掌心的火压下去。没人知道你是半龙人，可你自己知道，每次心跳快了，手心里总有一小块地方是烫的。', effects: { body: 2, will: 1 } }
+  ], [
+    { text: '镇子里的粮仓着了火，风助火势，水泼上去反而溅开。你冲进火里把还没烧到的麻袋一袋袋扛出来，掌心被余烬烫出一片新的浅鳞。', effects: { body: 2, power: 1, fame: 1 }, tag: '粮仓里的火' },
+    { text: '一个猎人布下夹子，想捉你换赏钱。你察觉到铁链的动静，没有烧断它，只把夹子反手扣在他自己的靴筒上，笑着问他这张皮值多少。', effects: { insight: 2, luck: 1 }, tag: '反扣的捕兽夹' },
+    { text: '你在海边捡到一只被渔网缠住的小海龙，它的鳞片和你额角很像。你割断网把它放回海里，它回头喷了你一脸水，咸得你笑出声。', effects: { charm: 2, luck: 1 }, tag: '小海龙' }
+  ], {
+    title: '半龙人的位置，在人群里还是人群外', setup: '山外的骑士团送来一面旗：只要你在城门前当众褪去兜帽，展示龙鳞，他们就承认你是守城的伙伴；城里的人却已经在传，半龙人迟早会烧掉房屋。',
+    options: [
+      { label: '摘下兜帽站到城门前，让他们看清半龙人长什么样', tone: '现身', tag: '城前摘帽', flags: ['origin_embraced'], immediate: { power: 2, charm: 1 }, result: '你站在城门前解开兜帽，额角的鳞片在日光下亮成一片细金。你抬起手掌，让一簇火稳稳停在空中，既不烧人，也不熄灭。', echo: { after: 6, text: '六年里，城门上的守卫多了一个半龙人。孩子们会用小石子丢你，不为赶你走，只是想看你掌心冒出的火星。', effects: { fame: 2, power: 2 } } },
+      { label: '重新戴上兜帽，离开这里去没人认识的地方', tone: '藏鳞', tag: '戴回兜帽', flags: ['origin_concealed'], immediate: { insight: 2, will: 1 }, result: '你把兜帽拉低，连夜翻过山道。到另一座城时，没有人认识你，也没有人问你额角的发为什么总是不撩起来。', echo: { after: 6, text: '六年里，你安稳地过着普通日子。只有一个雨天，你的帽檐漏水，邻座小女孩盯着你的额角看了一会儿，又把自己的糖分给你一半。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- src/content/zzzzzzzzzzzzzzz-v29-origins-03.js ---- */
+/* v2.9.0 origin-become-story layer (part 3: dragon, demon, angel, fallen angel, succubus, goblin, beastfolk). */
+(function (root) {
+  'use strict';
+  const W = root.WDLS = root.WDLS || {};
+  W.originLore = W.originLore || {};
+  W.originDecisions = W.originDecisions || [];
+  function L(id, title, glyph, stages, events, decision) {
+    W.originLore[id] = { id, title, glyph, stages, events };
+    W.originDecisions.push(Object.assign({ id: 'origin:' + id, genre: 'origin', originId: id, originTitle: title }, decision));
+  }
+
+  L('truedragon', '龙族', '龙', [
+    { age: 3, text: '你生来就是一头真正的龙：龙瞳、龙爪、龙翼。只是这一世，你要学会用人的样子吃饭。第一次拿筷子，爪尖把碗沿磕出一道白痕。', effects: { body: 2, power: 2, charm: 1 } },
+    { age: 13, text: '你学会收起龙翼，却收不住看人的竖瞳。学堂里有人说你瞪人，其实你只是听不清远处的动静，竖瞳本能在找声音。', effects: { insight: 1, will: 1 } },
+    { age: 26, embrace: '你在雷雨夜飞上云层，第一次以龙身俯看整片大地。云下的河流、村庄和灯火都在你翅翼的阴影里，你不再为这影子向谁道歉。', conceal: '你把龙翼收成背上一道浅浅的骨线，学着做人的事：种地、记账、挤集市。只是每年雷雨，你的瞳仁仍会不受控地缩成竖线。', effects: { body: 2, power: 2 } }
+  ], [
+    { text: '山下的村子遭了旱，族里的龙都说那是命数。你半夜飞出山，在干涸的河床上方盘旋了几圈，把云层里积的水汽往低处赶；天亮时，雨落在龟裂的田里。', effects: { power: 2, fame: 2 }, tag: '赶下来的雨' },
+    { text: '王都的勇士举着斩龙的剑上山。你不屑地打了个响鼻，火焰烧着了他的披风；他仍往前走，你低头一看，他怀里护着一只受惊的山鹿。', effects: { insight: 2, will: 1 }, tag: '举剑的勇士' },
+    { text: '你的龙穴里堆着几百年攒下的金币。有一天你坐在金币上，却觉得它们冷得很；你从山下买来一袋栗子，放在金币堆边烤着吃，才觉得这个窝有了点热气。', effects: { charm: 1, luck: 2 }, tag: '金币堆边的栗子' }
+  ], {
+    title: '以龙身走天下，还是披人皮入人间', setup: '山下的王国派来使者：愿年年献祭，只求你以后都做一条守山的龙。山下村子里，一个曾给你送过栗子的人也在等你的话。',
+    options: [
+      { label: '展开龙翼，告诉他们我不吃祭品，只守山', tone: '为龙', tag: '不食祭的龙', flags: ['origin_embraced'], immediate: { body: 2, power: 3 }, result: '你从山顶探出龙首，声音像滚过云层的雷：祭品都拿回去，水旱我可以管；你们若再送活人来，我就把谁的主意塞回谁家烟囱。', echo: { after: 6, text: '六年里，山下的祭台拆了，改成一座小小的龙王庙，摆的都是栗子和新麦。你的龙身盘在山顶，成了孩子们抬头就看得见的云影。', effects: { fame: 3, power: 2 } } },
+      { label: '收起龙翼，披上人形去村里过普通日子', tone: '入世', tag: '披人皮入村', flags: ['origin_concealed'], immediate: { insight: 2, charm: 1 }, result: '你把龙翼贴回脊背，把龙爪缩进指节，学着人一样走路。村里的人只当来了个力气大的新邻居，请你帮忙抬水、修屋顶。', echo: { after: 6, text: '六年里，你修过村里所有的水车。只有一次打雷，有个孩子看见你背后闪过一道龙翼的影子，你说是油灯的光。', effects: { charm: 2, insight: 1 } } }
+    ]
+  });
+
+  L('demon', '魔族', '魔', [
+    { age: 3, text: '你头顶一对小角，尾巴尖是心形的。别家孩子怕黑哭，你却会对着床底的影子伸手：出来，我看见你啦。影子缩成一团，真就不敢动了。', effects: { charm: 2, insight: 1 } },
+    { age: 13, text: '镇上的人丢了鸡，第一个来敲你家的门。你没有吵，只问了丢鸡的时辰、风向和鸡圈的位置；顺着几根鸡毛找到狐狸洞，把鸡还了回去。', effects: { insight: 2, will: 1 } },
+    { age: 26, embrace: '你不再把角往帽子里塞。你开了间替人拟契据的小铺，凭真本事吃饭；契约写得明白，谁也不能欺负不识字的人。有人怕你的角，你只把笔递过去：先看字，再看我。', conceal: '你把角磨短，尾巴藏进宽大的衣摆里。镇上不再有人注意你，可每次有人为一点小利骗老人写契，你的尾巴还是会忍不住在衣下拍一拍。', effects: { charm: 2, insight: 1 } }
+  ], [
+    { text: '有人拿一袋银币请你写一份假契据，要骗一个不识字的老人签字。你把银币推回去，又把那张契纸摊开念给老人听；那人想抢，你尾巴一甩，把墨盒扫了他一身。', effects: { will: 2, insight: 1 }, tag: '不肯写的契据' },
+    { text: '你在夜市上看见一只被关在笼里的小魔蝠，翅膀被摊主剪了半截。你把它买下来，用尾巴卷着送回山边的洞，每天带一点果干去喂。', effects: { charm: 2, luck: 1 }, tag: '笼里的小魔蝠' },
+    { text: '镇上的孩子打赌说你怕十字架。你把桌上的面包掰成两半，先吃了一口，又把另一半蘸着汤吃了；你说我是不怕，只是不想白耽误吃饭的工夫。', effects: { insight: 2, charm: 1 }, tag: '十字架与面包' }
+  ], {
+    title: '角要藏起来，还是亮出来', setup: '镇上要选新的执笔先生，替大家写地契、分家书。有人提名你，也有人在门口喊：魔族写的字，谁知道有没有咒。',
+    options: [
+      { label: '把角露出来，走上台当众写第一张契', tone: '露角', tag: '执笔魔族', flags: ['origin_embraced'], immediate: { insight: 2, charm: 1 }, result: '你走上台，没摘帽子，先把角从发间露出来。然后你翻开契纸，一字一句念，念完让两家人自己看；你说契上只写双方都听清的话。', echo: { after: 6, text: '六年里，镇上分家、买卖、立约的人都来找你。孩子给你起外号叫角先生，你应得很顺。镇上的人渐渐忘了，魔族曾经只出现在鬼故事里。', effects: { fame: 2, insight: 2, charm: 1 } } },
+      { label: '把角藏好，离开这个镇子去别处做普通人', tone: '藏角', tag: '离开小镇', flags: ['origin_concealed'], immediate: { will: 2, luck: 1 }, result: '你把尾巴缠在腰上，用帽子压住角，趁着傍晚离开小镇。走到山道拐弯处，你回头看了一眼，那扇写着新执笔先生的红纸已经贴出来了。', echo: { after: 6, text: '六年里，你在另一座城做账房，没人问过帽檐下是什么。只是偶尔替人写契时，你会不自觉地把每一条都念两遍。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+
+  L('angel', '天使', '翼', [
+    { age: 3, text: '你后背生着一对洁白羽翼，还不会收。第一次爬树就被翅膀带得摔下来，羽毛满院飞；邻居说这孩子真怪，母亲说那是福气。', effects: { charm: 2, will: 1 } },
+    { age: 13, text: '教堂的执事让你去唱诗。你开口时，屋顶漏下的一束光照在你翅膀上；可你低头看见台下有人悄悄擦泪，才知道那首歌不只是好听。', effects: { charm: 2, insight: 1 } },
+    { age: 26, embrace: '你不再把翅膀藏在斗篷下。教堂门口有病人、有被赶出来的女人、有来自异乡的旅人；你张开白翼替他们挡雨，也不问他们信什么。', conceal: '你把翅膀收进披风，做了个普通的抄写员。没有人知道你每天早上要把羽毛一根根压平，才敢走出门。', effects: { charm: 2, will: 1 } }
+  ], [
+    { text: '你走进一家灯火通明的赌坊，几个赌客正围着一个老人说好话。你天生听得出谎言，听着听着就皱了眉；你走过去，把老人手里的骰子拿过来，说这一把不算，重来。', effects: { insight: 2, will: 1 }, tag: '听得出谎的赌坊' },
+    { text: '你在桥头遇见一个被追打的伤者，他身上的血腥味里混着另一人的药味。你没有判定谁对谁错，只张开羽翼挡住追来的人，先把伤者带到医馆。', effects: { charm: 2, body: 1 }, tag: '桥头的羽翼' },
+    { text: '你教孤儿院的孩子认字，有个孩子问你，天使是不是不会做错事。你把昨天打翻墨水瓶的袖子给他看，说会啊，只是做错后会自己擦干净。', effects: { insight: 1, charm: 2 }, tag: '打翻的墨水瓶' }
+  ], {
+    title: '天使该替谁挡雨，又该听谁的命令', setup: '教会要你验证一件“神迹”：只要当众指认那个被指控偷窃的女孩说谎，就能证明神站在教会这边。你知道女孩说的是真话。',
+    options: [
+      { label: '张开羽翼护住女孩，把真相说出来', tone: '守真', tag: '替她说真话', flags: ['origin_embraced'], immediate: { will: 2, charm: 1 }, result: '你展开翅膀站在女孩身前，银白羽毛落了满地。你说她没有说谎；若神要因此怪罪，就来问我的翅膀。教堂里静得只剩抽泣声。', echo: { after: 6, text: '六年里，你离开那座教堂，成了替人说真话的游方人。有人叫你堕落的，你只指指背后的白翼：它还在，只是不再替谁蒙眼。', effects: { fame: 2, will: 2 } } },
+      { label: '收起翅膀，离开教会过自己的日子', tone: '离堂', tag: '收起白翼', flags: ['origin_concealed'], immediate: { insight: 2, luck: 1 }, result: '你褪下教士袍，从教堂侧门离开。你没有当众指认女孩，也没有签下伪证；第二天，你在另一座城找了个抄写的工作。', echo: { after: 6, text: '六年里，你抄过无数封信，从不替人改一个字。有人问你是不是信教，你摸了摸藏在披风下的羽毛，说只相信自己看见的。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+
+  L('fallen', '堕天使', '堕', [
+    { age: 3, text: '你背后有一对生来就不一样的羽翼，一边雪白，一边漆黑。人前你总裹着斗篷，可夜里翻身时，两色羽毛会从布缝里漏出来。', effects: { will: 2, power: 1, charm: 1 } },
+    { age: 13, text: '天堂来的使者找到你，说白翼还未被染黑，只要你跪下认错，就能回去当天使。你回头看了看自己的黑翼，它长得结实，也没向你道过歉。', effects: { will: 2, insight: 1 } },
+    { age: 26, embrace: '你在雷声中展开黑白双翼，不再向天堂跪，也不向地狱低头。天使与恶魔同时停在你左右，你说：我是被两边都赶出来的，所以两边的话我都听，谁说得对我就帮谁。', conceal: '你把黑翼剪短，用长袍遮住，做一个看上去和旁人无异的旅人。只有在听见不公的判决时，你背后的黑羽会轻轻发抖，像在催你开口。', effects: { will: 2, power: 2 } }
+  ], [
+    { text: '小镇的教堂拒绝为一名异乡女人下葬，说她的罪不配。你走到门口，展开一边黑一边白的羽翼，问他们：谁能保证自己的羽毛一根不黑？然后你替那个女人抬了棺。', effects: { will: 2, fame: 2 }, tag: '教堂门前的棺材' },
+    { text: '地狱的使者趁夜来敲门，许诺只要你点头，就能拿回被天堂没收的羽力。你把门只开了一条缝，说：我不去天堂，也不下地狱；我的翅膀，自己洗。', effects: { will: 2, insight: 1 }, tag: '只开一条缝的门' },
+    { text: '一个孩子指着你从斗篷下漏出的黑白羽毛问哪边才是真的。你蹲下来，把两边的羽毛各给他摸一下，说两边都是我，不用挑。孩子点点头，把一根掉落的黑羽插进帽檐。', effects: { charm: 2, luck: 1 }, tag: '两根羽毛' }
+  ], {
+    title: '天堂和地狱，同时来敲你的门', setup: '白翼的使者捧着羽毛笔，要你写悔过书；黑翼的使者带来一顶王冠，说地狱缺一位不肯低头的新王。两边都在门外，你手里只有那件旧斗篷。',
+    options: [
+      { label: '展开双翼站在两边中间，我哪边都不跪', tone: '自立', tag: '黑白双翼', flags: ['origin_embraced'], immediate: { will: 2, power: 2 }, result: '你推开窗，黑白双翼在云里铺开。你对两边的人说：回去告诉你们的主子，我这一世不当天使也不当恶魔；我只当我自己。', echo: { after: 6, text: '六年里，天堂和地狱都没能把你收回去。人间倒有了一个传说：有个黑白翅膀的怪胎，专替被两边都不要的人撑腰。', effects: { will: 2, fame: 3, power: 2 } } },
+      { label: '披上斗篷从后门离开，藏起羽翼过人的日子', tone: '藏翼', tag: '藏起双翼', flags: ['origin_concealed'], immediate: { insight: 2, will: 1 }, result: '你披上旧斗篷，从屋后的矮墙翻出去。羽毛在墙头刮下几根，一黑一白落在尘土里；你没有回头去捡。', echo: { after: 6, text: '六年里，你有了普通的住处和工作。只有在夜里脱下斗篷时，才会听见两边的翅膀在黑暗里各自扇动，像在争谁更像我。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+
+  L('succubus', '魅魔', '魅', [
+    { age: 3, text: '你天生带着让人移不开眼的魅惑。街口卖糖的老爷爷一见你就多塞两颗，隔壁小孩却总嘟囔，说你笑起来像要骗人。', effects: { charm: 3, luck: 1 } },
+    { age: 13, text: '学堂里有人给你递情书，也有人在背后说魅魔不安好心。你把情书折好还给人家，认真问他：你喜欢的是我还是你脑子里那个魅魔？', effects: { charm: 1, insight: 2 } },
+    { age: 26, embrace: '你学会把自己的魅惑收放自如。有人被你的眼神看得脸红，你却先让对方把话说完；你说好看是天生的，听不听人话是自己选的。', conceal: '你学会不直视别人，把那股让人脸红的劲儿收起来。你穿着最素的衣服走在街上，觉得轻松，又有点说不出的失落。', effects: { charm: 2, insight: 1 } }
+  ], [
+    { text: '酒馆里一个喝醉的客人非要请你喝酒，手都快搭到你肩上。你没有推他，只笑着问了一句他家里几口人；他愣住，慢慢把手收了回去，低头说起自己女儿。', effects: { insight: 2, charm: 1 }, tag: '酒馆里的手' },
+    { text: '你被请去给一家快倒的布店当门面。老板以为只要让人多看你两眼，布就好卖；你却让他把每种布都摆到日光下，让客人摸料子。三个月，店活了。', effects: { charm: 2, insight: 1 }, tag: '布店的门面' },
+    { text: '有个从小被说丑的女孩不敢抬头走路。你没有教她怎么笑更好看，只带她去看夜市里那些卖得最好的摊子，让她发现被记住的人，有个共同点是说话时眼睛发亮。', effects: { charm: 2, will: 1 }, tag: '夜市的摊子' }
+  ], {
+    title: '你的样子，是先天的武器还是自己的脸', setup: '城里要选一位接待外邦使节的礼官，条件是“容貌要好，但不可魅惑人心”。有人直说你不合适，因为你的种血本身就是诱惑。',
+    options: [
+      { label: '去应选，用自己的规矩证明魅魔也能体面做事', tone: '自持', tag: '礼官应选', flags: ['origin_embraced'], immediate: { charm: 2, insight: 1 }, result: '你站在使节面前，没有刻意敛起目光，也没有施半分魅术。你把使节的来意一条条复述清楚，最后说：我的脸生来如此，但我的脑子听我自己的。', echo: { after: 6, text: '六年里，你接待过许多使节。他们记得的不是你的眼睛，而是你总能让他们把想说的话说完。', effects: { fame: 2, charm: 2 } } },
+      { label: '不去了，收拾行李去没人认得的地方生活', tone: '低调', tag: '离开都城', flags: ['origin_concealed'], immediate: { will: 2, luck: 1 }, result: '你拒绝了提名，第二天戴上素色头巾出了城。小地方的街坊倒不认得什么魅魔，他们只觉得这个新来的姑娘说话轻、笑起来好看。', echo: { after: 6, text: '六年里，你在一间书铺里帮人抄书修页。偶尔有人多看两眼，你也不再急着解释自己是什么。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+
+  L('goblin', '哥布林', '哥', [
+    { age: 3, text: '你是个瘦小型哥布林，头发稀稀拉拉，耳朵尖得能听见隔着两道墙的悄悄话。别的小孩刚学会走，你已能从人群脚边捡到掉下的铜板。', effects: { luck: 2, insight: 1 } },
+    { age: 13, text: '集市上大人总拿你当小偷，你反而把摊主掉在地上的钱包捡起来还了回去。摊主红了脸，塞给你一块麦饼；你从不缺吃的，只缺愿意听你把话说完的人。', effects: { insight: 1, will: 1 } },
+    { age: 26, embrace: '你在旧货市场里练出一双一眼辨真假的眼睛。有人带着假古董来哄人，被你当场说出烧制火候和做旧的酸味；从此你的摊上挂起一块木牌：不卖假货，只捡漏。', conceal: '你学会把尖耳朵藏在帽子底下，低着头快步走路。别人不再多看你一眼，可你也少听到很多真话。', effects: { luck: 2, insight: 1 } }
+  ], [
+    { text: '一个外地商人把镀铜的“古币”当金子卖。你隔着两排摊位就看出色泽不对，走过去轻轻磕了一下，铜声发闷；你喊来巡街的人，替几个老人把养老钱追了回来。', effects: { insight: 2, charm: 1 }, tag: '发闷的铜声' },
+    { text: '你在垃圾堆里捡到一只被扔掉的旧木匣，里头有半卷被虫蛀的账本。别人说破纸不值钱，你晒了三天、拼了七夜，发现它记着一条早就没人走的水路。', effects: { insight: 2, luck: 1 }, tag: '虫蛀的账本' },
+    { text: '大个子客人欺负你的摊子小，故意把东西碰掉。你一边捡一边数清他顺走了几枚钱，等他转身时拉住他的衣角，笑着当众把账报了出来。', effects: { will: 2, luck: 1 }, tag: '摊前的账' }
+  ], {
+    title: '他们要你当小偷，你要当什么', setup: '城里的混混来收保护费，说哥布林天生手快，只要替他们摸几个钱袋，就保你的摊子平安。隔壁摊的老夫妇正低头数今天不多的零钱。',
+    options: [
+      { label: '把摊子改成正经旧货行，挂一块只做真买卖的牌子', tone: '正名', tag: '真货旧货行', flags: ['origin_embraced'], immediate: { insight: 2, luck: 1 }, result: '你当街钉起一块木牌：此摊只认真货，假一赔十；又请老夫妇把摊上的东西也摆过来。混混来闹，你当着整条街的面，把他们上次买假货的账一笔笔念出来。', echo: { after: 6, text: '六年里，旧货行的牌子换了新的，底下添了一行小字：掌柜的耳朵尖，但从不偷听人心里的话。', effects: { fame: 2, insight: 2 } } },
+      { label: '收起摊子，离开这座城去下一个地方', tone: '挪摊', tag: '挪摊换城', flags: ['origin_concealed'], immediate: { luck: 2, will: 1 }, result: '你连夜收了摊，把两只旧木箱往板车上一摞，赶在城门关之前出去。走到半路回头，城里的灯火小得像一把碎铜。', echo: { after: 6, text: '六年里，你换过好几座城，还是靠一双亮眼吃饭。有人问你怎么总能在旧货里找到值钱的，你笑着把耳朵藏进帽子。', effects: { luck: 2, insight: 1 } } }
+    ]
+  });
+
+  L('beastfolk', '半兽人', '耳', [
+    { age: 3, text: '你有着人类的外貌，只多出一对毛茸茸的兽耳和尾巴；高兴会摇，生气会炸毛。第一次照镜子，你先被自己的耳朵吓了一跳，然后伸手去抓。', effects: { charm: 2, body: 1 } },
+    { age: 13, text: '你在学堂里努力把耳朵贴在帽子上，可一听见窗外有人吵架，它们还是自己竖起来。同桌笑着把你的帽子往下一按，说你藏得一点都不像人。', effects: { charm: 1, insight: 1 } },
+    { age: 26, embrace: '你不再用帽子压耳朵。生气时耳朵会转向声音的方向，开心时尾巴会自己拍着椅背；你把这些表情都当作自己的语言，别人爱看不看。', conceal: '你学会了把尾巴缠在腰上，耳朵压得贴到头皮。走在人群里，你看上去和任何一个人没有区别，只是听人说话时总要慢半拍才转过去。', effects: { charm: 2, will: 1 } }
+  ], [
+    { text: '夜里你听见邻居家传来压低了的哭声，仔细一听还有水壶烧干的滋滋声。你撞开门把灶火关掉，才发现老太太坐在椅子上吓得站不起来。', effects: { charm: 2, insight: 1 }, tag: '半夜的耳朵' },
+    { text: '集市上有人捏着你的尾巴问是不是真毛，你疼得耳朵一抖。你没有发火，只把摊上那块糖拿起来，说摸一下要买一块，那人笑着掏了钱。', effects: { charm: 2, luck: 1 }, tag: '捏尾巴的人' },
+    { text: '镇上的孩子学你炸毛的样子，围着你笑。你干脆蹲下来教他们：耳朵向后是害怕，向前是好奇，你可以摸一摸，但要先问。孩子们从笑变成了问。', effects: { charm: 2, will: 1 }, tag: '耳朵的语言' }
+  ], {
+    title: '耳朵和尾巴，是该藏好还是留在外头', setup: '城里的新规要求半兽人上街必须戴帽遮耳、束尾藏好，说这样“城市才整齐”。官府的人拿着新发的黑帽子站在你家门口。',
+    options: [
+      { label: '不戴黑帽子，走到街上让耳朵留在外头', tone: '露耳', tag: '不遮的耳朵', flags: ['origin_embraced'], immediate: { charm: 2, will: 1 }, result: '你把黑帽子递回去，推门走到街上。风一吹，两只耳朵竖起来，尾巴也不争气地摇了摇。街上有人皱眉，也有人忍不住笑出声。', echo: { after: 6, text: '六年里，城里的孩子已经会把你的耳朵当作天气预报：耳朵向后是下雨，向前是有好吃的。新规后来没再提这茬。', effects: { charm: 2, fame: 2 } } },
+      { label: '戴上黑帽子，做好个规规矩矩的城里人', tone: '藏耳', tag: '压平耳朵', flags: ['origin_concealed'], immediate: { insight: 2, will: 1 }, result: '你把耳朵压到头顶，系紧帽带，尾巴绕了三圈藏在衣服里。镜子里的自己看上去和旁人没有区别，只是耳朵尖在帽子里压得发疼。', echo: { after: 6, text: '六年里，你在城里做事顺当多了，没人再朝你的耳朵看。只是回到家摘下帽子的那一刻，两只耳朵总是先颤好一会儿才慢慢立起来。', effects: { insight: 2, will: 1 } } }
+    ]
+  });
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ---- src/content/zzzzzzzzzzzzzzz-v29-origins-99-events.js ---- */
+/* v2.9.0: turn each origin's three recurring motifs into real events in the annual pool. */
+(function (root) {
+  'use strict';
+  const W = root.WDLS = root.WDLS || {};
+  if (!W.originLore) return;
+  W.events = W.events || [];
+  W.originEvents = W.originEvents || [];
+  for (const [id, lore] of Object.entries(W.originLore)) {
+    (lore.events || []).forEach((e, i) => {
+      W.events.push({
+        id: 'v29origin.' + id + '.' + i, originId: id, originTitle: lore.title, originGlyph: lore.glyph,
+        genre: 'origin', age: [16, 500], weight: 12, text: e.text, effects: e.effects || {},
+        tags: ['v2.9', '出身', lore.title, e.tag || '血脉显形'], repeatable: true
+      });
+      W.originEvents.push(id);
+    });
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ---- src/engine.js ---- */
 (function (root) {
   'use strict';
@@ -23737,14 +24422,15 @@ W.addEvents('gf',T);
 
   let INDEX = null;
   function ensureIndex() {
-    if (INDEX && INDEX.events === W.events.length) return INDEX;
-    INDEX = { genres:{}, roles:{}, golden:{}, talents:{}, events:{}, decisions:{}, archetypes:{}, eventsCount:W.events.length };
+    if (INDEX && INDEX.events === W.events.length && INDEX.originDecisions === ((W.originDecisions||[]).length)) return INDEX;
+    INDEX = { genres:{}, roles:{}, golden:{}, talents:{}, events:{}, decisions:{}, archetypes:{}, eventsCount:W.events.length, originDecisions:((W.originDecisions||[]).length) };
     W.genres.forEach(function(x){INDEX.genres[x.id]=x;});
     W.roles.forEach(function(x){INDEX.roles[x.id]=x;});
     W.goldenFingers.forEach(function(x){INDEX.golden[x.id]=x;});
     W.talents.forEach(function(x){INDEX.talents[x.id]=x;});
     W.events.forEach(function(x){INDEX.events[x.id]=x;});
     W.decisions.forEach(function(x){INDEX.decisions[x.id]=x;});
+    (W.originDecisions||[]).forEach(function(x){INDEX.decisions[x.id]=x;});
     W.endingArchetypes.forEach(function(x){INDEX.archetypes[x.id]=x;});
     return INDEX;
   }
@@ -24008,6 +24694,20 @@ W.addEvents('gf',T);
     if(h.gfGrowth.stage<steps.length)h.gfGrowth.nextAge=state.age+([3,6,10][h.gfGrowth.stage]||10);
     else state.flags.push('权柄大成:'+h.goldenId);
   }
+  // v2.9.0：出身不是结算标签。3 岁初显、13 岁显形，26 岁按 14 岁时做出的出身选择给出“认下此身 / 藏好此身”的成年回响。
+  function processOrigin(state,rng,lines){
+    const o=state.birthOrigin;if(!o)return;const def=W.originLore&&W.originLore[o.id];if(!def||!def.stages||!def.stages.length)return;
+    const h=state.hidden;if(!h.originProgress)h.originProgress={stage:0};
+    const st=def.stages[h.originProgress.stage];if(!st||state.age<st.age)return;
+    let text=st.text;
+    if(st.embrace&&state.flags.includes('origin_embraced'))text=st.embrace;
+    else if(st.conceal&&state.flags.includes('origin_concealed'))text=st.conceal;
+    if(!text)return;
+    const meta={age:state.age,source:'与生俱来的出身 · '+def.title,reason:text,kind:'origin'};
+    const changes=applyEffects(state,st.effects||{},meta);
+    lines.push(attachBullet(state,{id:'origin:'+o.id+':stage:'+h.originProgress.stage,kind:'origin',originId:o.id,originName:def.title,text:text,effects:changes,highlight:lineScore(changes,25),tags:['出身',def.title,o.glyph]},rng));
+    h.originProgress.stage+=1;
+  }
 
   function awakenGolden(state,rng){
     const gf=getGolden(state.hidden.goldenId);if(!gf)return null;
@@ -24031,6 +24731,16 @@ W.addEvents('gf',T);
       if(ev.gfId||ev.genre!==state.origin.mainId)return false;
       if(state.age<ev.age[0]||state.age>ev.age[1])return false;
       return !state.usedEvents.includes(ev.id);
+    }
+    // v2.9.0：出身/种族专属事件。它们不靠职业或身份轨识别，只认这一世的 originId。
+    if(ev.originId){
+      if(!state.birthOrigin||state.birthOrigin.id!==ev.originId)return false;
+      if(state.age<ev.age[0]||state.age>ev.age[1])return false;
+      if(ev.requireFlags&&!ev.requireFlags.every(f=>state.flags.includes(f)))return false;
+      if(state.usedEvents.includes(ev.id))return false;
+      if(ev.repeatable&&ev.id===state.lastEventId)return false;
+      if(state.hidden.originRecent&&state.hidden.originRecent.includes(ev.id))return false;
+      return true;
     }
     if(W.storyV28&&!W.storyV28.eventAllowed(ev,state,opts))return false;
     if(ev.pair){
@@ -24095,16 +24805,17 @@ W.addEvents('gf',T);
     }
     const mainId=state.origin.mainId,auxId=state.origin.auxId;
     const revealed=!!(auxId&&state.hidden.auxRevealed);
-    const groups={main:[],aux:[],generic:[],gf:[],bridge:[]};
+    const groups={origin:[],main:[],aux:[],generic:[],gf:[],bridge:[]};
     W.events.forEach(function(ev){
       if(ev.age[0]===0&&ev.age[1]===0)return;
       if(!eventAllowed(ev,state))return;
-      if(ev.pair)groups.bridge.push(ev);else if(ev.gfId)groups.gf.push(ev);else if(ev.genre===mainId)groups.main.push(ev);else if(ev.genre===auxId&&revealed)groups.aux.push(ev);else groups.generic.push(ev);
+      if(ev.originId)groups.origin.push(ev);else if(ev.pair)groups.bridge.push(ev);else if(ev.gfId)groups.gf.push(ev);else if(ev.genre===mainId)groups.main.push(ev);else if(ev.genre===auxId&&revealed)groups.aux.push(ev);else groups.generic.push(ev);
     });
     // 转机觉醒后，专属事件以高权重进入每年的候选；它是改写剧情的一股活力量，不是面板上的摆设。
     // v2.8.1：进入身份轨后，命外之物仍要持续插手——它们写的是外力的闯入，不会把当前身份轨顶掉。
     const gfFactor=(W.storyV28&&W.storyV28.isActive(state))?2.6:0.8;
-    const bridgeHeat=revealed?Math.max(1.5,8-Math.max(0,state.age-(state.hidden.auxRevealAge==null?state.age:state.hidden.auxRevealAge))*0.7):0;const factors=revealed?{bridge:bridgeHeat,main:6.0,aux:2.0,generic:0.25,gf:gfFactor}:{main:6.2,generic:0.25,gf:gfFactor};
+    const originFactor=1.9;
+    const bridgeHeat=revealed?Math.max(1.5,8-Math.max(0,state.age-(state.hidden.auxRevealAge==null?state.age:state.hidden.auxRevealAge))*0.7):0;const factors=revealed?{origin:originFactor,bridge:bridgeHeat,main:6.0,aux:2.0,generic:0.25,gf:gfFactor}:{origin:originFactor,main:6.2,generic:0.25,gf:gfFactor};
     const cats=Object.keys(factors).filter(c=>groups[c].length>0);
     if(!cats.length)return fallbackEvent(state);
     const totals={};cats.forEach(c=>{totals[c]=groups[c].reduce((n,e)=>n+(Number(e.weight)||10),0)*factors[c];});
@@ -24115,22 +24826,24 @@ W.addEvents('gf',T);
     if(ev.v28&&W.storyV28)W.storyV28.noteEvent(state,ev);
     state.lastEventId=ev.id;
     if(ev.gfId&&state.hidden.gfRecent){state.hidden.gfRecent.push(ev.id);if(state.hidden.gfRecent.length>1)state.hidden.gfRecent.shift();}
+    if(ev.originId){state.hidden.originRecent=state.hidden.originRecent||[];state.hidden.originRecent.push(ev.id);if(state.hidden.originRecent.length>2)state.hidden.originRecent.shift();}
     if(ev.longLife&&state.hidden.longLifeRecent){state.hidden.longLifeRecent.push(ev.id);if(state.hidden.longLifeRecent.length>4)state.hidden.longLifeRecent.shift();}
     return ev;
   }
   function fallbackEvent(state){return {id:'fallback:'+state.age,genre:'generic',text:'这一年没什么大事。你照常吃饭、睡觉，把眼前的小麻烦一件件收拾好。',effects:{will:1},tags:['平常一年'],fallback:true};}
 
   function eventLine(state,ev,kind,rng){
-    const actualKind=ev.pair?'fusion':(kind==='event'&&ev.gfId?'gf':kind);
+    const actualKind=ev.originId?'origin':(ev.pair?'fusion':(kind==='event'&&ev.gfId?'gf':kind));
     const gf=ev.gfId?getGolden(ev.gfId):null;
     const pairNames=ev.pair?ev.pair.map(id=>getGenre(id).name).join(' × '):'';
-    const src=ev.pair?'两界相融 · '+pairNames:(gf?'命外之物的手笔 · '+gf.name:(ev.fallback?'日子':(kind==='birth'?'你出生了':kind==='twist'?'意料之外':'人生经历')));
+    const src=ev.originId?'与生俱来的出身 · '+(ev.originTitle||'此身'):(ev.pair?'两界相融 · '+pairNames:(gf?'命外之物的手笔 · '+gf.name:(ev.fallback?'日子':(kind==='birth'?'你出生了':kind==='twist'?'意料之外':'人生经历'))));
     const meta={age:state.age,source:src+(ev.fallback?'':' · '+ev.text.slice(0,14)),reason:ev.text,kind:actualKind==='birth'?'event':actualKind};
     const changes=applyEffects(state,ev.effects,meta,null,rng);
     if(ev.longevity)applyLongevity(state,ev.longevity,'经历 · '+ev.text.slice(0,12));
     if(ev.setFlags)ev.setFlags.forEach(f=>{if(!state.flags.includes(f))state.flags.push(f);});
     const line={id:ev.id,kind:actualKind,text:ev.text,effects:changes,highlight:lineScore(changes,actualKind==='gf'?16:(kind==='twist'?14:(ev.risk?3:0))),tags:ev.tags||[]};
     if(gf){line.gfId=gf.id;line.gfName=gf.name;}
+    if(ev.originId){line.originId=ev.originId;line.originName=ev.originTitle||'';}
     return attachBullet(state,line,rng);
   }
 
@@ -24196,6 +24909,10 @@ W.addEvents('gf',T);
     cands=W.decisions.filter(d=>d.genre==='generic'&&!state.usedDecisions.includes(d.id)&&state.age>=(d.minAge||12)&&!(d.forbidAuxRevealed&&state.hidden.auxRevealed)&&(!d.requiresFlag||state.flags.includes(d.requiresFlag))&&(!W.storyV28||W.storyV28.decisionAllowed(d,state)));
     if(cands.length){const d=pickWeighted(rng,cands,()=>1);state.pendingDecision={id:d.id,age:state.age};}
   }
+  function originDecisionFor(state){
+    if(!state.birthOrigin||!Array.isArray(W.originDecisions))return null;
+    return W.originDecisions.find(d=>d.originId===state.birthOrigin.id)||null;
+  }
 
   function advanceYear(state){
     if(state.phase!=='playing')throw new Error('这一生已经走完了，不能再往前推');
@@ -24237,6 +24954,7 @@ W.addEvents('gf',T);
     }
     processEchoes(s,rng,lines);processRipples(s,rng,lines);
     processGoldenGrowth(s,rng,lines);
+    processOrigin(s,rng,lines);
     // v2.7：踏进第五百个春秋且命数仍在，直接以“永生结局”结算。抵达即越过凡俗生死，
     // 这一岁不再参加伤病、意外或自然寿终的死亡判定。
     if(s.age>=IMMORTALITY_AT&&(s.hidden.lifespan||0)>=IMMORTALITY_AT){
@@ -24252,7 +24970,11 @@ W.addEvents('gf',T);
     if(!cause&&s.hidden.lifespan<=s.age)cause=(s.flags.includes('意识上传')?'signal':'age');
     if(cause&&s.revivesLeft>0){const rl=revive(s,cause,rng);lines.push(rl);cause=null;}
     s.history.push({age:s.age,lines:lines});
-    if(!cause&&s.age>0&&(s.hidden.choiceAges.includes(s.age)||(W.storyV28&&W.storyV28.forceDecisionAt(s))))chooseDecision(s,rng);
+    if(!cause&&s.age>0){
+      const od=originDecisionFor(s);
+      if(od&&s.age===14&&!s.usedDecisions.includes(od.id))s.pendingDecision={id:od.id,age:s.age};
+      else if(s.hidden.choiceAges.includes(s.age)||(W.storyV28&&W.storyV28.forceDecisionAt(s)))chooseDecision(s,rng);
+    }
     if(cause)finishLife(s,cause,rng);
     s.rngState=rng.state;return s;
   }
@@ -24278,9 +25000,9 @@ W.addEvents('gf',T);
     if(W.storyV28)W.storyV28.applyChoice(s,d,optionIndex);
     if(opt.fusionLean){s.fusionLeans=s.fusionLeans||{};const k=opt.fusionLean.key,a=s.fusionLeans[k]||[0,0,0];a[opt.fusionLean.route]+=Number(opt.fusionLean.points)||1;s.fusionLeans[k]=a;}
     if(!s.usedDecisions.includes(d.id))s.usedDecisions.push(d.id);
-    if(opt.echo)s.echoes.push({id:d.id+':'+optionIndex,from:d.title,tag:opt.tag,track:s.story?s.story.track:null,keepAcrossTracks:!!d.v28,dueAge:s.age+(opt.echo.after||5),text:opt.echo.text,effects:opt.echo.effects||{},longevity:opt.echo.longevity||0});
+    if(opt.echo)s.echoes.push({id:d.id+':'+optionIndex,from:d.title,tag:opt.tag,track:s.story?s.story.track:null,keepAcrossTracks:!!(d.v28||d.origin),dueAge:s.age+(opt.echo.after||5),text:opt.echo.text,effects:opt.echo.effects||{},longevity:opt.echo.longevity||0});
     // 自选支线：同一选择种下 2–3 个后续节点，到岁数必定兑现并写入标记，后续事件/选项可据此分叉。
-    s.ripples=s.ripples||[];if(opt.ripples)opt.ripples.forEach(function(rp,i){s.ripples.push({id:d.id+':'+optionIndex+':'+i,from:d.title,tag:opt.tag,track:s.story?s.story.track:null,keepAcrossTracks:!!d.v28,dueAge:s.age+(rp.after||2),text:rp.text,effects:rp.effects||{},longevity:rp.longevity||0,flags:rp.flags||[]});});
+    s.ripples=s.ripples||[];if(opt.ripples)opt.ripples.forEach(function(rp,i){s.ripples.push({id:d.id+':'+optionIndex+':'+i,from:d.title,tag:opt.tag,track:s.story?s.story.track:null,keepAcrossTracks:!!(d.v28||d.origin),dueAge:s.age+(rp.after||2),text:rp.text,effects:rp.effects||{},longevity:rp.longevity||0,flags:rp.flags||[]});});
     s.pendingDecision=null;
     if(opt.fatal)finishLife(s,opt.fatal,rng);else if(s.stats.body<=0)finishLife(s,'illness',rng);else if(s.age>=s.hidden.lifespan){if(s.revivesLeft>0){const rl=revive(s,'age',rng);s.history[s.history.length-1].lines.push(rl);}else finishLife(s,'age',rng);}
     if(rewindAnchor)s.hidden.gfRewind=rewindAnchor;
@@ -24332,10 +25054,12 @@ W.addEvents('gf',T);
     const g=state.hidden.goldenId?getGolden(state.hidden.goldenId):null;
     if(state.hidden.goldenAwakened&&g)paragraphs.push('至于那件后来得到的东西【'+g.name+'】——它在'+state.hidden.goldenAwakenedAge+'岁那年找上你。从那天起，你的人生确实有些不一样了。');
     else paragraphs.push('这一世，你始终没等到什么从天而降的转机。可回头看看，走过的每一步也都没白费。');
+    const ol=W.originLore&&state.birthOrigin&&W.originLore[state.birthOrigin.id];
+    if(ol){const held=state.flags.includes('origin_embraced');paragraphs.push('至于你与生俱来的【'+ol.title+'】——'+(held?'你后来没有把它藏起来，让它参与了你每一次选择。':'你后来把它藏进了寻常日子，可它从未真正离开过你。'));}
     const all=[];state.history.forEach(y=>y.lines.forEach(l=>{if(l.highlight>=2)all.push({age:y.age,text:l.text,kind:l.kind,highlight:l.highlight,effects:l.effects||[]});}));
     all.sort((a,b)=>b.highlight-a.highlight);const picked=[];const seen=new Set();
     function pickKind(kind){for(const l of all){if(!seen.has(l)&&l.kind===kind){seen.add(l);picked.push(l);break;}}}
-    pickKind('golden');pickKind('gender-turn');pickKind('twist');pickKind('arc');pickKind('echo');pickKind('choice-result');
+    pickKind('origin');pickKind('golden');pickKind('gender-turn');pickKind('twist');pickKind('arc');pickKind('echo');pickKind('choice-result');
     for(const l of all){if(picked.length>=4)break;if(!seen.has(l)){seen.add(l);picked.push(l);}}
     picked.sort((a,b)=>b.highlight-a.highlight);
     return {archetypeId:arch.id,archetypeName:arch.name,color:arch.color,glyph:arch.glyph,rank:rank.rank,rankLabel:rank.label,rankColor:rank.color,points:legacy.points,rating:legacy.rating,age:state.age,deathCause:state.deathCause,title:title,paragraphs:paragraphs,quote:arch.quote,mainId:main.id,mainName:main.name,mainGlyph:main.glyph,mainColor:main.color,auxId:auxRevealed?aux.id:null,auxName:auxRevealed?aux.name:null,auxGlyph:auxRevealed?aux.glyph:null,auxColor:auxRevealed?aux.color:null,roleId:role.id,roleName:role.name,roleGlyph:role.glyph,roleColor:role.color,roleClue:role.clue,goldenId:(state.hidden.goldenAwakened&&g)?g.id:null,goldenName:(state.hidden.goldenAwakened&&g)?((W.storyV28&&W.storyV28.goldenName)?W.storyV28.goldenName(g,state):g.name):null,goldenAge:state.hidden.goldenAwakened?state.hidden.goldenAwakenedAge:null,highlights:picked,chosenTags:state.decisionsTaken.map(d=>({age:d.age,tag:d.tag,title:d.title})),finalStats:clone(state.stats),goldenAwakenedAge:state.hidden.goldenAwakenedAge,goldenWasAwakened:state.hidden.goldenAwakened,gender:state.gender,genderName:GENDER_NAMES[state.gender],birthGender:state.birthGender,birthGenderName:GENDER_NAMES[state.birthGender],genderTurned:state.gender!==state.birthGender,genderChange:turns.length?{from:turns[0].from,to:turns[0].to,age:turns[0].age}:null};
@@ -26750,7 +27474,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.8.2 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v2.9.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -26872,6 +27596,7 @@ var qrcode = function() {
   function kindKicker(line) {
     if (line.kind === 'golden') return ['命外之物', '✦'];
     if (line.kind === 'gf') return ['命外的后手 · ' + (line.gfName || '它'), '✦'];
+    if (line.kind === 'origin') return ['此身出身 · ' + (line.originName || '与生俱来'), '❖'];
     if (line.kind === 'arc') return [line.arcLabel || '命运的篇章', line.arcStage >= 2 ? '★' : '✦'];
     if (line.kind === 'omen') return ['风起于青萍之末', '◌'];
     if (line.kind === 'aux-after') return ['自那件事以后', '✧'];
@@ -26919,7 +27644,13 @@ var qrcode = function() {
     const gName = state.gender ? E.GENDER_NAMES[state.gender] : '·'; const gWas = state.gender && state.birthGender && state.gender !== state.birthGender ? '<small class="gender-was">生来是' + E.GENDER_NAMES[state.birthGender] + '</small>' : '';
     let identity = '';
     if (state.story && W.storyV28 && state.age >= 16) { const tr = W.storyV28.tracks[state.story.track]; if (tr) identity = '<div class="identity-rail" title="重大选择会改写此刻身份；往后的随机事件随身份轨切换"><span>此刻身份</span><b>' + esc(tr.label) + '</b><small>' + esc(tr.note || '') + '</small></div>'; }
-    return '<div class="rail-head"><div><span class="rail-eyebrow">此刻的你</span><h2>' + (state.age < 0 ? '还没出生' : state.age + ' 岁') + '<em class="gender-badge" title="这一世当前的性别">' + gName + '</em>' + gWas + '</h2></div><span class="rail-mark">生</span></div>' + identity + '<div class="core-stats">' + core + '</div><div class="derived-stats">' + derived + '</div><div class="rail-section"><div class="rail-title"><span>与生俱来的天赋</span><i>✦</i></div><div class="talent-list">' + talents + '</div></div>' + golden + choices;
+    let origin = '';
+    if (state.birthOrigin) {
+      const ostage = state.hidden && state.hidden.originProgress ? Math.min(3, state.hidden.originProgress.stage || 0) : 0;
+      const stageNames = ['初生', '初显', '显形', '成年'];
+      origin = '<div class="origin-rail" title="此身与生俱来；3 岁、13 岁、26 岁会依次显形，14 岁要决定认下还是藏好它"><span>此身出身</span><b>' + esc(state.birthOrigin.glyph) + ' ' + esc(state.birthOrigin.name) + '</b><small>' + esc(state.birthOrigin.desc) + '</small><em>血统阶段 ' + ostage + ' / 3 · ' + (stageNames[ostage] || '') + '</em></div>';
+    }
+    return '<div class="rail-head"><div><span class="rail-eyebrow">此刻的你</span><h2>' + (state.age < 0 ? '还没出生' : state.age + ' 岁') + '<em class="gender-badge" title="这一世当前的性别">' + gName + '</em>' + gWas + '</h2></div><span class="rail-mark">生</span></div>' + origin + identity + '<div class="core-stats">' + core + '</div><div class="derived-stats">' + derived + '</div><div class="rail-section"><div class="rail-title"><span>与生俱来的天赋</span><i>✦</i></div><div class="talent-list">' + talents + '</div></div>' + golden + choices;
   }
   function mobileDockHTML(state, deltas, open) {
     const s = state.stats || {}; const g = state.hidden.goldenAwakened ? E.getGolden(state.hidden.goldenId) : null; const gName = g ? ((W.storyV28 && W.storyV28.goldenName) ? W.storyV28.goldenName(g, state) : g.name) : '';
@@ -27015,7 +27746,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一款人生，是谁做的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.8.2「异世界重写 · 命外成长」（31个隐藏世界 · 7941条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一款人生，是谁做的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.9.0「出身入戏 · 万族有命」（31个隐藏世界 · 8022条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
