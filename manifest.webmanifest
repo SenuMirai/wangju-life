@@ -2,7 +2,7 @@
   "id": "./",
   "name": "网剧人生模拟器",
   "short_name": "网剧人生",
-  "description": "千宇·未来作品：一局几分钟的文字人生模拟游戏。30 个隐藏题材，年表只存本机。",
+  "description": "千宇·未来作品：一局几分钟的文字人生模拟游戏。31 个隐藏题材，年表只存本机。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./index.html?utm_source=pwa&utm_medium=installed_app",
