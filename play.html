@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v2.9.4「虐主都市 · 绝地翻盘」：千宇·未来作品。31个隐藏题材、8017个事件、838段岔路（2153个选项，含27个出身岔路）、40件命外之物；31个单题材主包与77条融合路线各有身份轨、切线岔路、专属事件与事件链。">
+  <meta name="description" content="《网剧人生模拟器》v3.0.0「人生不重播 · 选择有回响」：千宇·未来作品。31个隐藏题材、8019个事件、838段岔路（2153个选项，含27个出身岔路）、40件命外之物；31个单题材主包与77条融合路线各有身份轨、切线岔路、专属事件与事件链。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -8813,6 +8813,7 @@ body { min-height: var(--app-vh); }
   
   
   
+  
 <script>
 
 /* ---- src/content/00-schema.js ---- */
@@ -15060,7 +15061,15 @@ W.addEvents('gf',T);
     // Golden-finger events already carry world/family/route gates from v2.7; let them keep firing on active tracks.
     // They describe the external power's own intrusion, not the player's office, so they do not reset the identity track.
     if (ev.gfId) return true;
+    // v3.0：旧版 31 题材的成年事件池和通用事件池重新作为“补充人生事件”启用。
+    // 它们是同题材的经典桥段，不再被身份轨一刀切屏蔽；同一局每个 ID 只出现一次。
+    // 异世界/重生的新版开局分别改为“18 岁被召唤”“18 岁醒来”，因此 18 岁前不抽旧版出生/童年；
+    // history 仍只走试点 v28 的专属事件，防止旧县令三拍倒灌。
+    const legacyMain = !ev.v28 && !ev.pair && !ev.gfId && ev.genre === state.origin.mainId;
+    if (legacyMain && (state.origin.mainId === 'isekai' || state.origin.mainId === 'rebirth') && state.age < 18) return false;
     if (state.age < 16 && ev.age && ev.age[1] <= 16 && !ev.gfId && !ev.pair && !ev.v28 && (ev.genre === state.origin.mainId || (state.origin.auxId && state.hidden.auxRevealed && ev.genre === state.origin.auxId))) return true;
+    if (legacyMain && state.origin.mainId !== 'history') return true;
+    if (!ev.v28 && !ev.pair && !ev.gfId && ev.genre === 'generic' && state.origin.mainId !== 'history') return true;
     return false;
   };
   X.decisionAllowed = function (d, state) {
@@ -15090,6 +15099,28 @@ W.addEvents('gf',T);
       if (d.id === 'fx_history_palace_r0') return state.origin.auxId === 'palace' && state.hidden.auxRevealed && t === 'court_historian' && state.flags.indexOf('fx_history_palace_started') >= 0;
       if (d.id === 'fx_history_palace_r1') return state.origin.auxId === 'palace' && state.hidden.auxRevealed && t === 'palace_scribe' && state.flags.indexOf('fx_history_palace_started') >= 0;
       if (d.id === 'fx_history_palace_r2') return state.origin.auxId === 'palace' && state.hidden.auxRevealed && t === 'archivist' && state.flags.indexOf('fx_history_palace_started') >= 0;
+    }
+    // v3.0 留存修复：重新启用旧版为本题材写好的岔路库（以及通用的 12 个岔路）。
+    // 之前 X.decisionAllowed 把非 v28 的岔路全拦掉，是“七十年只给两次选择”的直接原因之一。
+    if (d.genre === 'generic') return true;
+    if (state.origin.mainId === 'history') return false;
+    if (d.genre === state.origin.mainId) {
+      // 都市 / 变嫁的新身份轨与旧版某些“摊位/她”口径不兼容，按轨做白名单；其余旧岔路按题材放行。
+      if (state.origin.mainId === 'urban') {
+        const t = state.story.track;
+        if (t === 'm.urban.streetsmart') return true;
+        if (t === 'm.urban.climber' && (d.id === 'd_urban' || d.id === 'd_urban_credit')) return true;
+        return false;
+      }
+      if (state.origin.mainId === 'marryaswoman') {
+        const t = state.story.track;
+        if (t === 'm.marryaswoman.contract_bride' && ['d_marryaswoman', 'd_marry_rival', 'd_marry_business'].indexOf(d.id) >= 0) return true;
+        if (t === 'm.marryaswoman.equal_partner' && ['d_marryaswoman', 'd_marry_business'].indexOf(d.id) >= 0) return true;
+        return false;
+      }
+      // 性转旧岔路里有一条“他送你裙子”的默认女性视角，性别反转的另一向不适用。
+      if (state.origin.mainId === 'genderswap' && d.id === 'v12_genderswap_1') return false;
+      return true;
     }
     return false;
   };
@@ -24930,6 +24961,67 @@ W.addEvents('gf',T);
   }
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ---- src/content/zzzzzzzzzzzzzzz-v30-retention.js ---- */
+/* v3.0 retention pass: two new opening pages for rewritten isekai/rebirth,
+   plus world-flavoured unique filler lines used only after the whole unique event pool is exhausted. */
+(function (root) {
+  'use strict';
+  const W = root.WDLS = root.WDLS || {};
+  W.events = W.events || [];
+  W.events.push({
+    id: 'v30.birth.isekai', genre: 'isekai', age: [0, 0], weight: 30, repeatable: false, v30Birth: true,
+    text: '你出生在一个再普通不过的家庭，窗外是熟悉的街道和四季。那时没人知道，十八岁那年会有一束不属于这个世界的光落在你身上。',
+    effects: { will: 1 }, tags: ['出生', '平凡的开头']
+  });
+  W.events.push({
+    id: 'v30.birth.rebirth', genre: 'rebirth', age: [0, 0], weight: 30, repeatable: false, v30Birth: true,
+    text: '你出生在一个普通家庭，第一声啼哭和别的孩子没什么两样。日子平稳地往前走，直到十八岁那个夏天，你在旧课桌上醒来，多了一整段不属于这辈子的记忆。',
+    effects: { insight: 1 }, tags: ['出生', '旧梦']
+  });
+  W.fillerByWorld = {
+    modern: [
+      '{age}岁这年，你照旧起早、赶路、把该办的小事一件件办完。回家的路灯亮起来时，你在楼下站了一会儿，听见风把树叶吹得沙沙响。',
+      '{age}岁这年，你在常去的摊子吃了一顿热饭，老板多添了一勺汤，说是看你最近脸色不好。你慢慢吃完，把碗端回回收处。',
+      '{age}岁这年，手机里弹出一条很久没联系的人发来的问候。你回了两个字，又删掉，最后发了一个笑脸，把手机扣在桌上。',
+      '{age}岁这年，你把屋子彻底收拾了一遍，翻出几样旧东西，有的留了，有的扔了，角角落落清爽了，人也像轻了一点。',
+      '{age}岁这年，你按点出门，按点回来，日子像钟摆一样稳。晚上你在窗边坐了很久，觉得平静本身也是一种难得。',
+      '{age}岁这年，你学会了一道新菜，第一遍不是咸了就是淡了。你第二天又做了一次，这回刚好。',
+      '{age}岁这年，你在路上帮一个拎不动东西的人搭了把手。对方连说了几声道谢，你摆摆手，走出去一段路才想起自己忘了问名字。',
+      '{age}岁这年，雨下了一整天，计划里的出门取消了。你把旧电影翻出来看，看到一半睡着了，醒来时天已经黑了。'
+    ],
+    ancient: [
+      '{age}岁这年，市集上人来人往，你买了些米面和粗盐，又给家中添了一束干柴。傍晚炊烟升起，院子里的鸡自己回了窝。',
+      '{age}岁这年，你在屋檐下避雨，听隔壁老匠人讲他年轻时走过的远路。雨停了你才想起，锅里的水早凉了。',
+      '{age}岁这年，你随乡邻去赶集，换了块新布，又把旧衣拆开重新缝补。针脚不算细，却结实耐穿。',
+      '{age}岁这年，田里没什么大事，你帮邻家修了篱笆，对方送来半篮新摘的菜。院子里的风一吹，整条巷都闻得见饭香。',
+      '{age}岁这年，天气忽冷忽热，你翻出压箱底的厚衣裳。入夜后听着树叶响，忽然觉得这样的日子也很安稳。',
+      '{age}岁这年，你沿着河岸走了很久，看见渡船靠岸又离岸。船夫吆喝着招客，你没上船，只在岸边站成了一个小小的影子。',
+      '{age}岁这年，你整理旧物，翻出一封没寄出的信。看过之后，你把信折回原样，放进了柜子最深处。',
+      '{age}岁这年，山中起雾，路不好走，你在村口歇了一日。有人端来一盏热茶，说雾散了再走也不迟。'
+    ],
+    fantasy: [
+      '{age}岁这年，山野间雾气很重，你沿着旧路走了一趟，回来时鞋底沾了泥，背篓里多了几把认得的药草。',
+      '{age}岁这年，远来的商队在地界边歇脚，你在火堆旁听了一夜外面的传闻。天亮时他们走了，留给你一枚擦得发亮的小铜牌。',
+      '{age}岁这年，你替同路的人照看了一夜行囊。林子里有不知名的鸟叫，火光一直没灭，天亮时大家安然醒来。',
+      '{age}岁这年，你修好了院子里一扇破门，又把水缸重新洗过。傍晚有人来借水，看了一眼说这地方比从前更像个住处。',
+      '{age}岁这年，你翻山去看一座旧桥，桥下溪水很清。你在桥头坐了半天，把听来的故事记在心里，回来讲给附近的孩子。',
+      '{age}岁这年，你遇见一位独行的旅人，彼此问了好，交换了几句话便各走各路。后来你偶尔还会想起对方说的那个地名。',
+      '{age}岁这年，连日的雨把路冲断了一段，你跟着几个人一起搬石垫路。路通那天，大家互相道了一声辛苦。',
+      '{age}岁这年，你整理行囊，把用不上的东西分出一些，送到了附近的收留处。回来时口袋空了，脚步却轻快。'
+    ],
+    future: [
+      '{age}岁这年，城里的霓虹照常亮到后半夜。你把没电的设备接上旧充电座，窗外的轨道车无声滑过去，像一条细光。',
+      '{age}岁这年，你排了很久的队，领回一份配给。回来的路上顺手替邻居修了门禁，对方塞给你一罐热饮。',
+      '{age}岁这年，你沿着天桥走了很久，下面是层层叠叠的车流。风把广告屏的光吹得忽明忽暗，你忽然觉得这座城市也很安静。',
+      '{age}岁这年，你整理旧存储卡，翻出一段没舍得删的录音。听完之后你把它备份了一份，又放回了原来的位置。',
+      '{age}岁这年，你在路边小店吃了碗面，老板用旧式收音机放着很多年前的歌。你多坐了一会儿，没有催他关掉。',
+      '{age}岁这年，通道检修，你绕了远路回家，正好看见天边浮起一层暗蓝色的光。你在窗口看了片刻，才想起要开灯。',
+      '{age}岁这年，你帮一个刚到城里的年轻人指路，顺便提醒他哪几个收费口是骗人的。他连声道谢，你摆摆手走进人群。',
+      '{age}岁这年，你把房间里的灯换了，又把堆了许久的杂物清掉。夜里屋子亮得不一样了，你坐在桌边喝完一杯温水。'
+    ]
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ---- src/engine.js ---- */
 (function (root) {
   'use strict';
@@ -24941,7 +25033,9 @@ W.addEvents('gf',T);
   const ALL_KEYS = CORE_KEYS.concat(DERIVED_KEYS);
   const DESTINY_KEYS = ['crown', 'beloved', 'free', 'rebel', 'behind', 'lone', 'artist', 'ordinary'];
   // v0.3：岔路由“人人固定六岁数”改为“按人生阶段抖动的时间表”，长命者会一路遇到新的关口。
-  const CHOICE_STEPS = [16,22,28,35,43,52,62,74,88,105,126,152,185,225,275,335,410,500];
+  // v3.0 留存修复：选择前移并加密。开局 16 岁起每 3–5 年一次岔路，普通人一生 8–12 次，
+  // 长命者再继续延伸到后面的关口；不再是“七十年只选两次”。
+  const CHOICE_STEPS = [16,19,23,28,34,41,49,58,68,79,92,108,128,152,182,218,260,310,370,440,500];
   const RARITY_DRAW_WEIGHT = [50, 32, 14, 4, 1.6, 0.5, 0.12];
   const MAX_AGE_GUARD = 500;
   const IMMORTALITY_AT = 500;
@@ -25194,6 +25288,13 @@ W.addEvents('gf',T);
       state.ledger.push({age:meta.age!=null?meta.age:state.age,key:key,delta:delta,source:meta.source||'?' ,reason:meta.reason||'',kind:meta.kind||'event',lineId:meta.lineId||null});
       changes.push({key:key,delta:delta});
     }
+    // v3.0 首局保护：未成年时体力被随机事件压到 0，会使下一处选择直接病故（玩家只见到两三次选择）。
+    // 成年前的体力下限为 1；成年后仍按原规则结算，不吞掉后续人生风险。
+    if(state.age < 18 && state.stats.body < 1){
+      const old=state.stats.body; state.stats.body=1;
+      state.ledger.push({age:meta.age!=null?meta.age:state.age,key:'body',delta:1-old,source:'成年前保护',reason:'先把人留住',kind:'guard',lineId:null});
+      changes.push({key:'body',delta:1-old});
+    }
     return changes;
   }
   function attachBullet(state,line,rng){
@@ -25275,6 +25376,8 @@ W.addEvents('gf',T);
     if(opts.gfOnly&&!ev.gfId)return false;
     if(opts.birth){
       if(ev.gfId||ev.genre!==state.origin.mainId)return false;
+      // v3.0：异世界（被召唤）与重生（十八岁醒来）的新开局不允许再抽到旧版的“在异世界出生/带着记忆投胎”开头。
+      if((state.origin.mainId==='isekai'||state.origin.mainId==='rebirth')&&!ev.v30Birth)return false;
       if(state.age<ev.age[0]||state.age>ev.age[1])return false;
       return !state.usedEvents.includes(ev.id);
     }
@@ -25342,12 +25445,12 @@ W.addEvents('gf',T);
     if(opts.birth){
       const births=W.events.filter(e=>eventAllowed(e,state,{birth:true}));
       if(!births.length)return fallbackEvent(state);
-      const ev=weightedPickFromGroup(rng,births,state);if(!ev.repeatable)state.usedEvents.push(ev.id);return ev;
+      const ev=weightedPickFromGroup(rng,births,state);if(state.usedEvents.indexOf(ev.id)<0)state.usedEvents.push(ev.id);return ev;
     }
     if(opts.gfOnly){
       const gfEvents=W.events.filter(e=>eventAllowed(e,state,{gfOnly:true}));
       if(!gfEvents.length)return null;
-      const gv=weightedPickFromGroup(rng,gfEvents,state);if(!gv.repeatable)state.usedEvents.push(gv.id);state.lastEventId=gv.id;if(state.hidden.gfRecent){state.hidden.gfRecent.push(gv.id);if(state.hidden.gfRecent.length>1)state.hidden.gfRecent.shift();}return gv;
+      const gv=weightedPickFromGroup(rng,gfEvents,state);if(state.usedEvents.indexOf(gv.id)<0)state.usedEvents.push(gv.id);state.lastEventId=gv.id;if(state.hidden.gfRecent){state.hidden.gfRecent.push(gv.id);if(state.hidden.gfRecent.length>1)state.hidden.gfRecent.shift();}return gv;
     }
     const mainId=state.origin.mainId,auxId=state.origin.auxId;
     const revealed=!!(auxId&&state.hidden.auxRevealed);
@@ -25368,7 +25471,8 @@ W.addEvents('gf',T);
     const cat=pickWeighted(rng,cats,c=>totals[c]);
     let ev=weightedPickFromGroup(rng,groups[cat],state);
     if(!ev)return fallbackEvent(state);
-    if(!ev.repeatable)state.usedEvents.push(ev.id);
+    // v3.0：同局不重复。所有被抽到的事件（核心、命外、出身、旧版补充池）都进入已用列表，不再整段重播。
+    if(state.usedEvents.indexOf(ev.id)<0)state.usedEvents.push(ev.id);
     if(ev.v28&&W.storyV28)W.storyV28.noteEvent(state,ev);
     state.lastEventId=ev.id;
     if(ev.gfId&&state.hidden.gfRecent){state.hidden.gfRecent.push(ev.id);if(state.hidden.gfRecent.length>1)state.hidden.gfRecent.shift();}
@@ -25376,7 +25480,13 @@ W.addEvents('gf',T);
     if(ev.longLife&&state.hidden.longLifeRecent){state.hidden.longLifeRecent.push(ev.id);if(state.hidden.longLifeRecent.length>4)state.hidden.longLifeRecent.shift();}
     return ev;
   }
-  function fallbackEvent(state){return {id:'fallback:'+state.age,genre:'generic',text:'这一年没什么大事。你照常吃饭、睡觉，把眼前的小麻烦一件件收拾好。',effects:{will:1},tags:['平常一年'],fallback:true};}
+  function fallbackEvent(state){
+    const wt=(getGenre(state.origin.mainId)||{}).worldType||'modern';
+    const pool=(W.fillerByWorld&&W.fillerByWorld[wt]&&W.fillerByWorld[wt].length)?W.fillerByWorld[wt]:['{age}岁这年，日子过得平缓。你把眼前的小事一件件收拾好，又给自己留了半口气。'];
+    const text=String(pool[(state.age+state.history.length+state.seed.length)%pool.length]).replace(/\{age\}/g,String(state.age));
+    const eff=[{will:1},{body:1},{insight:1},{luck:1}][(state.age+state.history.length)%4];
+    return {id:'filler:'+state.age+':'+state.history.length,genre:'generic',text:text,effects:eff,tags:['平常一年','补白'],fallback:true};
+  }
 
   function eventLine(state,ev,kind,rng){
     const actualKind=ev.originId?'origin':(ev.pair?'fusion':(kind==='event'&&ev.gfId?'gf':kind));
@@ -25515,8 +25625,10 @@ W.addEvents('gf',T);
       s.history.push({age:s.age,lines:lines});
       finishLife(s,'immortal',rng);s.rngState=rng.state;return s;
     }
-    if(chosen&&chosen.risk){if(rng.next()<riskChance(s,chosen.risk))cause=chosen.risk.cause||'illness';}
-    if(!cause&&chosen&&chosen.fatal)cause=chosen.fatal;
+    // v3.0 首局保护：未成年不因随机事件的病痛/致命风险直接结束（成年后照常）。
+    // 仍消耗一次随机数以保持同种子后面的随机序列稳定。
+    if(chosen&&chosen.risk){const sickRoll=rng.next();if(s.age>=18&&sickRoll<riskChance(s,chosen.risk))cause=chosen.risk.cause||'illness';}
+    if(!cause&&chosen&&chosen.fatal&&s.age>=18)cause=chosen.fatal;
     // 自然寿数将尽之前先给一笔可见的征兆，避免“上一岁还好好的，下一岁突然没了”。
     if(!cause&&s.age>0&&s.hidden.lifespan>s.age&&s.hidden.lifespan-s.age<=2&&!s.hidden.deathWarningShown){const wm=W.deathOmens&&W.deathOmens.length?rng.pick(W.deathOmens):null;if(wm){lines.push(attachBullet(s,{id:'death-omen:'+s.age,kind:'death-omen',text:wm,effects:[],highlight:0,tags:['灯暗','将别']},rng));}s.hidden.deathWarningShown=true;}
     if(!cause&&s.hidden.lifespan<=s.age)cause=(s.flags.includes('意识上传')?'signal':'age');
@@ -25524,7 +25636,8 @@ W.addEvents('gf',T);
     s.history.push({age:s.age,lines:lines});
     if(!cause&&s.age>0){
       const od=originDecisionFor(s);
-      if(od&&s.age===14&&!s.usedDecisions.includes(od.id))s.pendingDecision={id:od.id,age:s.age};
+      // 第一处选择提前到 10 岁：开局前几年就有一处真正改写“认下此身 / 藏好此身”的岔路。
+      if(od&&s.age===10&&!s.usedDecisions.includes(od.id))s.pendingDecision={id:od.id,age:s.age};
       else if(s.hidden.choiceAges.includes(s.age)||(W.storyV28&&W.storyV28.forceDecisionAt(s)))chooseDecision(s,rng);
     }
     if(cause)finishLife(s,cause,rng);
@@ -25556,7 +25669,7 @@ W.addEvents('gf',T);
     // 自选支线：同一选择种下 2–3 个后续节点，到岁数必定兑现并写入标记，后续事件/选项可据此分叉。
     s.ripples=s.ripples||[];if(opt.ripples)opt.ripples.forEach(function(rp,i){s.ripples.push({id:d.id+':'+optionIndex+':'+i,from:d.title,tag:opt.tag,track:s.story?s.story.track:null,keepAcrossTracks:!!(d.v28||d.origin),dueAge:s.age+(rp.after||2),text:rp.text,effects:rp.effects||{},longevity:rp.longevity||0,flags:rp.flags||[]});});
     s.pendingDecision=null;
-    if(opt.fatal)finishLife(s,opt.fatal,rng);else if(s.stats.body<=0)finishLife(s,'illness',rng);else if(s.age>=s.hidden.lifespan){if(s.revivesLeft>0){const rl=revive(s,'age',rng);s.history[s.history.length-1].lines.push(rl);}else finishLife(s,'age',rng);}
+    if(opt.fatal&&s.age>=18)finishLife(s,opt.fatal,rng);else if(s.stats.body<=0&&s.age>=18)finishLife(s,'illness',rng);else if(s.age>=s.hidden.lifespan){if(s.revivesLeft>0){const rl=revive(s,'age',rng);s.history[s.history.length-1].lines.push(rl);}else finishLife(s,'age',rng);}
     if(rewindAnchor)s.hidden.gfRewind=rewindAnchor;
     s.rngState=rng.state;return s;
   }
@@ -28026,7 +28139,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v2.9.4 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v3.0.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -28251,7 +28364,7 @@ var qrcode = function() {
           '<p class="book-caption">如果这一生写成网文，书名大概会叫</p><h1 class="ending-book-title">' + esc(e.title) + '</h1><p class="ending-quote">' + esc(e.quote) + '</p><p class="ending-archetype"><small>这一生的底色</small><span>' + esc(e.glyph) + ' ' + esc(e.archetypeName) + '</span></p>' + specialHtml +
         '</section>' +
         '<section class="ending-paper">' + finalHtml + '<div class="ending-paragraphs">' + e.paragraphs.map(p).join('') + '</div>' +
-          '<div class="ending-grid"><div class="ending-block"><h2><span>01</span>最后留在身上的</h2><div class="final-stats">' + finalStats + '</div></div><div class="ending-block"><h2><span>02</span>走过的岔路</h2><div class="ending-tags">' + tags + '</div></div></div>' +
+          '<div class="ending-grid"><div class="ending-block"><h2><span>01</span>最后留在身上的</h2><div class="final-stats">' + finalStats + '</div></div><div class="ending-block"><h2><span>02</span>走过的岔路' + (e.chosenTags.length ? ' · ' + e.chosenTags.length + ' 次' : '') + '</h2><div class="ending-tags">' + tags + '</div></div></div>' +
           '<div class="ending-block ending-memories"><h2><span>03</span>这一生，会记住的几个片段</h2><div class="memory-list">' + hi + '</div></div>' +
           legacyBox +
           (archiveMode ? '<div class="ending-actions"><button class="btn btn-red" data-action="close-archive-report">返回人生档案<span class="btn-arrow">→</span></button></div>' : '<div class="ending-actions"><button class="btn btn-red" data-action="make-poster">生成战报海报<span class="btn-arrow">→</span></button><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="share-life">分享给朋友</button><button class="btn btn-outline" data-action="challenge-seed" data-seed="' + esc(state.seed) + '">同编号再战</button><button class="btn btn-outline" data-action="restart-run">再活一世</button><button class="btn btn-outline" data-action="open-archive">收进人生档案</button></div>') +
@@ -28298,7 +28411,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一款人生，是谁做的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v2.9.4「虐主都市 · 绝地翻盘」（31个隐藏世界 · 8017条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一款人生，是谁做的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v3.0.0「人生不重播 · 选择有回响」（31个隐藏世界 · 8019条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
