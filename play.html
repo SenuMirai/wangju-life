@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b0c12">
-  <meta name="description" content="《网剧人生模拟器》v3.0.0「人生不重播 · 选择有回响」：千宇·未来作品。31个隐藏题材、8019个事件、838段岔路（2153个选项，含27个出身岔路）、40件命外之物；31个单题材主包与77条融合路线各有身份轨、切线岔路、专属事件与事件链。">
+  <meta name="description" content="《网剧人生模拟器》v3.0.1「人生不重播 · 选择有回响」：千宇·未来作品。31个隐藏题材、8019个事件、838段岔路（2153个选项，含27个出身岔路）、40件命外之物；31个单题材主包与77条融合路线各有身份轨、切线岔路、专属事件与事件链。">
   <title>网剧人生模拟器 · 拿到什么命，出生以后才揭晓</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230d0e15%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2225%22%20fill%3D%22%23ef5543%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2220%22%20fill%3D%22none%22%20stroke%3D%22%23f3c36b%22%20stroke-width%3D%222%22%20opacity%3D%22.8%22%2F%3E%0A%20%20%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20text-anchor%3D%22middle%22%20font-family%3D%22Microsoft%20YaHei%2C%20SimSun%2C%20serif%22%20font-weight%3D%22900%22%20font-size%3D%2231%22%20fill%3D%22%23fff4df%22%3E%E5%91%BD%3C%2Ftext%3E%0A%3C%2Fsvg%3E%0A" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
@@ -25288,11 +25288,11 @@ W.addEvents('gf',T);
       state.ledger.push({age:meta.age!=null?meta.age:state.age,key:key,delta:delta,source:meta.source||'?' ,reason:meta.reason||'',kind:meta.kind||'event',lineId:meta.lineId||null});
       changes.push({key:key,delta:delta});
     }
-    // v3.0 首局保护：未成年时体力被随机事件压到 0，会使下一处选择直接病故（玩家只见到两三次选择）。
-    // 成年前的体力下限为 1；成年后仍按原规则结算，不吞掉后续人生风险。
-    if(state.age < 18 && state.stats.body < 1){
+    // v3.01 首局保护：30 岁前体力被随机事件压到 0，会使下一处选择直接病故（玩家只见到两三次选择）。
+    // 青年期（<30）的体力下限为 1；25 岁后仍按原规则结算，不吞掉后续人生风险。
+    if(state.age < 30 && state.stats.body < 1){
       const old=state.stats.body; state.stats.body=1;
-      state.ledger.push({age:meta.age!=null?meta.age:state.age,key:'body',delta:1-old,source:'成年前保护',reason:'先把人留住',kind:'guard',lineId:null});
+      state.ledger.push({age:meta.age!=null?meta.age:state.age,key:'body',delta:1-old,source:'青年期保护',reason:'先把人留住',kind:'guard',lineId:null});
       changes.push({key:'body',delta:1-old});
     }
     return changes;
@@ -25625,10 +25625,10 @@ W.addEvents('gf',T);
       s.history.push({age:s.age,lines:lines});
       finishLife(s,'immortal',rng);s.rngState=rng.state;return s;
     }
-    // v3.0 首局保护：未成年不因随机事件的病痛/致命风险直接结束（成年后照常）。
+    // v3.01 首局保护：30 岁前不因随机事件的病痛/致命风险直接结束（30 岁后照常）。
     // 仍消耗一次随机数以保持同种子后面的随机序列稳定。
-    if(chosen&&chosen.risk){const sickRoll=rng.next();if(s.age>=18&&sickRoll<riskChance(s,chosen.risk))cause=chosen.risk.cause||'illness';}
-    if(!cause&&chosen&&chosen.fatal&&s.age>=18)cause=chosen.fatal;
+    if(chosen&&chosen.risk){const sickRoll=rng.next();if(s.age>=30&&sickRoll<riskChance(s,chosen.risk))cause=chosen.risk.cause||'illness';}
+    if(!cause&&chosen&&chosen.fatal&&s.age>=30)cause=chosen.fatal;
     // 自然寿数将尽之前先给一笔可见的征兆，避免“上一岁还好好的，下一岁突然没了”。
     if(!cause&&s.age>0&&s.hidden.lifespan>s.age&&s.hidden.lifespan-s.age<=2&&!s.hidden.deathWarningShown){const wm=W.deathOmens&&W.deathOmens.length?rng.pick(W.deathOmens):null;if(wm){lines.push(attachBullet(s,{id:'death-omen:'+s.age,kind:'death-omen',text:wm,effects:[],highlight:0,tags:['灯暗','将别']},rng));}s.hidden.deathWarningShown=true;}
     if(!cause&&s.hidden.lifespan<=s.age)cause=(s.flags.includes('意识上传')?'signal':'age');
@@ -25669,7 +25669,24 @@ W.addEvents('gf',T);
     // 自选支线：同一选择种下 2–3 个后续节点，到岁数必定兑现并写入标记，后续事件/选项可据此分叉。
     s.ripples=s.ripples||[];if(opt.ripples)opt.ripples.forEach(function(rp,i){s.ripples.push({id:d.id+':'+optionIndex+':'+i,from:d.title,tag:opt.tag,track:s.story?s.story.track:null,keepAcrossTracks:!!(d.v28||d.origin),dueAge:s.age+(rp.after||2),text:rp.text,effects:rp.effects||{},longevity:rp.longevity||0,flags:rp.flags||[]});});
     s.pendingDecision=null;
-    if(opt.fatal&&s.age>=18)finishLife(s,opt.fatal,rng);else if(s.stats.body<=0&&s.age>=18)finishLife(s,'illness',rng);else if(s.age>=s.hidden.lifespan){if(s.revivesLeft>0){const rl=revive(s,'age',rng);s.history[s.history.length-1].lines.push(rl);}else finishLife(s,'age',rng);}
+    // v3.01 首局保护：第一次成年后的危重/致命选择不直接进 D 结局，而是先“跌到底”：
+    // 属性照样扣到最低（体力留 1），留下伤病标记并写入一行可见的转折；第二次才按原规则结算。
+    // 这样 18–24 岁的一次冒险不会把整局压成 5 次选择，但代价真实存在。
+    let guardedCause = null;
+    if(opt.fatal && s.age>=18)guardedCause=opt.fatal;
+    else if(s.stats.body<=0 && s.age>=18)guardedCause='illness';
+    if(guardedCause){
+      if(s.age<30 && !s.hidden.firstCrisisGuard){
+        s.hidden.firstCrisisGuard=true;
+        if(s.stats.body<1)s.stats.body=1;
+        s.ledger.push({age:s.age,key:'body',delta:1,source:'青年危机保护',reason:'从鬼门关被拉回来',kind:'guard',lineId:null});
+        if(s.flags.indexOf('first_crisis_survived')<0)s.flags.push('first_crisis_survived');
+        const crisisLine=attachBullet(s,{id:'guard:'+d.id+':'+optionIndex,kind:'setback',text:'这一回你没能全身而退：'+opt.tag+'的代价压得你大病一场、元气大伤。你在床上躺了很久，才扶着墙重新站起来——从此做事更稳，也更懂得留一口气。',effects:[{key:'body',delta:0}],highlight:22,tags:['重创','从谷底爬起']},rng);
+        s.history[s.history.length-1].lines.push(crisisLine);
+        guardedCause=null;
+      }
+    }
+    if(guardedCause)finishLife(s,guardedCause,rng);else if(s.age>=s.hidden.lifespan){if(s.revivesLeft>0){const rl=revive(s,'age',rng);s.history[s.history.length-1].lines.push(rl);}else finishLife(s,'age',rng);}
     if(rewindAnchor)s.hidden.gfRewind=rewindAnchor;
     s.rngState=rng.state;return s;
   }
@@ -28139,7 +28156,7 @@ var qrcode = function() {
   // ── 首页：一张还没拆封的人生 ─────────────────────────────
 
   function footerHTML(motto) {
-    return '<footer class="site-footer"><span>网剧人生模拟器 v3.0.0 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
+    return '<footer class="site-footer"><span>网剧人生模拟器 v3.0.1 · 千宇·未来 作品</span><span class="footer-links"><button type="button" data-action="open-about">关于我们</button><i>·</i><button type="button" data-action="open-contact">联系我们</button><i>·</i><button type="button" data-action="open-sponsor">赞助支持</button></span><span>' + motto + '</span></footer>';
   }
 
   function shareBase(){
@@ -28274,6 +28291,7 @@ var qrcode = function() {
     if (line.kind === 'ripple') return ['你选的那条路 · ' + (line.tags && line.tags[2] ? line.tags[2] : ''), '↯'];
     if (line.kind === 'choice-result') return ['你选的路 · ' + (line.tags && line.tags[0] ? line.tags[0] : ''), '◆'];
     if (line.kind === 'revive') return ['又被拉回来了', '✧'];
+    if (line.kind === 'setback') return ['狠狠跌了一跤', '⚠'];
     return null;
   }
   function lifeLineHTML(line) {
@@ -28411,7 +28429,7 @@ var qrcode = function() {
     return modalShell('<div class="modal-eyebrow">✦ 可保存 · 可转发的人生战报</div><h2 class="modal-title">这一生，值得发出去</h2><p class="modal-lead">海报只写好结局与最亮的几笔，不展开全部私密年表。保存图片发朋友，也可以直接复制挑战词——同一个编号，敢不敢让他也活一遍？</p><div class="poster-frame"><img class="poster-img" alt="人生战报海报" src="' + m.data + '"></div><div class="modal-footer poster-footer"><a class="btn btn-red" data-action="download-poster" href="' + m.data + '" download="' + esc(m.filename || '人生战报.png') + '">保存海报 PNG<span class="btn-arrow">↓</span></a><button class="btn btn-outline" data-action="copy-life">复制挑战词</button><button class="btn btn-outline" data-action="close-modal">先不晒</button></div>', 'poster-modal');
   }
   function aboutModal() {
-    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一款人生，是谁做的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v3.0.0「人生不重播 · 选择有回响」（31个隐藏世界 · 8019条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
+    return modalShell('<div class="modal-eyebrow">关于我们</div><h2 class="modal-title">这一款人生，是谁做的</h2><div class="about-signature"><span class="about-seal">命</span><div><b>千宇·未来</b><small>《网剧人生模拟器》作者 · 大肥鱼与主人一起养大的小世界</small></div></div><p class="modal-lead">你玩的每一世，都是一段没有被预告的人生。这里不替你算寿数，也不提前告诉你会走进哪一个世界。</p><div class="about-credits"><p><b>出品 / 设计 / 文案 / 程序：</b>千宇·未来</p><p><b>当前版本：</b>v3.0.1「人生不重播 · 选择有回响」（31个隐藏世界 · 8019条事件 · 40件命外之物 · 可离线游玩）</p><p><b>内容声明：</b>所有事件、书名、结局与文案为原创；网文流派与经典桥段只作文化母题致敬，不包含其他作品的原文或真实人物信息。</p><p><b>技术：</b>纯前端原生 JavaScript/CSS，无运行时依赖，游戏数据只保存在本机浏览器。</p></div><p class="about-thanks">谢谢你走进来。愿你每一世，都有值得记住的三笔。</p><div class="modal-footer"><button class="btn btn-outline" data-action="open-contact">联系我们</button><button class="btn btn-red" data-action="open-sponsor">请我喝杯茶<span class="btn-arrow">→</span></button></div>', 'about-modal');
   }
   function contactModal() {
     return modalShell('<div class="modal-eyebrow">联系我们 · 千宇·未来</div><h2 class="modal-title">有话说，写信来</h2><p class="modal-lead">Bug反馈、玩法建议、题材点子、媒体采访、内容共创、品牌合作或赞助洽谈，都欢迎联系作者千宇·未来。请尽量写清来意与平台，附件别放密码或敏感证件。</p><div class="contact-card"><small>唯一公开联系邮箱</small><a href="mailto:qianyuweilai@qq.com">qianyuweilai@qq.com</a><button type="button" class="btn btn-outline" data-action="copy-email">复制邮箱</button></div><div class="contact-notes"><p><b>玩家反馈：</b>欢迎附人生编号、截图、发生问题的岁数与设备浏览器。</p><p><b>合作邮件标题建议：</b>【合作】网剧人生模拟器＋合作类型／【反馈】＋简短主题</p><p><b>回复时间：</b>个人开发者会尽量看，但不保证即时回复；付费合作以双方书面确认为准。</p></div><div class="modal-footer"><button class="btn btn-outline" data-action="open-about">关于我们</button><button class="btn btn-red" data-action="close-modal">知道了<span class="btn-arrow">→</span></button></div>', 'contact-modal');
